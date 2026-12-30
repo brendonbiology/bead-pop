@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bead Pop! • 3D Studio</title>
-<meta name="description" content="Make 3D bead art with Perlfuse Beads. Pick from 52 patterns, draw freely or play Bead Together with a friend on a shared 101×101 mural.">
+<meta name="description" content="Turn your photos into 3D bead art with 220 labeled colors, try 52 patterns or play Bead Together on a 101×101 mural.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bead Pop! • 3D Fuse Bead Studio">
 <meta property="og:description" content="Meet Princess Perlfuse and turn colorful beads into pixel art. Play solo, bead side by side or build Starlight Palace together.">
@@ -707,9 +707,12 @@ body.narrow header{height:49px;padding:0 2vw;gap:4px}
 .duoTabs button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #68382233;color:var(--jam)}
 #duoProjects{display:flex;gap:12px}
 #duoProjects label,.duoLink label{display:block;flex:1;min-width:0;color:var(--jam);font-weight:900;font-size:14px}
-#duoProjects label:nth-child(2){color:var(--seaglass)}
+#duoProjects .duoProject{min-width:0;flex:1}
+#duoProjects .duoProject:nth-child(2) label{color:var(--seaglass)}
+#duoProjects .duoDetail{display:flex;gap:6px;align-items:center;font-size:13px;cursor:pointer;margin-top:9px}
+#duoProjects .duoDetail input{width:17px;height:17px;accent-color:currentColor;margin:0;flex:none}
 #duoProjects select,.duoLink textarea{display:block;padding:11px;width:100%;margin-top:6px;font:800 16px Nunito;color:var(--ink);border:2px solid #eedad7;border-radius:12px;background:white;cursor:pointer;user-select:text}
-#duoProjects label:nth-child(2) select{border-color:#b7e3db}
+#duoProjects .duoProject:nth-child(2) select{border-color:#b7e3db}
 #duetScene .duoPrimary{background:linear-gradient(#ffdf7c,#ffcc54);box-shadow:inset 0 2px #ffe69b,0 3px #d48a38;color:#633d1d}
 #duetScene #duoHost{background:#ccf3eb;box-shadow:0 3px #62b5a5;color:#195e54}
 #duetScene #duoJoin,#duoDraft button{background:none;padding:6px;box-shadow:none;color:var(--jam);text-decoration:underline;text-underline-offset:.18em}
@@ -838,6 +841,17 @@ body.narrow header{height:49px;padding:0 2vw;gap:4px}
 #duetScene .duoHead [data-do=brush]{flex:none;padding:.26em .55em;color:var(--ink-seat);background:var(--pale);box-shadow:none;font:850 .8em Nunito;gap:4px;max-width:none;border-radius:12px}
 .duoHead [data-do=brush] svg{width:1em;height:1em}
 .duoHead span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duoSeat{position:relative}
+#duetScene .duoHead [data-do=colors]{flex:none;padding:.33em .55em;gap:4px;max-width:none;background:var(--pale);color:var(--ink-seat);font:900 .79em Nunito;box-shadow:none;border-radius:18px}
+.duoHead [data-do=colors] i{width:1.12em;height:1.12em;border-radius:50%;box-shadow:inset 0 0 0 1px #46233433;background:radial-gradient(circle,#47243d 19%,#fff9 21%,transparent 33%),var(--peg,conic-gradient(#fa365a,#ffda36,#35d8d1,#8855d9,#fa365a))}
+.duoHead [data-do=colors] svg{width:1em;height:1em}
+.duoPalette{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:9px;padding:clamp(8px,1.3vw,19px);background:var(--paper);border-radius:inherit;overflow:hidden}
+.duoPaletteBar{display:flex;gap:8px;align-items:center;font:600 clamp(16px,1.55vw,22px) Fredoka}
+.duoPaletteBar strong{background:var(--pale);color:var(--ink-seat);padding:.2em .5em;border-radius:22px;font-size:.86em}
+.duoPaletteBar button{padding:6px;margin-left:auto;border-radius:50%}
+.duoPaletteBar button svg{width:17px;height:17px}
+.duoPicker{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;text-align:left}
+#duetScene .duoPicker button{max-width:none}
 @media(max-aspect-ratio:9/10){
   .couch .duoColors,.couch .duoControls{grid-template-columns:repeat(3,minmax(0,36px))}
   .couch .duoControls{align-self:start}
@@ -1047,6 +1061,194 @@ body.narrow header{height:49px;padding:0 2vw;gap:4px}
   #chatForm{margin:0}
 }
 @media(prefers-reduced-motion:reduce){#chatScene .chatStars svg{animation:none}}
+/* The two art controls share the strip below the 3D worktable. */
+#artControls{position:absolute;bottom:1.4%;left:1.8%;display:flex;gap:.42em;align-items:center;justify-content:center;font-size:.9em}
+#artControls button{gap:.32em;border-radius:2em;background:#fffaf2;padding:.52em .85em;line-height:1.18;box-shadow:0 .15em .18em #743a1c33}
+#artControls button.active,.paletteMode button[aria-pressed=true],.shadeTabs button[aria-pressed=true]{color:#9d2452;background:#ffe0ed;box-shadow:inset 0 0 0 1.5px #ef89a8}
+#artControls button:hover,.shadeTabs button:enabled:hover,.paletteMode button:enabled:hover{background:#ffdeeb}
+#artControls svg{width:1.2em;height:1.2em}
+.wheel{display:inline-block;flex:none;width:1.18em;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffbef 20%,transparent 25%),conic-gradient(#ff526c,#ffae28,#eedc3c,#56ca63,#3dd0d6,#4787ff,#c362f7,#ff526c);box-shadow:inset 0 0 0 1px #58204022}
+body:not(.narrow) #artControls:not([hidden])+#trayInfo{left:auto;right:69.1%;width:auto;gap:1em;height:2.2em}
+.narrow #artControls{bottom:10.55%;width:47%;left:1.7%;font-size:.95em}
+.narrow #artControls button{flex:1;padding:.58em .25em}
+#jarTags{pointer-events:none;position:absolute;inset:0;z-index:1}
+#jarTags span{position:absolute;transform:translate(-50%,-50%);font:850 calc(var(--u)*.445)/1.15 Nunito,sans-serif;font-variant-numeric:tabular-nums;color:#45313a;background:#fffaf4f5;border-radius:1em;box-shadow:0 .1em .25em #3c131966;padding:.08em .52em}
+.narrow #jarTags span{font-size:calc(var(--u)*.63)}
+#studioToast{position:absolute;z-index:6;border-radius:1em;bottom:15%;left:50%;transform:translateX(-50%);padding:.75em 1em;text-align:center;background:#412d3bee;color:white;pointer-events:none;max-width:min(460px,92%);width:max-content}
+body:not(.narrow,.heat) #needs.coded:has(button:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr));max-height:4.44em;overflow-y:auto;scrollbar-width:thin;touch-action:pan-y;overscroll-behavior:contain;gap:.1em}
+#needs.coded button{font-size:.89em;min-height:2.36em;gap:.22em;white-space:pre}
+.narrow #needs.coded button{max-width:none;font-size:1em;padding-inline:.34em}
+#needs.coded button.done{text-decoration:line-through}
+dialog:has(#colorsDialog){width:min(640px,95vw);padding:clamp(12px,2.5vw,22px);overflow:hidden}
+#colorsDialog{display:flex;flex-direction:column;max-height:calc(90svh - 46px)}
+#colorsDialog .libraryHead{flex:none;min-height:45px}
+#portions{display:flex;justify-content:center;align-items:center;gap:5px;font-size:13px;margin:0 0 10px}
+#portions button{border-radius:20px;font-size:13px;line-height:1.25;padding:7px 4px;flex:1;max-width:66px}
+#portions button[aria-pressed=true]{background:#d6f7ee;color:#196557;box-shadow:inset 0 0 0 1px #73c9bc}
+#colorsDialog h2{font:600 clamp(21px,4vw,30px)/1.25 Fredoka,Nunito,sans-serif}
+.paletteMode{display:flex;gap:8px}
+.paletteMode button{flex:1;padding:10px 4px;font-size:clamp(13px,3.6vw,16px);gap:5px}
+#colorsDialog p{font-size:clamp(12px,3.3vw,14px);margin:10px auto}
+#shadePicker{min-height:0;height:min(500px,60svh)}
+.shadeBook{display:flex;flex-direction:column;container-type:inline-size;min-height:0;height:100%;gap:8px;color:var(--ink);text-align:left}
+.shadeTools{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.1;color:#865d56}
+.shadeTools input{flex:1;width:0;min-width:0;appearance:none;border:1.5px solid #e9d1c6;border-radius:14px;background:white;color:var(--ink);font:750 16px/1.25 Nunito,sans-serif;user-select:text;-webkit-user-select:text;padding:8px 12px}
+.shadeTools input:focus{outline:2px solid #db5792;outline-offset:-1px}
+.shadeTabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:thin;touch-action:pan-x;overscroll-behavior:contain;flex:none;padding-bottom:2px}
+.shadeTabs button{flex:1 0 auto;min-width:33px;font-size:14px;line-height:1.2;padding:8px;white-space:nowrap;border-radius:12px;background:#fff7ef;box-shadow:inset 0 0 0 1.2px #e7d5ce}
+.shadeScroll{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-color:#ecb4ae #fff2eb;scrollbar-width:thin;padding:2px 5px 5px 3px;font-size:14px}
+.shadeScroll h3{font-size:14px;font-weight:900;color:#81565c;margin:12px 0 6px;text-align:left}
+.shadeScroll h3:first-child{margin-top:0}
+.shadeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+.shadeGrid .swatch{display:flex;flex-direction:column;align-items:stretch;padding:4px;gap:3px;min-width:0;font-size:13px;line-height:1.12;letter-spacing:.01em;color:#503541;background:white;border-radius:12px;box-shadow:0 1px 2px #81563f2e,inset 0 0 0 1px #eedbd3}
+.shadeGrid .swatch i{display:block;height:35px;background:var(--shade);box-shadow:inset 0 0 0 1px #5c33442e,inset 0 -3px #28182111;border-radius:9px}
+.shadeGrid .swatch b{font-weight:900}
+.shadeGrid .swatch small{color:#744754;font-size:12px;font-variant-numeric:tabular-nums}
+.shadeGrid .swatch[aria-pressed=true],.shadeGrid .swatch:hover:enabled{box-shadow:0 0 0 2px #e4497c;color:#ac1956;background:#ffebf1}
+.shadeGrid .swatch:disabled{opacity:.55}
+@container(max-width:440px){
+  .shadeBook .shadeGrid{gap:5px;grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+  .shadeBook .swatch{font-size:11px}
+  .shadeBook .swatch i{height:29px}
+  .shadeBook .shadeTools{font-size:12px;gap:5px}
+  .shadeBook .shadeTabs{gap:3px}
+  .shadeBook .shadeTabs button{padding:7px 4px;min-width:27px;font-size:13px}
+}
+@media(max-height:540px){
+  #colorsDialog .libraryHead{position:absolute;right:16px;top:17px}
+  #portions{margin-bottom:4px}
+  #portions button{padding-block:4px}
+  #colorsDialog .libraryHead h2,#colorsDialog p{display:none}
+  #colorsDialog .paletteMode{padding-right:42px;margin-bottom:7px}
+  #colorsDialog .paletteMode button{padding-block:6px}
+}
+#modal:has(#traceEditor){
+  --trace-berry:#983157;--trace-line:#ecdacf;
+  width:min(846px,95vw);max-width:95vw;padding:0;
+  max-height:95dvh;scrollbar-width:thin
+}
+#traceEditor{color:#513745;text-align:left;font-size:15px}
+#traceEditor .traceTitle,#traceEditor .traceActions{
+  display:flex;align-items:center;gap:12px;position:sticky;z-index:2;
+  padding:15px 24px;background:var(--paper)
+}
+#traceEditor .traceTitle{top:0;border-bottom:1px solid var(--trace-line)}
+#traceEditor .traceTitle>svg{
+  background:#ffdce6;color:var(--trace-berry);padding:8px;border-radius:13px;
+  transform:rotate(-7deg);width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2
+}
+#traceEditor .traceTitle h2{font:600 27px Fredoka,system-ui;margin:0}
+#traceEditor .traceTitle span{
+  padding:.28em .74em;color:#197769;background:#d2f8ec;border-radius:28px;
+  font-size:.85em;font-weight:900;white-space:nowrap
+}
+#traceEditor #close{margin:0 0 0 auto;padding:9px;border-radius:50%}
+#traceEditor .traceLayout{
+  display:grid;grid-template-columns:minmax(0,1.06fr) minmax(272px,1fr);
+  align-items:center;gap:28px;padding:22px 24px
+}
+#traceEditor .traceFrame{
+  position:relative;display:grid;place-items:center;min-width:0;min-height:0;
+  border-radius:21px;background:linear-gradient(150deg,#a6ebe0,#d7f6e7 55%,#ffe2a9);
+  box-shadow:inset 0 0 0 1px #56715c17;padding:16px
+}
+#tracePreview{
+  width:100%;max-width:50dvh;aspect-ratio:1;
+  border-radius:7px;background:#fffcf9;outline:4px solid #fff;
+  box-shadow:0 6px 0 2px #9c71883d,0 6px 15px 2px #714c5640
+}
+#tracePreview[tabindex="0"]{cursor:grab;touch-action:none}
+#tracePreview[tabindex="0"]:active{cursor:grabbing}
+#tracePreview:focus-visible{outline-color:#b2436c}
+#traceEditor .traceTools{min-width:0;display:grid;align-content:center;text-align:center}
+#traceIntro{padding:0 6px 1.25em}
+#traceIntro strong{font:600 1.48em Fredoka,system-ui}
+#traceIntro p{font-size:.98em;max-width:31ch;margin:.5em auto 0;text-wrap:balance}
+#traceEditor .traceSample{
+  margin:0 auto 1.4em;width:6em;height:4.8em;position:relative;
+  background:#ffe3e7;border-radius:.75em;border:4px solid white;
+  box-shadow:0 5px 0 #d69597,0 6px 16px #8a50502e;transform:rotate(-7deg)
+}
+#traceEditor .traceSample svg{stroke-width:1.7;stroke-linejoin:round;fill:none;stroke:var(--trace-berry);width:100%;height:100%}
+#traceEditor .traceSample svg+svg{position:absolute;fill:#ffcf52;stroke:#b86329;width:2.2em;height:2.2em;top:-.7em;right:-1.1em}
+#traceEditor .traceSample svg:last-child{left:-1.65em;top:2.2em;width:1.3em;height:1.3em}
+#traceEditor .traceSource,#traceEditor .traceModes{display:flex;gap:.6em}
+#traceEditor #traceChoose{
+  flex:1;background:#ffe0eb;color:var(--trace-berry);box-shadow:inset 0 0 0 1.5px #f4b4c8,0 3px 0 #e6a1ae;
+  padding:.78em;border-radius:1em
+}
+#tracePrivacy{display:block;margin-top:.85em;font-size:.82em;color:#84635d}
+#traceOptions{margin-top:1.1em}
+#traceOptions[inert]{opacity:.52}
+#traceEditor .traceModes{margin-bottom:1.25em}
+#traceEditor .traceModes>div{display:flex;flex:1;background:#f2e8df;padding:3px;border-radius:14px}
+#traceEditor .traceModes>div button{background:none;flex:1;box-shadow:none;border-radius:11px}
+#traceEditor .traceModes button{padding:.5em .72em;gap:.42em}
+#traceEditor .traceModes button[aria-pressed=true]{
+  color:#167262;background:#d0f6eb;box-shadow:inset 0 0 0 1.5px #77cabc,0 2px 2px #73482018
+}
+#traceEditor .traceSliders{display:grid;gap:.96em}
+#traceEditor .traceSliders label{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center}
+#traceEditor output{font-size:.92em;color:var(--trace-berry);font-variant-numeric:tabular-nums}
+#traceEditor input[type=range]{grid-column:1/-1;width:100%;margin:0;height:26px;accent-color:#ce4777;cursor:pointer}
+#traceStatus{
+  margin:1.1em 0 0;border-radius:13px;padding:.72em 1em;
+  background:#f5eae4;line-height:1.35;color:#76504e;font-size:.9em;text-wrap:balance
+}
+#traceEditor .traceActions{bottom:0;border-top:1px solid var(--trace-line);padding-bottom:19px}
+#traceEditor #traceRemove{color:#a42f51;padding-inline:.7em;box-shadow:none;background:transparent}
+#traceEditor #traceCancel{margin-left:auto}
+#traceEditor #traceApply{margin:0;font-size:1.01em;padding:.7em 1.6em;border-radius:14px}
+@media(hover:hover){
+  #traceEditor #traceChoose:hover,#traceEditor #traceRemove:hover{background:#ffd0df}
+  #traceEditor #traceApply:enabled:hover{background:#ffe19d}
+}
+@media(max-width:675px) and (orientation:portrait){
+  #modal:has(#traceEditor){width:min(450px,95vw);border-radius:21px}
+  #traceEditor{font-size:clamp(13px,3.65vw,15px)}
+  #traceEditor .traceLayout{grid-template-columns:minmax(0,1fr);padding:14px 16px;gap:15px}
+  #traceEditor .traceFrame{padding:12px 12px 15px;border-radius:16px}
+  #tracePreview{max-width:min(33dvh,75vw)}
+  #traceIntro{padding-bottom:.9em}
+  #traceIntro p{max-width:38ch;margin-top:.24em}
+  #traceIntro strong{font-size:1.32em}
+  #traceEditor .traceSample{display:none}
+  #traceEditor .traceTitle,#traceEditor .traceActions{padding:10px 14px 13px;gap:.55em}
+  #traceEditor .traceTitle h2{font-size:1.53em}
+  #traceEditor .traceTitle>svg{width:32px;height:32px;padding:6px;border-radius:10px}
+  #traceEditor #close{padding:7px}
+  #traceEditor button{padding:.66em .81em;min-height:37px;gap:.35em}
+  #traceEditor #traceApply{padding:.72em 1em}
+  #traceEditor #traceRemove{padding:.32em}
+  #traceEditor .traceSliders{grid-template-columns:1fr 1fr;gap:1.3em}
+  #traceOptions,#traceStatus{margin-top:.8em}
+  #traceEditor .traceModes{margin-bottom:.76em}
+  #traceStatus{font-size:.93em;padding:.6em .85em}
+}
+@media(max-width:675px) and (orientation:portrait) and (max-height:690px){
+  #traceEditor .traceLayout{gap:10px;padding:10px 12px}
+  #traceEditor .traceFrame{padding:9px 10px 12px}
+  #traceEditor.hasGuide #tracePreview{max-width:27dvh}
+  #traceEditor .traceTitle,#traceEditor .traceActions{padding-block:7px 10px}
+  #traceEditor.hasGuide #tracePrivacy{display:none}
+  #traceEditor #traceStatus{margin-top:.5em;padding:.35em .75em}
+}
+@media(orientation:landscape) and (max-height:590px){
+  #traceEditor{font-size:13px}
+  #traceEditor .traceLayout{gap:14px;grid-template-columns:minmax(0,1fr) minmax(236px,1.05fr);padding:12px}
+  #traceEditor .traceTitle,#traceEditor .traceActions{padding:6px 16px 9px}
+  #traceEditor .traceTitle h2{font-size:1.52em}
+  #traceEditor .traceTitle>svg{width:30px;height:30px;padding:5px}
+  #traceEditor #close{padding:6px}
+  #traceEditor .traceSample{display:none}
+  #traceEditor .traceSliders{grid-template-columns:1fr 1fr}
+  #traceEditor .traceModes{margin-bottom:.65em}
+  #traceOptions,#traceStatus{margin-top:.6em}
+  #traceEditor .traceFrame{padding:10px 10px 13px}
+  #traceStatus{padding:.38em}
+  #traceEditor.hasGuide #tracePrivacy{display:none}
+  #traceEditor button{padding:.52em}
+}
 </style>
 </head>
 <body>
@@ -1062,6 +1264,8 @@ body.narrow header{height:49px;padding:0 2vw;gap:4px}
 <main id="room">
 <canvas id="table" aria-label="Beading worktable with a shelf of bead jars, pink sorting tray and pegboard"></canvas>
 <div id="cue" aria-hidden="true" hidden></div>
+<div id="jarTags" aria-hidden="true" hidden></div>
+<div id="studioToast" role="status" hidden></div>
 <div id="layout">
 <div id="hint">
   <button id="mentor" aria-label="Talk to Perlfuse Beads" title="Talk to Perlfuse Beads" aria-haspopup="dialog">
@@ -1076,7 +1280,11 @@ body.narrow header{height:49px;padding:0 2vw;gap:4px}
   <button id="leaveLesson" hidden>Exit</button>
 </div>
 <div id="pourHere" hidden>Pour here</div>
-<div id="trayInfo"><span id="quantity"></span><button id="empty" title="Return loose beads to the shelf"><s data-i="return"></s>Empty tray</button></div>
+<div id="artControls" hidden>
+  <button id="colors" aria-haspopup="dialog" title="Choose bead colors"><i class="wheel"></i>Colors</button>
+  <button id="trace" aria-haspopup="dialog" title="Import or adjust an image guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 18l6-7 5 6 3-3 4 4M16 7a1 1 0 1 0 0 2 1 1 0 1 0 0-2"/></svg>Image</button>
+</div>
+<div id="trayInfo"><span id="quantity"></span><button id="empty" aria-label="Empty tray" title="Return loose beads to the shelf"><s data-i="return"></s><span>Empty tray</span></button></div>
 <div id="actions">
 <div id="pan" hidden>
 <button id="pan-left" title="Move left" aria-label="Move left"><s data-i="left"></s></button>
@@ -1183,6 +1391,100 @@ function dot(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,7);c.f
 function bead(c,x,y,k,fused=false){
 if(fused){c.fillStyle=C[k];c.strokeStyle='#48274e28';c.lineWidth=2;c.beginPath();c.roundRect(x-33,y-33,66,66,9);c.fill();c.stroke();return}
 dot(c,x,y+4,32,'#35153538');dot(c,x,y,32,'#543355');dot(c,x,y,30,C[k]);dot(c,x,y,30,'#35153530');dot(c,x,y-3,29,C[k]);dot(c,x,y-2,13,'#ffffff88');dot(c,x,y-3,12,'#4c3258');dot(c,x,y,9,'#291931');c.strokeStyle='#ffffff99';c.lineWidth=4;c.lineCap='round';c.beginPath();c.arc(x,y-3,23,3.85,4.8);c.stroke()}
+// Approximate screen colors transcribed from the supplied PixieCraft chart.
+// Preserve the printed row order. B30 does not appear on the reference.
+const chartFamilies={A:'Gold & peach',B:'Green & teal',C:'Blue',D:'Violet',E:'Pink',F:'Red',G:'Brown',H:'Neutrals',M:'Muted'}
+const chartRows={
+  A:`01:f1d99d 02:f5edca 03:f4e98c 04:f4d627 05:eac329
+     06:f0a529 07:e17b42 09:ea9586 11:f5d2a4 08:e9bc39
+     15:e5d952 12:eabbb2 13:e1b431 10:eea45a 14:dd614b
+     16:e5df96 17:eec66e 18:efb698 21:f7be7d 19:e48899
+     20:f4bf65 22:efd99b 23:f2ccb6 24:f7f0d0 25:efba6b
+     26:e5ac2f`,
+  B:`01:bfcd08 02:7eb454 03:88c3a1 04:39a75a 05:429b3b
+     26:90813d 13:b9ce85 07:218b80 09:20583e 16:aac98a
+     10:7abdbb 11:50592d 29:acbb17 31:ced993 08:188b40
+     12:066e5f 14:9abd2d 15:026139 17:778b2f 18:e3d310
+     19:1d9e87 20:abccc8 21:187b78 22:046c5b 23:535e3a
+     24:cfd994 06:40ac9c 27:c9cba5 25:51998b 28:8bc1a5
+     32:a7ae65`,
+  C:`01:9bc5c1 02:afd2d8 03:89b9d6 04:60a4cc 05:258cbf
+     06:4788b6 08:1a65a7 15:14828e 07:3b7eb5 09:40589a
+     11:168e9b 12:053958 13:9eb7d8 14:c6d2e2 16:3e6598
+     17:56b2c7 18:003644 29:3d6599 21:c1d0e1 10:61a7d0
+     19:1b94a4 20:116a96 22:5fa3ab 23:abc6d9 24:60a2ce
+     25:abced2 26:0983b1 27:ccd7e4 28:abc0dc`,
+  D:`01:87abd7 02:7989bd 03:365294 04:18336d 05:934f91
+     06:8972a9 08:c0acce 15:1d284c 07:5e4079 09:a58db7
+     10:1a2042 11:9aa4cb 12:b99ac3 14:764990 16:c6c7d7
+     13:9a599b 17:acc3e1 18:9872a9 19:d2bfd5 20:8c5898
+     21:8c2d77 24:817eb4 22:123d78 23:d0bfd6 25:59569a
+     26:d6c6d9`,
+  E:`01:e2b3aa 02:e3b7d1 03:e694ad 04:d07795 05:c44884
+     06:d64564 13:9b2272 07:901e5d 20:dfcbd5 09:cd81ae
+     22:a66e8b 16:fae8ec 08:eed0d3 21:c29b9f 10:b5235e
+     23:966e86 12:dfa3c1 14:ddc9bf 11:f2d9dd 24:ead8e9
+     15:eac8cf 17:e5cfdc 18:e8b2c6 19:e4c0d9`,
+  F:`01:de757d 02:d8493e 03:d93d47 04:d33236 05:c1172e
+     06:903125 13:cc503d 07:801c3b 09:d17794 16:eabdb7
+     08:ac1e39 10:ac5234 12:d84c59 14:e39eae 11:763526
+     15:b52f32 17:dd8a73 18:d26350 19:b95354 22:eca9ae
+     20:bf978d 21:e7afc0 23:ec746a 24:e7a8af 25:ff0000`,
+  G:`01:e7c1a6 02:e6bea2 03:e6b597 04:cbaf8e 05:df9756
+     06:d27940 08:562b2d 15:e9dca8 07:845033 09:eec095
+     11:d4c29b 12:d8b181 13:ad7d51 10:ab8227 14:926858
+     16:dcc6bc 17:5e4e4a 18:e6c0a8 21:cc9f84 19:e2a93e
+     20:a26035`,
+  H:`01:ffffff 02:fcfdfe 03:a2a7ab 04:737477 05:525259
+     06:26272a 08:ddc9d6 15:000000 07:070606 09:ece8df
+     10:d7d6da 11:f1d9dd 12:ebe7d7 14:c4c3c3 16:352c22
+     13:dac6bd 17:e6e3e2 18:fcf9f0 19:edeae3 20:a2a6a8
+     21:ebeae4 22:e7e4e3 23:b7bfb7`,
+  M:`01:a9aba1 02:708375 03:244958 04:c3b9ba 05:cfcabd
+     06:bbb39f 08:af96a9 13:be7e5f 10:baa4ab 15:7b848d
+     07:a9969a 12:60504c 09:988670 11:9881a1 14:973124`
+}
+const chartCodes=[]
+for(const [family,values] of Object.entries(chartRows)){
+  for(const pair of values.trim().split(/\s+/)){
+    const [id,hex]=pair.split(':'),code=family+id
+    if(C[code]||!/^[a-f0-9]{6}$/.test(hex))throw Error('Invalid chart entry '+code)
+    chartCodes.push(code)
+    C[code]='#'+hex
+  }
+}
+// The duet grid is one UTF-16 unit per peg. The mapping from code to index is
+// stable across changes to the display order, and old 12-color saves still work.
+// Append future swatches at the end to keep existing mural saves readable.
+const chartWire=[]
+for(const [family,last] of Object.entries({A:26,B:32,C:29,D:26,E:24,F:25,G:21,H:23,M:15})){
+  for(let n=1;n<=last;n++)if(family!=='B'||n!==30)chartWire.push(family+String(n).padStart(2,'0'))
+}
+const wireColor=new Map(chartWire.map((k,i)=>[k,String.fromCharCode(0x400+i)]))
+function packColor(k){return !k?'.':wireColor.get(k)??k}
+function unpackColor(ch){
+  if(typeof ch!=='string'||ch.length!==1)return null
+  return ch==='.'?'':keys.includes(ch)?ch:chartWire[ch.charCodeAt(0)-0x400]??null
+}
+// Compare in OKLab so brightness and hue are both considered on the reference.
+function shadeLab(r,g,b){
+  const linear=x=>x<=10.31475?x/3294.6:((x/255+.055)/1.055)**2.4
+  r=linear(r);g=linear(g);b=linear(b)
+  const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b)
+  const m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b)
+  const s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b)
+  return [.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]
+}
+const shadeLabs=chartCodes.map(k=>shadeLab(...C[k].slice(1).match(/../g).map(h=>parseInt(h,16))))
+function nearestChart(r,g,b){
+  const [l,x,y]=shadeLab(r,g,b)
+  let best=Infinity,index=0
+  for(let i=0;i<shadeLabs.length;i++){
+    const p=shadeLabs[i],d=(p[0]-l)**2+(p[1]-x)**2+(p[2]-y)**2
+    if(d<best){best=d;index=i}
+  }
+  return chartCodes[index]
+}
 const originals=[
 ['Strawberry','.....ggg...../..gg..gg.ggg./...gggggggg../.rrrgggggrrr./rrgggrrrgggrr/rrryrrrrryrrr/ryrrrryrrrryr/rrrkrrrrrkrrr/.rpkrrrrrkpr./.rprrkrkrrpr./..rrryryrrr../...ryrrryr.../....rrrrr..../......r......'.replace('rprrkrkrrpr','rprrkkkrrpr')],
 ['Sweetheart','.rrr...rrr./rrrrr.rrrrr/rwwrrrrrrrr/rwrrrrrrrrr/rrrrrrrrrrr/.rrrrrrrrr./..rrrrrrr../...rrrrr.../....rrr..../.....r.....'],
@@ -2513,6 +2815,211 @@ function setWindow(width,left=0,top=0){
   resizeBoard()
   arrange()
 }
+// Advanced projects reuse their original masks. Leave single-peg details
+// intact, and bevel larger patches in light from the top left.
+const detailPaint=(()=>{
+  const bevel=(light,base,dark)=>(x,y,lit,shade)=>lit===shade?base:lit?light:dark
+  const face=(x,y,lit,shade)=>shade&&!lit?'G03':'A23'
+  const gold=bevel('A02','A04','A06')
+  const rose=bevel('E18','E03','E13')
+  const ruby=bevel('F23','F03','F08')
+  const lagoon=bevel('B20','B06','B07')
+  const sugar=bevel('H01','H18','H09')
+  return {
+    'Red Panda':{
+      k:(x,y)=>x>2&&x<16&&y>=15&&y<=17?'H07':'G08',
+      o:bevel('A25','A07','G06'),
+      r:(x,y)=>y<=18&&x<19?'F06':y>21?'F11':'F10',
+      p:(x,y)=>y<9?'F22':'E03',
+      w:sugar,y:'A21'
+    },
+    'Cloud Castle':{
+      u:(x,y)=>y<13?'D14':y===18||y===19?'D10':'D07',
+      v:(x,y)=>y>22?'C03':'D08',
+      w:(x,y,lit,shade)=>y>23?'H01':shade?'C27':'H18',
+      t:'C02',p:rose,r:(x,y)=>y<4?'E10':'F03',
+      y:(x,y)=>y>19?'A06':'A04',o:(x,y)=>y>19?'G20':'A21'
+    },
+    'Koi Pond':{
+      k:'D10',b:(x,y)=>y>22?'C08':'C05',
+      t:bevel('C02','C17','C11'),g:'B15',l:bevel('B13','B02','B04'),
+      o:bevel('A21','A07','F02'),r:(x,y)=>x>20&&y<10?'E10':'F03',
+      p:rose,w:(x,y,lit,shade)=>x>7&&x<21&&shade&&!lit?'H18':'H01',y:'A04'
+    },
+    'Blast Off':{
+      k:'D10',r:(x,y)=>y>20&&x<10?'F02':x+y>29?'F08':'F03',
+      p:'F23',w:(x,y)=>x+y<26||y<11||y>20?'H01':'C27',
+      v:(x,y,lit,shade)=>shade?'D02':'C13',
+      u:'D25',b:'C08',t:bevel('B20','C17','B06'),o:'A07',y:'A03'
+    },
+    'Palm Sunset':{
+      k:'D10',
+      // Sky and reflection share the same warm bands on the horizon.
+      y:(x,y)=>y<13?'H18':y<16?'A02':'A04',
+      p:(x,y)=>y<9?'D08':y<13?'E03':y<19?'G03':'F23',
+      r:(x,y)=>y<14?'E10':'F03',o:(x,y)=>y<17?'A07':'A06',
+      u:(x,y)=>y>19?'D25':'D14',v:'D09',b:'C05',t:'C17'
+    },
+    'Flower Basket':{
+      k:'G08',o:(x,y)=>y<5?'A06':y<14?'A07':y<22?'G20':'G07',
+      y:(x,y)=>y<15?'A04':x<12?'A11':'G05',
+      p:'E18',r:(x,y)=>y<14?'E10':x<15?'F03':'F08',
+      g:'B15',l:'B13',u:'D14',v:'D08',w:bevel('H01','H18','F22')
+    },
+    'Perlfuse Beads':{
+      // Keep the white sparkles in both eyes, the hair clip and the curls.
+      w:(x,y,lit,shade)=>y<5||y>20||x<8||x>23||y===12&&x===12||y===13&&x===20?
+        'H01':face(x,y,lit,shade),
+      k:(x,y)=>(y>10&&y<16&&x>9&&x<23)||y>21?'D10':'F07',
+      r:bevel('E04','E05','E07'),
+      p:(x,y)=>x>9&&x<23&&y>=15&&y<=16?'F22':y>20&&x>=11&&x<=13?'A23':y<=6?'E18':'E03',
+      t:'B06',b:'B12',y:gold,u:'D14'
+    },
+    'Princess Perlfuse':{
+      w:(x,y,lit,shade)=>y<9||x<9||x>20||y>=22||y===13&&(x===11||x===17)?
+        'H01':face(x,y,lit,shade),
+      k:(x,y)=>y===15&&(x===11||x===12||x===16||x===17)?'B07':
+        y>=12&&y<16&&x>=9&&x<=19?'D10':'F07',
+      y:gold,o:'G05',t:lagoon,b:'C08',
+      p:(x,y)=>y===16&&x>9&&x<21?'F22':x<13?'E18':'E03',
+      r:bevel('E04','E05','E07')
+    },
+    'Biscuit':{
+      k:(x,y)=>y>10&&y<23&&x>=7&&x<=21?'H07':'G08',
+      o:bevel('A11','G05','G20'),y:'A02',w:sugar,
+      p:(x,y)=>y<9?'A19':y<18?'F22':'E03',
+      r:ruby
+    },
+    'Bubble Drops':{
+      k:'D10',r:(x,y)=>y<20?'F03':x<18?'F02':'F08',
+      p:(x,y)=>y<19?'E03':'F23',
+      t:(x,y)=>y<10?'C02':'B06',b:'C08',
+      y:'A03',o:'A07',u:'D14',v:'D08',g:'B04',l:'B13',
+      w:(x,y)=>x<8||x>20?'C27':'H01'
+    },
+    'Royal Axolotl':{
+      k:(x,y)=>y>=16&&y<=22&&x>9&&x<30?'D10':'F07',
+      r:(x,y)=>y>=28?'E05':x<9||x>31?y<21?'E06':'F03':'F23',
+      p:bevel('E18','E03','E04'),w:(x,y,lit,shade)=>y<21?'H01':shade?'F22':'H18',
+      y:gold,o:'G05',t:'C11'
+    },
+    'Wizard Cat':{
+      k:'D10',
+      v:(x,y,lit,shade)=>y<9?'D02':shade&&!lit?'D09':lit&&!shade?'D19':'D08',
+      u:(x,y,lit,shade)=>y<10?shade?'D07':'D25':shade?'D25':'D14',
+      w:(x,y)=>y>22?'H18':'H01',
+      y:gold,o:(x,y)=>x>29?'A07':'G06',p:'E03',t:'C17',b:'C05'
+    },
+    'Firebird':{
+      // The feathers cool from ivory to apricot, red and wine at the tips.
+      k:(x,y)=>x>16&&x<26&&y>=8&&y<16?'H07':'F11',
+      r:(x,y,lit,shade)=>y>35?'F08':shade&&!lit?'F05':x<7||x>33?'F02':'F03',
+      p:(x,y)=>y<9?'A19':'F23',
+      o:bevel('A21','A07','F10'),y:bevel('A03','A04','A06'),
+      w:(x,y)=>y>15?'A24':'H01'
+    },
+    'Pocket Arcade':{
+      // A blue-black screen, brighter marquee, and a darker side panel.
+      k:(x,y)=>x>=10&&x<=29&&y>=12&&y<=21?'D10':'H06',
+      r:(x,y)=>y<11?'E10':'F03',p:(x,y)=>y>12?'E03':'E05',
+      u:(x,y)=>y===38||x>30?'D07':'D14',
+      b:(x,y)=>x>30?'C08':'C05',
+      v:(x,y)=>x<28?'D08':'D02',
+      t:(x,y)=>y<20?'C02':x>30?'C11':'C17',w:'H01',y:'A04'
+    },
+    'Berry Layers':{
+      k:'G08',r:ruby,p:(x,y)=>y<15?'E03':'F22',
+      y:(x,y)=>y<15?'A04':y>25?'A11':'A24',
+      o:(x,y)=>y<33?'G05':'G20',
+      w:(x,y,lit,shade)=>y>30||lit?'H01':shade?'E18':'H18',
+      g:'B15',l:'B02',v:'D19',t:'C17',b:'C08'
+    },
+    'Bear Balloon':{
+      // The basket and the pilot use warm browns instead of the balloon's gold.
+      k:(x,y)=>y>25?'G08':'D10',
+      o:(x,y)=>y<20?'A06':y<27?'G07':y<36?'G05':'G20',
+      y:(x,y)=>y>=36?'A06':y>=26?'A11':y<13?'A03':'A04',
+      r:ruby,p:rose,w:'H18',t:(x,y)=>y<12?'C17':'C11',b:'C08'
+    },
+    'Amber Peaks':{
+      k:(x,y)=>y<7?'D10':y>35?'C12':'D15',
+      u:(x,y)=>y<13?'D25':y<35?'D07':'C08',
+      v:(x,y)=>y<16?'D08':'D02',
+      b:(x,y)=>y<34?'C29':y<41?'C05':'D03',
+      p:(x,y)=>y<19?'E03':'F23',
+      r:'F03',o:'A06',y:(x,y)=>y<19?'A03':'A04',
+      t:(x,y)=>y>35?'C17':'C03',w:'H01'
+    },
+    'Sakura Tower':{
+      // The sky gets warmer towards the horizon. Keep the tower windows lit.
+      y:(x,y)=>{
+        const window=y>=17&&y<20&&x>=23&&x<=33||y>=21&&y<=22&&x>=21&&x<=35||
+          y>=28&&y<31&&x>=21&&x<=35||y>=32&&y<=33&&x>=20&&x<=36||y>=39&&x>=17&&x<=39
+        return window?'A04':y<17?'A02':y<27?'A11':'A21'
+      },
+      o:(x,y)=>x>23&&x<33&&y>=40?'G20':'A06',
+      k:(x,y)=>x<14&&y>24&&y<=50?'G08':'D10',
+      p:bevel('E18','E03','E05'),r:(x,y)=>x>=17&&x<=41||y>=46&&x>=13&&x<=38?'F03':'E07',
+      u:'D25',v:'D08',w:'H01'
+    },
+    'Jade Drake':{
+      k:(x,y)=>y>=18&&y<27&&(x>=14&&x<23||x>=34&&x<43)?'H07':'C12',
+      t:lagoon,g:(x,y,lit,shade)=>shade?'B12':'B04',
+      l:(x,y)=>y<30?'B13':'B02',
+      y:gold,o:(x,y)=>y<20?'G05':'A10',
+      u:(x,y)=>y<31?'D14':'D07',
+      v:'D08',p:'F22',w:'H01',b:'C05'
+    },
+    'Star Whale':{
+      // Nested twilight bands behind the whale and a pale sweep along its belly.
+      k:(x,y)=>y<14?'D10':y>=41?'D04':y>=26&&y<=31&&x>=11&&x<17?'H07':'D15',
+      b:(x,y)=>y<25?'C24':6*y-x<162?'C05':'C08',
+      t:(x,y)=>x>40?'C02':'C17',
+      w:(x,y)=>y>30&&y<40&&x<33?'C27':'H01',
+      v:(x,y)=>x<28&&y>32&&y<40?'D02':'D08',
+      y:(x,y)=>x<18&&y<24?'A03':'A04',
+      p:(x,y)=>y<10?'E18':'E03',r:'E05'
+    },
+    'Beacon Bay':{
+      t:(x,y)=>y<15?'C24':y<22?'C17':y<34?'C02':'B06',
+      b:(x,y)=>y>47?'C08':'C05',
+      w:(x,y)=>x<27&&y>14&&y<34?'H18':'H01',
+      y:(x,y)=>y<12?'A04':y<22?'A03':y<27?'A04':'A06',
+      k:(x,y)=>y<35?'D10':'C12',
+      r:ruby,v:'C13',u:'D02',g:'B15',l:'B02'
+    },
+    'Moss Cottage':{
+      k:(x,y)=>y<29?'F07':y<47?'G08':'B09',
+      r:(x,y)=>x+2*y<46?'F23':x+2*y<80?'F03':'F08',
+      w:(x,y,lit,shade)=>y<28?shade&&!lit?'F22':'H01':'A24',
+      g:(x,y)=>y<37?'B15':'B04',l:'B13',
+      p:(x,y)=>y<24?'F22':y<32?'E05':'E06',
+      o:(x,y)=>x<28?'A10':'G06',y:'A04',t:'B06',
+      u:'D07',v:(x,y)=>y<10?'D19':'D09'
+    }
+  }
+})()
+
+// Guides are immutable. Reuse each one for pattern previews, Perlfuse's
+// suggestions and incoming snapshots in Bead Together.
+const detailCache=new Map()
+function detailMap(j){
+  if(!detailCache.has(j))detailCache.set(j,paintDetails(j))
+  return detailCache.get(j)
+}
+function paintDetails(j){
+  const [name,,n]=patterns[j],base=maps[j],paint=detailPaint[name]
+  if(!paint)return base.slice()
+  return base.map((k,i)=>{
+    if(!k)return ''
+    const brush=paint[k]
+    if(typeof brush==='string')return brush
+    const x=i%n,y=Math.floor(i/n)
+    const lit=x===0||base[i-1]!==k||base[i-n]!==k
+    const shade=x===n-1||base[i+1]!==k||base[i+n]!==k
+    return brush(x,y,lit,shade)
+  })
+}
 // One lazy Web Audio context for the original pop and the tabletop sounds.
 // Decode each short clip once, only if the player actually uses it.
 const fx=(()=>{
@@ -3021,7 +3528,7 @@ for(let row=0;row<3;row++){
     const parent=group(shelf,x,y+.097,z)
     const jar=group(parent)
     mesh(jar,jarGlass,glass,0,0,0,false)
-    mesh(jar,jarFloor,mat(C[k],.28),0,.115,0,false)
+    const floor=mesh(jar,jarFloor,mat(C[k],.28),0,.115,0,false)
     mesh(jar,jarLips,lipMat,0,0,0,false)
     mesh(jar,jarGlints,gleam,0,1.21,0,false).renderOrder=2
     const jarBeads=pool(jar,smallGeo,beadMat,68,false)
@@ -3041,12 +3548,12 @@ for(let row=0;row<3;row++){
     sync(jarBeads)
     const cap=torus(parent,1.29,.055,new T.MeshBasicMaterial({color:0xfff8e5}),.03)
     cap.visible=false
-    jarByColor[k]={parent,jar,k,cap,x,z,y:y+.097}
+    jarByColor[k]={parent,jar,k,cap,floor,jarBeads,x,z,y:y+.097}
     racks.push(jarByColor[k])
   }
 }
 
-copies(shelf,new T.CylinderGeometry(1.03,1.03,.028,40),shelfColors,
+const rackBases=copies(shelf,new T.CylinderGeometry(1.03,1.03,.028,40),shelfColors,
   racks.map(({x,y,z,k})=>[x,y+.025,z,C[k]]),false)
 copies(shelf,new T.PlaneGeometry(3.8,3.8),shelfShadows,
   racks.map(({x,y,z})=>[x+.12,y+.016,z+.2,null,-PI/2]),false).receiveShadow=false
@@ -3117,6 +3624,7 @@ function arrange(){
   shelf.position.set(narrow?-5.93:-13.12,0,worldZ(narrow?12.7:-3.73))
   tray.scale.setScalar(narrow?.928:1-.068*tilt)
   tray.position.set(narrow?5.9:-13.12,0,worldZ(narrow?12.52:4.9))
+  positionLabels()
   if(ironing)positionIron(ironX,ironZ)
   atRest()
   scene.updateMatrixWorld(true)
@@ -3190,6 +3698,7 @@ function syncHeatMeshes(){
   heatDirty=false
 }
 function refreshBoard(){
+  syncTrace()
   base.visible=!ironing;fusing.visible=ironing;iron.visible=ironing
   if(ironing)return
   for(const o of [marks,faint,whiteRims,beads])o.count=0
@@ -3200,7 +3709,7 @@ function refreshBoard(){
     else if(m[i]){
       const dim=focus&&focus!==m[i]
       place(dim?faint:marks,x,.399,z,C[m[i]])
-      if(!dim&&m[i]==='w')place(whiteRims,x,.421,z,null,PI/2)
+      if(!dim&&paleColors.has(m[i]))place(whiteRims,x,.421,z,null,PI/2)
     }
   }
   for(const o of [marks,faint,whiteRims,beads])sync(o)
@@ -3313,9 +3822,9 @@ const dimensions=n=>n+' × '+n
 const patternPreviews=[]
 function drawPreview(pic){
   const j=Number(pic.dataset.preview),n=boardSize(j)
-  if(patternPreviews[j])return
-  thumb(pic,maps[j],false,n*Math.min(14,Math.floor(330/n)))
-  patternPreviews[j]=pic
+  if(patternPreviews[projectSlot(j)])return
+  thumb(pic,projectMap(j),false,n*Math.min(14,Math.floor(330/n)))
+  patternPreviews[projectSlot(j)]=pic
 }
 function picker(filter=0){
   if(gesture||ironing||pour||won||inLesson())return
@@ -3354,21 +3863,21 @@ function picker(filter=0){
       if(size&&size!==n)continue
       const b=document.createElement('button')
       const goal=patternCounts[j]
-      const placed=state.boards[j]?.filter(Boolean).length||0
-      const fused=state.album.some(item=>item.name===name)
+      const placed=state.boards[projectSlot(j)]?.filter(Boolean).length||0
+      const fused=state.album.some(item=>item.name===albumTitle(j))
       b.dataset.pattern=j
       b.setAttribute('aria-current',id===j)
       if(j>=firstNew)b.classList.add('fresh')
-      const pic=patternPreviews[j]||document.createElement('canvas')
+      const pic=patternPreviews[projectSlot(j)]||document.createElement('canvas')
       pic.dataset.preview=j
       pic.style.aspectRatio='1'
       b.append(pic)
-      if(!patternPreviews[j]){
+      if(!patternPreviews[projectSlot(j)]){
         if(previews)previews.observe(pic)
         else drawPreview(pic)
       }
       const label=document.createElement('strong')
-      label.textContent=name
+      label.textContent=albumTitle(j)
       const info=document.createElement('small')
       info.textContent=n+'×'+n+' · '+(placed?placed+'/':'')+goal+' beads'
       b.append(label,info)
@@ -4039,7 +4548,7 @@ function startLesson(){
   if(gesture||pour||won||ironing||inLesson())return
   modal.close()
   lessonReturn={
-    id,tool,jar,historyList,redoList,span,col0,row0,tilt:viewTarget,
+    id,tool,jar:jar?.k,historyList,redoList,span,col0,row0,tilt:viewTarget,
     // Keep the actual tray objects, including the current tool load.
     loose,loadout,settling
   }
@@ -4060,7 +4569,7 @@ function leaveLesson(){
   settling=back.settling
   tilt=viewTarget=back.tilt
   setWindow(back.span,back.col0,back.row0)
-  if(back.jar)takeJar(back.jar)
+  if(back.jar)takeJar(ensureJar(back.jar))
   mouse=parkedPointer()
   update()
 }
@@ -4081,11 +4590,11 @@ function advice(placed,left){
       'Round beads still need heat. Glide over the last ones and I’ll save the design in Collection.',
       {peg:i})
   }
-  if(pour)return say('Here come the '+nameOf(pour.k).toLowerCase()+' beads!','',null)
+  if(pour)return say('Here come the '+spokenColor(pour.k)+' beads!','',null)
   if(!jar&&!loadout&&resumablePass())return say('Ready to finish? Tap Resume ironing.',
     'I’ve kept the beads you fused. Changing the design starts a fresh ironing pass.',{button:'fuse'})
-  if(jar)return say('Tap the pink tray to pour your '+nameOf(jar.k).toLowerCase()+' beads.',
-    'Tap the tray or drag the jar over it. One pour fits up to '+Math.min(N,cap)+' beads. I’ll measure out just what the pattern needs.',
+  if(jar)return say('Tap the pink tray to pour your '+spokenColor(jar.k)+' beads.',
+    'Tap the tray or drag the jar over it. One pour fits up to '+Math.min(pourLimit(),cap)+' beads.'+(id<0?'':' I’ll measure out just what the pattern needs.'),
     {tray:true})
   if(loadout){
     const k=loadout.k
@@ -4113,7 +4622,7 @@ function advice(placed,left){
     }
     if(tool==='pen')return say(loadout.n+' loaded. Drag across the pegs to draw.',
       'A single stroke can cross several rows. I’ll skip occupied spots and colors that don’t match.',{peg:i})
-    return say(lesson?'Now tap the glowing pink peg.':id<0?'Pick any empty peg for your '+nameOf(k).toLowerCase()+' bead.':'Place your '+nameOf(k).toLowerCase()+' bead on a matching peg.',
+    return say(lesson?'Now tap the glowing pink peg.':id<0?'Pick any empty peg for your '+spokenColor(k)+' bead.':'Place your '+spokenColor(k)+' bead on a matching peg.',
       'Tap the peg to set your bead down. The tweezers can also lift a placed bead and move it or return it to the tray.',{peg:i})
   }
   if(id>=0&&complete())return say(lesson?'A perfect little heart! Tap Iron design.':'Every peg is filled! Tap Iron design.',
@@ -4131,10 +4640,17 @@ function advice(placed,left){
   }
   if(loose.length>=cap)return say('Let’s empty the tray to make room.',
     'Empty tray puts the loose beads back on the shelf. Your design stays on the board.',{button:'empty'})
-  const preferred=lesson?'p':id<0?'r':m.find((k,i)=>k&&!a[i])
+  const preferred=lesson?'p':id<0?racks[0].k:m.find((k,i)=>k&&!a[i])
   const color=nameOf(preferred),count=left?.[preferred]??remaining(preferred)
+  if(id<0&&traceActive())return richMode()?say('Tap a peg to pick its closest shade.',
+    'With an empty tool, tap an empty peg to match the picture. You can also pick matches in Colors.',{button:'colors'}):
+    say('Open Colors for shades from your image.','Choose Full chart, then From image. Or keep the starter shelf and pick by eye.',{button:'colors'})
   if(mobileGPU&&N>29&&!zoomed()&&!n)return say('Spread two fingers to zoom in, then pick a jar.',
     'Drag with two fingers to move around. Pinch to zoom out or tap the magnifier to see the whole board.',{button:'zoom'})
+  if(!jarByColor[preferred])return say('Tap Colors to find '+preferred+'.',
+    'You need '+count+' more '+color+' beads. Choose the code in Colors to bring out its jar.',{button:'colors'})
+  if(id<0&&!n&&!traceActive())return say('Draw freely or tap Image to trace a picture.',
+    'Choose a photo to put under the pegs. Open Colors and select Full chart for suggested shades.',{button:'trace'})
   const text=lesson?'Let’s make a heart! Pick the Pink jar.':
     id===portraitId&&!n?'That’s me! Start with the '+color+' jar.':
     id<0?'Which color do you love? Pick any jar.':
@@ -4174,6 +4690,7 @@ function positionCue(){
   let pos,diameter
   if(target.jar){
     const q=jarByColor[target.jar],s=shelf.scale.x
+    if(!q){cue.hidden=true;return}
     pos=screenPos(shelf.position.x+s*q.x,shelf.position.z+s*q.z,(q.y+1.75)*s)
     diameter=unit*s*2.68
   }else if(target.tray){
@@ -4274,6 +4791,7 @@ function showMentor(){
       </div>
       <section id="instructions" hidden style="--load:#31b775">
         ${list}
+        ${practice?'':'<p>On 29 × 29 and larger patterns, open Colors for a detailed version with its own save. In Free play, use Image to trace a picture. Select Full chart in Colors to match its shades.</p>'}
         <p>Pinch to zoom and drag with two fingers to move. You can also zoom with the magnifier or Z, then use the arrows or drag on the small preview. Escape puts things back. Use Ctrl or Cmd + Z to undo.</p>
       </section>
       <div id="guideOptions">
@@ -4298,7 +4816,7 @@ function showMentor(){
   $('portraitArt').onclick=showPrincess
   $('backToGuide').onclick=backToGuide
   if(canStart){
-    thumb($('tryPortrait').querySelector('canvas'),maps[portraitId],true,174)
+    thumb($('tryPortrait').querySelector('canvas'),projectMap(portraitId),true,174)
     $('tryPortrait').onclick=()=>{modal.close();load(portraitId);pop()}
   }
   $('startLesson').onclick=canStart?startLesson:()=>modal.close()
@@ -4342,6 +4860,595 @@ function showMentor(){
 $('help').onclick=$('guide').onclick=showMentor
 $('mentor').onclick=()=>talkToPerlfuse()
 $('leaveLesson').onclick=leaveLesson
+// The image is a guide on a separate plane. It never enters a peg array,
+// undo history, multiplayer packet, collection item or exported design.
+function openTrace(){traceEditor.open()}
+function syncTrace(){traceEditor.sync()}
+function traceColors(){return traceEditor.current()?.colors.slice()||[]}
+function traceActive(){return !!traceEditor.current()?.visible}
+function traceColorAt(i){
+  const guide=traceEditor.current()
+  return guide?.visible&&Number.isInteger(i)?guide.pixels[i]||'':''
+}
+
+const traceEditor=(()=>{
+  const sessions=new Map()
+  const current=()=>id<0&&!ironing?sessions.get(N)?.guide:null
+  const canvas=(w,h=w)=>{
+    const c=document.createElement('canvas')
+    c.width=w;c.height=h
+    return c
+  }
+
+  // Persist only a resized, locally re-encoded image, keyed by board size.
+  // Opening an unrelated pattern never opens the local photo database.
+  let database
+  async function store(n,record){
+    const db=await (database??=new Promise((resolve,reject)=>{
+      const req=indexedDB.open('beadPopGuides',1)
+      req.onupgradeneeded=()=>req.result.createObjectStore('guides')
+      req.onsuccess=()=>resolve(req.result)
+      req.onerror=()=>reject(req.error)
+      req.onblocked=()=>reject()
+    }))
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('guides',record===undefined?'readonly':'readwrite')
+      const guides=tx.objectStore('guides')
+      const request=record===undefined?guides.get(n):record?guides.put(record,n):guides.delete(n)
+      tx.oncomplete=()=>resolve(request.result)
+      tx.onabort=()=>reject(tx.error)
+    })
+  }
+  async function decode(file){
+    if(file.size>32*1024*1024)throw Error('Choose a smaller image, up to 32 MB.')
+    // Inspect the actual bytes before decoding. File extensions and the
+    // browser-provided MIME type are only hints, especially after a drop.
+    const b=new Uint8Array(await file.slice(0,12).arrayBuffer())
+    const starts=(...bytes)=>bytes.every((v,i)=>b[i]===v)
+    const png=starts(137,80,78,71,13,10,26,10)
+    const jpeg=starts(255,216,255)
+    const webp=starts(82,73,70,70)&&String.fromCharCode(...b.slice(8))==='WEBP'
+    if(!png&&!jpeg&&!webp)throw Error('Choose a PNG, JPG or WebP image.')
+    const bitmap=await createImageBitmap(file.slice(0,file.size,png?'image/png':jpeg?'image/jpeg':'image/webp'))
+    try{
+      const scale=Math.min(1,1536/Math.max(bitmap.width,bitmap.height))
+      const image=canvas(Math.max(1,Math.round(bitmap.width*scale)),Math.max(1,Math.round(bitmap.height*scale)))
+      const ctx=image.getContext('2d')
+      ctx.imageSmoothingQuality='high'
+      ctx.drawImage(bitmap,0,0,image.width,image.height)
+      return image
+    }finally{bitmap.close()}
+  }
+  function encode(image){
+    return new Promise((resolve,reject)=>image.toBlob(blob=>blob?resolve(blob):reject(),'image/png'))
+  }
+
+  // Positions use fractions of the whole board, so the preview, chart
+  // samples, and 3D texture share exactly the same crop.
+  function paint(ctx,guide,n,drawGrid=true){
+    const {image,fill,scale,x,y}=guide
+    const size=ctx.canvas.width
+    const ratio=size*scale/100/(fill?Math.min:Math.max)(image.width,image.height)
+    const w=image.width*ratio,h=image.height*ratio
+    ctx.drawImage(image,size*(.5+x)-w/2,size*(.5+y)-h/2,w,h)
+    if(!drawGrid||!guide.grid)return
+    ctx.beginPath()
+    for(let i=1;i<n;i++){
+      const d=size*i/n
+      ctx.moveTo(d,0);ctx.lineTo(d,size)
+      ctx.moveTo(0,d);ctx.lineTo(size,d)
+    }
+    ctx.strokeStyle='#582e4b78';ctx.lineWidth=Math.max(1,size/n*.05)
+    ctx.stroke()
+  }
+  function swatches(guide,n){
+    // Average one square per peg before matching. Ignore transparent
+    // padding, the grid, the player's beads and the guide's display opacity.
+    const ctx=canvas(n).getContext('2d')
+    ctx.imageSmoothingQuality='high'
+    paint(ctx,guide,n,false)
+    const data=ctx.getImageData(0,0,n,n).data,counts=new Map()
+    guide.pixels=Array(n*n).fill('')
+    for(let i=0;i<data.length;i+=4){
+      if(data[i+3]<32)continue
+      const code=nearestChart(data[i],data[i+1],data[i+2])
+      guide.pixels[i/4]=code
+      counts.set(code,1+(counts.get(code)||0))
+    }
+    return [...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a))
+  }
+  function session(n){
+    if(sessions.has(n))return sessions.get(n)
+    const entry={guide:null}
+    sessions.set(n,entry)
+    entry.ready=store(n).then(async record=>{
+      if(!record)return
+      const guide={...record.options,image:await decode(record.blob),blob:record.blob}
+      guide.colors=swatches(guide,n)
+      entry.guide=guide
+      if(id<0&&N===n&&!ironing)traceChanged()
+    }).catch(()=>{entry.localOnly=true})
+    return entry
+  }
+
+  let plane,mapped
+  function sync(){
+    if(id<0&&!ironing)session(N)
+    const guide=current()
+    if(!guide?.visible){
+      if(plane){
+        plane.visible=false
+        plane.material.map?.dispose()
+        plane.material.map=null
+        mapped=null
+      }
+      return
+    }
+    if(!plane){
+      plane=mesh(base,new T.PlaneGeometry(1,1),
+        new T.MeshBasicMaterial({transparent:true,depthWrite:false}),0,floorY+.007,0,false)
+      plane.name='Image guide'
+      plane.rotation.x=-PI/2
+      plane.receiveShadow=false
+      plane.renderOrder=-1
+    }
+    const mat=plane.material
+    if(guide!==mapped){
+      mat.map?.dispose()
+      const surface=canvas(1024)
+      paint(surface.getContext('2d'),guide,N)
+      mat.map=new T.CanvasTexture(surface)
+      mat.map.colorSpace=T.SRGBColorSpace
+      mat.map.anisotropy=4
+      mat.opacity=guide.opacity/100
+      mat.needsUpdate=true
+      mapped=guide
+    }
+    plane.visible=true
+    plane.scale.set(span,span,1)
+    mat.map.repeat.set(span/N,span/N)
+    mat.map.offset.set(col0/N,1-(row0+span)/N)
+  }
+
+  function open(){
+    if(id>=0||ironing||gesture||pour||won)return
+    mouse=parkedPointer();wake()
+    const n=N,entry=session(n)
+    const art='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="m3 17 5-4 3 3 5-6 5 5"/></svg>'
+    const grid='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>'
+    const slider=(label,key,low,high)=>`<label for="trace${key}">${label}<output id="trace${key}Value"></output>
+      <input id="trace${key}" type="range" min="${low}" max="${high}"></label>`
+    show(`<section id="traceEditor" aria-label="Image guide">
+      <div class="traceTitle">${art}<h2>Image guide</h2><span>${dimensions(n)}</span>${closeButton}</div>
+      <div class="traceLayout">
+        <div class="traceFrame">
+          <canvas id="tracePreview" tabindex="-1" aria-label="Guide under your current beads"></canvas>
+        </div>
+        <div class="traceTools">
+          <div id="traceIntro">
+            <div class="traceSample" aria-hidden="true">${art}${icon('spark')}${icon('spark')}</div>
+            <strong>Trace your own picture</strong>
+            <p>Place a photo or drawing under the pegs. Your beads stay where they are.</p>
+          </div>
+          <input id="traceFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <div class="traceSource">
+            <button id="traceChoose">${icon('plus')}<span>Choose image</span></button>
+            <button id="traceVisible" hidden>Hide</button>
+          </div>
+          <small id="tracePrivacy">PNG, JPG or WebP · Stays on this device</small>
+          <div id="traceOptions" hidden>
+            <div class="traceModes">
+              <div role="group" aria-label="Image size">
+                <button id="traceFit">Fit</button><button id="traceCover">Fill</button>
+              </div>
+              <button id="traceGrid">${grid}Grid</button>
+              <button id="traceReset" title="Reset position and scale" aria-label="Reset position and scale">${icon('undo')}</button>
+            </div>
+            <div class="traceSliders">${slider('Scale','Scale',25,300)}${slider('Opacity','Opacity',10,100)}</div>
+          </div>
+          <p id="traceStatus" role="status"></p>
+        </div>
+      </div>
+      <div class="traceActions">
+        <button id="traceRemove" hidden>${icon('clear')}Remove</button>
+        <button id="traceCancel">Cancel</button>
+        <button id="traceApply" class="primary" disabled>${icon('check')}Apply</button>
+      </div>
+    </section>`,true)
+    const editor=$('traceEditor'),preview=$('tracePreview'),file=$('traceFile')
+    const ctx=preview.getContext('2d'),apply=$('traceApply'),status=$('traceStatus')
+    const live=()=>modal.open&&editor.isConnected&&id<0&&N===n&&!ironing
+    // Composite only the preview. A separate transparent bead layer keeps
+    // dragging inexpensive even on the largest boards.
+    const size=n*Math.ceil(720/n),step=size/n
+    preview.width=preview.height=size
+    const layer=canvas(size),pegs=layer.getContext('2d')
+    a.forEach((k,i)=>{
+      const x=(i%n+.5)*step,y=(Math.floor(i/n)+.5)*step
+      if(k)pegs.drawImage(previewTile(k,false),x-step/2,y-step/2,step,step)
+      else{
+        dot(pegs,x,y+step*.03,step*.117,'#54324b47')
+        dot(pegs,x,y,step*.099,'#ffffffbd')
+      }
+    })
+    let draft=null,loading=true,serial=0,drag=null
+    const set=(name,on)=>$(name).setAttribute('aria-pressed',String(on))
+    function draw(){
+      ctx.clearRect(0,0,size,size)
+      if(draft?.visible){
+        ctx.globalAlpha=draft.opacity/100
+        paint(ctx,draft,n)
+        ctx.globalAlpha=1
+      }
+      ctx.drawImage(layer,0,0)
+    }
+    function refresh(message=''){
+      const removing=!draft&&!!entry.guide
+      const visible=!!draft?.visible
+      editor.classList.toggle('hasGuide',!!draft)
+      $('traceIntro').hidden=!!draft
+      $('traceChoose').querySelector('span').textContent=draft?'Replace image':'Choose image'
+      $('traceVisible').hidden=$('traceRemove').hidden=$('traceOptions').hidden=!draft
+      $('traceOptions').inert=!visible
+      preview.tabIndex=visible?0:-1
+      apply.disabled=loading||(!draft&&!removing)
+      if(draft){
+        $('traceVisible').textContent=visible?'Hide':'Show'
+        set('traceGrid',draft.grid)
+        set('traceFit',!draft.fill)
+        set('traceCover',draft.fill)
+        for(const key of ['Scale','Opacity']){
+          const value=draft[key.toLowerCase()]
+          $('trace'+key).value=value
+          $('trace'+key+'Value').textContent=value+'%'
+        }
+      }
+      status.textContent=message||(loading?'Opening image…':removing?'Apply to remove this guide. Your beads will stay here.':
+        draft&&!visible?'This guide will stay hidden until you show it again.':
+        visible?'Drag to move. Find matching shades in Colors → Full chart → From image.':
+        'Drop an image here or choose one from your device.')
+      draw()
+    }
+    refresh()
+    entry.ready.then(()=>{
+      if(!live())return
+      if(entry.localOnly)$('tracePrivacy').textContent='PNG, JPG or WebP · Available for this session'
+      if(serial)return
+      loading=false
+      if(entry.guide)draft={...entry.guide}
+      refresh()
+    })
+    async function select(source){
+      const token=++serial
+      loading=true
+      refresh()
+      try{
+        await entry.ready
+        if(!live()||token!==serial)return
+        if(entry.guide&&!draft)draft={...entry.guide}
+        const image=await decode(source)
+        if(!live()||token!==serial)return
+        const blob=await encode(image)
+        if(!live()||token!==serial)return
+        draft={image,blob,scale:100,x:0,y:0,fill:false,opacity:60,visible:true,grid:false}
+        loading=false
+        refresh()
+      }catch(error){
+        if(!live()||token!==serial)return
+        loading=false
+        refresh(error?.name==='Error'?error.message:'Couldn’t read that image. Try a PNG, JPG or WebP.')
+      }
+    }
+    $('traceChoose').onclick=()=>file.click()
+    file.onchange=()=>{if(file.files[0])select(file.files[0]);file.value=''}
+    editor.ondragover=e=>{e.preventDefault()}
+    editor.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0])select(e.dataTransfer.files[0])}
+    $('traceVisible').onclick=()=>{draft.visible=!draft.visible;refresh()}
+    $('traceGrid').onclick=()=>{draft.grid=!draft.grid;refresh()}
+    function center(fill){
+      Object.assign(draft,{fill,scale:100,x:0,y:0})
+      refresh()
+    }
+    $('traceFit').onclick=()=>center(false)
+    $('traceCover').onclick=()=>center(true)
+    $('traceReset').onclick=()=>center(draft.fill)
+    for(const key of ['Scale','Opacity'])$('trace'+key).oninput=e=>{
+      draft[key.toLowerCase()]=Number(e.target.value)
+      refresh()
+    }
+    function position(x,y){
+      const {image,scale,fill}=draft
+      const unit=.5*scale/100/(fill?Math.min:Math.max)(image.width,image.height)
+      // Keep a small portion of the photo within reach.
+      const dx=.45+image.width*unit,dy=.45+image.height*unit
+      draft.x=clamp(x,-dx,dx);draft.y=clamp(y,-dy,dy)
+      draw()
+    }
+    preview.onpointerdown=e=>{
+      if(!draft?.visible||!e.isPrimary||e.button!==0)return
+      preview.setPointerCapture(e.pointerId)
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:draft.x,top:draft.y}
+    }
+    preview.onpointermove=e=>{
+      if(drag?.id!==e.pointerId||!draft?.visible)return
+      position(drag.left+(e.clientX-drag.x)/preview.clientWidth,drag.top+(e.clientY-drag.y)/preview.clientHeight)
+    }
+    preview.onlostpointercapture=()=>{drag=null}
+    preview.onkeydown=e=>{
+      if(!draft?.visible||!e.key.startsWith('Arrow'))return
+      e.preventDefault()
+      position(draft.x+((e.key==='ArrowRight')-(e.key==='ArrowLeft'))/n,
+        draft.y+((e.key==='ArrowDown')-(e.key==='ArrowUp'))/n)
+    }
+    $('traceRemove').onclick=()=>{serial++;draft=null;loading=false;refresh()}
+    $('traceCancel').onclick=()=>modal.close()
+    apply.onclick=async()=>{
+      if(!live()||loading)return
+      if(draft){
+        draft.colors=swatches(draft,n)
+        if(!draft.colors.length)return refresh('No colors are visible. Reset the position or choose a different picture.')
+      }
+      const value=draft
+      loading=true
+      editor.inert=true
+      status.textContent='Saving on this device…'
+      entry.guide=value
+      traceChanged()
+      let warning
+      try{
+        let record=null
+        if(value){
+          const {image,colors,pixels,blob,...options}=value
+          record={blob,options}
+        }
+        // Keep the dialog open until IndexedDB has committed. Returning
+        // sooner can lose a change when the page is reloaded immediately.
+        await store(n,record)
+      }catch{
+        warning=value?'Image available for this session only.':'Couldn’t remove the saved copy from this device.'
+      }
+      if(live())modal.close()
+      if(warning)studioToast(warning)
+    }
+  }
+  return {current,sync,open}
+})()
+state.detail??={}
+state.fullFree??={}
+state.recent??=[]
+const hasDetails=j=>j>=0&&boardSize(j)>=29
+const richMode=(j=id)=>j<0?!!state.fullFree[j]:hasDetails(j)&&!!state.detail[j]
+const projectSlot=(j=id)=>j>=0&&richMode(j)?'detail:'+j:j
+const projectMap=j=>j>=0&&richMode(j)?detailMap(j):maps[j]
+const albumTitle=j=>patterns[j][0]+(richMode(j)?' · Detailed':'')
+const paleColors=new Set(['w',...chartCodes.filter((k,i)=>shadeLabs[i][0]>.88)])
+// This picker is shared by the studio and the two independent player seats.
+// Keep each filter, scroll region and keyboard selection local to its owner.
+function colorPicker(container,{codes=chartCodes,onPick,active,counts,imageCodes=[],recent=[]}){
+  const root=document.createElement('div')
+  root.className='shadeBook'
+  container.replaceChildren(root)
+  const classic=codes.every(k=>k.length===1)
+  const filters=[['all',classic?'Starter colors':'All']]
+  if(imageCodes.length)filters.push(['image','From image'])
+  if(recent.length)filters.push(['recent','Recent'])
+  if(!classic&&!counts)for(const family of Object.keys(chartFamilies)){
+    if(codes.some(k=>k.startsWith(family)))filters.push([family,family])
+  }
+  root.innerHTML=`<div class="shadeTools" ${classic?'hidden':''}>
+    <input type="search" class="shadeQuery" autocomplete="off" maxlength="20" placeholder="Find a code, e.g. A04" aria-label="Find a color by code">
+    <span class="shadeCount" role="status"></span></div>
+    <div class="shadeTabs" role="group" aria-label="Filter colors" ${filters.length<2?'hidden':''}></div>
+    <div class="shadeScroll" tabindex="0" aria-label="Bead colors"></div>`
+  const input=root.querySelector('.shadeQuery'),tabs=root.querySelector('.shadeTabs'),scroll=root.querySelector('.shadeScroll')
+  let selected=imageCodes.length?'image':'all'
+  for(const [key,label] of filters){
+    const b=document.createElement('button')
+    b.dataset.family=key
+    b.textContent=label
+    b.title=chartFamilies[key]||label
+    b.setAttribute('aria-label',chartFamilies[key]?label+' · '+chartFamilies[key]:label)
+    tabs.append(b)
+  }
+  function draw(){
+    for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.family===selected)
+    const query=input.value.trim().toUpperCase().replace(/^([A-HM])(\d)$/,'$10$2')
+    const group=selected==='image'?imageCodes:selected==='recent'?recent:codes
+    const list=group.filter(k=>query?k.includes(query):selected.length>1||k[0]===selected)
+    root.querySelector('.shadeCount').textContent=list.length+' '+(list.length===1?'color':'colors')
+    const grouped=!query&&selected==='all'&&!classic&&!counts
+    const frag=document.createDocumentFragment()
+    let last='',grid
+    for(const k of list){
+      if(!grid||grouped&&last!==k[0]){
+        last=k[0]
+        const h=document.createElement('h3')
+        h.textContent=counts?'Beads left to place':classic?'Pick a jar':selected==='image'?'Closest matches · most used first':selected==='recent'?'Recently picked':query?'Matches':last+' · '+chartFamilies[last]
+        grid=document.createElement('div')
+        grid.className='shadeGrid'
+        frag.append(h,grid)
+      }
+      const b=document.createElement('button'),label=nameOf(k)
+      b.className='swatch'
+      b.dataset.code=k
+      b.setAttribute('aria-pressed',active===k)
+      b.style.setProperty('--shade',C[k])
+      b.innerHTML='<i></i><b>'+label+'</b>'+(counts?'<small>'+(counts[k]||'Done ✓')+'</small>':'')
+      b.title=label+(counts?' · '+counts[k]+' left':' · '+C[k].toUpperCase())
+      b.disabled=!!counts&&!counts[k]
+      grid.append(b)
+    }
+    if(!list)frag.append('No matches. Try a code like A04.')
+    scroll.replaceChildren(frag)
+    scroll.scrollTop=0
+  }
+  input.oninput=()=>{selected='all';draw()}
+  input.onkeydown=e=>{
+    if(e.key==='Enter'){e.preventDefault();scroll.querySelector('.swatch:enabled')?.click()}
+  }
+  tabs.onclick=e=>{
+    const b=e.target.closest('[data-family]')
+    if(!b)return
+    selected=b.dataset.family
+    input.value=''
+    draw()
+  }
+  scroll.onclick=e=>{
+    const b=e.target.closest('.swatch')
+    if(b&&!b.disabled)onPick(b.dataset.code)
+  }
+  draw()
+  return ()=>root.remove()
+}
+const rainbowShelf=['F25','E05','G05','A04','B02','B08','B19','C05','D03','D14','H15','H01']
+function setShelf(colors){
+  for(const item of racks)delete jarByColor[item.k]
+  for(const [i,item] of racks.entries()){
+    const k=colors[i]
+    jarByColor[k]=item
+    if(item.k===k)continue
+    item.k=k
+    item.floor.material.color.set(C[k])
+    tint.set(C[k])
+    for(let j=0;j<item.jarBeads.count;j++)item.jarBeads.setColorAt(j,tint)
+    sync(item.jarBeads)
+    rackBases.setColorAt(i,tint)
+  }
+  sync(rackBases)
+  positionLabels()
+}
+function refreshShelf(){
+  if(!richMode())return setShelf(jarKeys)
+  const colors=id<0?[...state.recent,...rainbowShelf]:[...m.filter((k,i)=>k&&!a[i]),...m.filter(Boolean)]
+  setShelf([...new Set(colors)].slice(0,12))
+}
+function ensureJar(k){
+  if(jarByColor[k])return jarByColor[k]
+  const colors=racks.map(q=>q.k)
+  // Keep previously picked jars within reach, replacing an unused jar first.
+  const replace=id<0?colors.findLastIndex(c=>!state.recent.includes(c)):colors.findIndex(c=>!remaining(c))
+  colors[replace<0?colors.length-1:replace]=k
+  setShelf(colors)
+  return jarByColor[k]
+}
+function pickColorJar(k){
+  if(pour||gesture||ironing||won)return
+  if(jar?.k!==k)returnJar()
+  if(id<0&&k.length===3)state.recent=[k,...state.recent.filter(c=>c!==k)].slice(0,12)
+  mouse=null
+  takeJar(ensureJar(k))
+}
+function positionLabels(){
+  const tags=$('jarTags')
+  tags.hidden=ironing||!richMode()
+  if(tags.hidden)return
+  const s=shelf.scale.x
+  for(const [i,q] of racks.entries()){
+    let tag=tags.children[i]
+    if(!tag){tag=document.createElement('span');tags.append(tag)}
+    tag.hidden=q===jar
+    const [x,y]=screenPos(shelf.position.x+s*q.x,shelf.position.z+s*q.z,(q.y+.42)*s)
+    tag.style.left=x+'px'
+    tag.style.top=y+'px'
+    setLabel(tag,q.k)
+  }
+}
+let toastTimer
+function studioToast(text){
+  clearTimeout(toastTimer)
+  const toast=$('studioToast')
+  toast.textContent=text
+  toast.hidden=false
+  toastTimer=setTimeout(()=>toast.hidden=true,3300)
+}
+function traceChanged(){
+  syncTrace()
+  if(id<0&&!ironing)updateGuide()
+  $('trace').classList.toggle('active',traceActive())
+  wake()
+}
+function updatePaletteUI(){
+  const showControls=!ironing&&(id<0||hasDetails(id))
+  $('artControls').hidden=!showControls
+  $('trace').hidden=id>=0
+  $('trace').classList.toggle('active',traceActive())
+  $('colors').classList.toggle('active',richMode())
+  $('colors').disabled=$('trace').disabled=!!pour||won
+  positionLabels()
+  return showControls
+}
+// With an empty tool, a guided peg acts like an eyedropper. Only pick up
+// existing stock when the requested shade is already in the tray.
+function pegShade(i){
+  return i>=0&&richMode()&&!a[i]?(id<0?traceColorAt(i):m[i]):''
+}
+function matchPeg(i){
+  const k=pegShade(i)
+  if(!k||jar||loadout)return
+  const nearest=loose.findIndex(bead=>bead.k===k)
+  if(nearest<0)pickColorJar(k)
+  else{
+    remember(snapshot())
+    pickStock({nearest})
+    mouse=parkedPointer()
+  }
+}
+function pourLimit(){
+  return id<0&&richMode()&&[1,5,12].includes(state.portion)?state.portion:N
+}
+function openColors(){
+  if(gesture||pour||won||ironing||inLesson()||id>=0&&!hasDetails(id))return
+  mouse=parkedPointer();wake()
+  const free=id<0
+  const detailed=free?chartCodes:[...new Set(detailMap(id).filter(Boolean))]
+  show(`<div id="colorsDialog">
+    <div class="libraryHead"><h2>Bead colors</h2>${closeButton}</div>
+    <div class="paletteMode" role="group" aria-label="Choose a palette">
+      <button id="simplePalette">Starter · 12</button>
+      <button id="fullPalette"><i class="wheel"></i>${free?'Full chart':'Detailed'} · ${detailed.length}</button>
+    </div><p></p>
+    <div id="portions" role="group" aria-label="Beads per pour" hidden>
+      <b>Per pour</b><button data-limit="1">1</button><button data-limit="5">5</button>
+      <button data-limit="12">12</button><button data-limit="0">Full</button>
+    </div><div id="shadePicker"></div>
+  </div>`)
+  function render(full){
+    if(richMode()!==full){
+      if(free){
+        returnJar()
+        state.fullFree[id]=full
+        refreshShelf();update()
+      }else load(id,full)
+    }
+    $('simplePalette').setAttribute('aria-pressed',!full)
+    $('fullPalette').setAttribute('aria-pressed',full)
+    $('portions').hidden=!free||!full
+    for(const option of $('portions').querySelectorAll('button')){
+      const limit=Number(option.dataset.limit)
+      option.setAttribute('aria-pressed',(state.portion||0)===limit)
+      option.onclick=()=>{
+        state.portion=limit
+        save()
+        for(const other of $('portions').querySelectorAll('button'))other.setAttribute('aria-pressed',other===option)
+      }
+    }
+    const image=free?traceColors():[]
+    $('colorsDialog').querySelector('p').textContent=free?
+      traceActive()&&full?'Tap an empty peg with an empty tool to pick its closest shade.':
+      image.length&&!full?'Choose Full chart for matches from your image.':'Pick a jar, then pour it into the pink tray. Your art stays in place.':
+      full?'Separate save. Tap any unfilled color on the board to get its jar.':'Each version has its own save. Pick a color to grab its jar.'
+    const codes=full?detailed:[...jarKeys].filter(k=>free||m.includes(k))
+    colorPicker($('shadePicker'),{codes,active:jar?.k||loadout?.k,
+      imageCodes:full?image:[],recent:free&&full?state.recent:[],
+      counts:free?null:Object.fromEntries(codes.map(k=>[k,remaining(k)])),
+      onPick:k=>{modal.close();if(jar?.k!==k)pickColorJar(k)}})
+  }
+  $('simplePalette').onclick=()=>render(false)
+  $('fullPalette').onclick=()=>render(true)
+  render(richMode())
+}
+$('colors').onclick=openColors
+$('trace').onclick=()=>{if(!gesture&&!pour&&!ironing&&!won&&id<0)openTrace()}
 let jar=null,pour=null,loose=[],loadout=null,gesture=null,mouse=null,settling=0
 let lift=null,landing=null
 let tipTime=0,viewTarget=0,frame=0,lastTime=0,hoverKey='',touching=false
@@ -4352,11 +5459,12 @@ const boardSessions=new Map()
 const pausedPasses=new Map()
 const currentView=()=>[span,col0,row0]
 function resumablePass(){
-  const pass=pausedPasses.get(id)
+  const pass=pausedPasses.get(projectSlot())
   return pass&&a.every((k,i)=>pass.map[i]===k)?pass:null
 }
 const cap=42
-const nameOf=k=>names[keys.indexOf(k)]
+const nameOf=k=>names[keys.indexOf(k)]||k
+const spokenColor=k=>k.length===1?nameOf(k).toLowerCase():k
 const countOf=(arr,k)=>arr.reduce((n,c)=>n+(c===k),0)
 function remaining(k){return countOf(m,k)-countOf(a,k)}
 function complete(){return a.some(Boolean)&&m.every((k,i)=>!k||k===a[i])}
@@ -4385,7 +5493,7 @@ function restore(s){
     }
   }
   a=s.map
-  if(!inLesson())state.boards[id]=a
+  if(!inLesson())state.boards[projectSlot()]=a
   loose=s.stock;loadout=s.carry
   if(loadout&&loadout.tool!==tool)putDown()
   mouse=parkedPointer()
@@ -4394,7 +5502,7 @@ function restore(s){
 }
 function store(){
   if(inLesson())return
-  state.stock[id]={loose:loose.map(({x,z,k,rot})=>({x,z,k,rot})),loadout:loadout&&{...loadout},tool}
+  state.stock[projectSlot()]={loose:loose.map(({x,z,k,rot})=>({x,z,k,rot})),loadout:loadout&&{...loadout},tool}
   save()
 }
 function makeBead(k,x,z,vx=0,vz=0){
@@ -4474,7 +5582,7 @@ function startPour(hit){
   if(!jar||pour)return
   const k=jar.k
   const balance=remaining(k)-loose.filter(b=>b.k===k).length
-  const n=Math.min(cap-loose.length,id<0?N:balance,N)
+  const n=Math.min(cap-loose.length,id<0?pourLimit():balance,N)
   if(n<1){notice('Empty the tray first.');return}
   remember(snapshot())
   const x=clamp(hit.tx,-2.7,2.7),z=clamp(hit.tz,-1.55,1.55)
@@ -4611,8 +5719,9 @@ function notice(str){
 let needsBoard=null
 function updateNeeds(left){
   const needs=$('needs')
-  if(needsBoard!==id){
-    needsBoard=id
+  if(needsBoard!==projectSlot()){
+    needsBoard=projectSlot()
+    needs.classList.toggle("coded",id>=0&&richMode())
     needs.replaceChildren()
     for(const key of id<0?sizes:Object.keys(left)){
       const b=document.createElement('button')
@@ -4625,9 +5734,10 @@ function updateNeeds(left){
       }else{
         b.dataset.color=key
         b.innerHTML='<i style="--color:'+C[key]+'"></i>'
+        if(richMode())b.append(key+' ')
         b.append(document.createTextNode(''))
         b.setAttribute('aria-label','Pick '+nameOf(key)+' jar')
-        b.onclick=()=>{mouse=null;takeJar(jarByColor[key])}
+        b.onclick=()=>pickColorJar(key)
       }
       needs.append(b)
     }
@@ -4679,7 +5789,8 @@ function update(redraw=true){
   setLabel($('progress'),ironing?'Fused':'Beads placed')
   setLabel($('count'),done+' / '+goal)
   $('fill').style.width=(100*done/goal)+'%'
-  setLabel($('quantity'),'Tray · '+loose.length+(narrow?'':' / '+cap))
+  const controls=updatePaletteUI()
+  setLabel($('quantity'),'Tray · '+loose.length+(narrow||controls?'':' / '+cap))
   $('empty').disabled=!loose.length||!!pour
   $('pourHere').hidden=!jar||!!pour
   $('cancel').hidden=!(jar||loadout)||!!pour
@@ -4882,7 +5993,8 @@ function down(e){
       carryPose(boardLoc(gx(h.i),.865,gz(h.i)))
       a[h.i]=''
       pop(858);update()
-    }else if(touching&&!inLesson())begin('hint',null)
+    }else if(pegShade(h.i))begin('sample',null)
+    else if(touching&&!inLesson())begin('hint',null)
     else notice(loose.length?'Pick up a bead in the tray first.':'Pick a jar, then pour beads into the tray.')
   }
   wake()
@@ -4914,6 +6026,11 @@ function up(e){
   const g=gesture
   mouse=getPt(e)
   const h=hitAt(mouse)
+  if(g.mode==='sample'){
+    gesture=null;mouse=null
+    if(!g.moved&&h.i===g.start)matchPeg(g.start)
+    wake();return
+  }
   if(g.mode==='hint'){
     gesture=null;mouse=null
     if(!g.moved)notice(loose.length?'Pick up a bead in the tray first.':'Pick a jar, then pour beads into the tray.')
@@ -5011,6 +6128,13 @@ function pose(){
         x=p.x;y=p.y;z=p.z
       }
       if(h.i>=0){
+        const code=a[h.i]||pegShade(h.i)
+        if(!touching&&code.length===3){
+          $('tip').textContent=code+(!k&&!a[h.i]&&tool!=='erase'?' · Pick color':'')
+          $('tip').style.left=clamp(W*.5+mouse.x*unit,76,W-76)+'px'
+          $('tip').style.top=clamp(H*.5+mouse.v*unit-10,33,H-6)+'px'
+          $('tip').style.visibility='visible'
+        }
         x=board.position.x+gx(h.i)*bScale
         z=board.position.z+gz(h.i)*bScale
         y=(loadout?1.70:a[h.i]?1.14:1.21)*bScale
@@ -5086,14 +6210,15 @@ function choose(k){
   fx.play('snap',.14,{tweezers:1.52,row:.81,pen:1.18,erase:.68}[tool])
   update()
 }
-function load(j){
-  if(gesture||pour||won||ironing||j===id)return
+function load(j,variant){
+  if(gesture||pour||won||ironing||j===id&&variant==null)return
   stopMotion()
   if(id!=null&&!inLesson()){
-    boardSessions.set(id,{historyList,redoList,view:currentView()})
+    boardSessions.set(projectSlot(),{historyList,redoList,view:currentView()})
     store()
   }
   returnJar();mouse=null;lift=loadout=null
+  if(variant!=null&&hasDetails(j))state.detail[j]=!!variant
   id=j
   if(inLesson()){
     N=lessonPattern[2]
@@ -5104,15 +6229,16 @@ function load(j){
     state.id=j
     if(j<0)state.freeId=j
     N=boardSize(j)
-    m=maps[j]||blank()
-    a=state.boards[j]??=blank()
+    m=projectMap(j)||blank()
+    a=state.boards[projectSlot()]??=blank()
   }
-  const session=boardSessions.get(j)
+  refreshShelf()
+  const session=boardSessions.get(projectSlot())
   historyList=session?.historyList||[]
   redoList=session?.redoList||[]
   if(inLesson())setWindow(9,3,3)
   else setWindow(...(session?.view||[N]))
-  const draft=inLesson()?null:state.stock[j]
+  const draft=inLesson()?null:state.stock[projectSlot()]
   loose=(draft?.loose||[]).map(b=>({...makeBead(b.k,b.x,b.z),rot:b.rot}))
   loadout=draft?.loadout?{...draft.loadout}:null
   if(loadout){
@@ -5190,8 +6316,8 @@ function stage(on){
   // design must be fused from scratch, even if it has the same bead count.
   const resume=on&&resumablePass()
   if(!on&&hot.size&&hot.size<heatGoal&&!inLesson()){
-    pausedPasses.set(id,{hot:new Set(hot),map:a.slice(),x:ironX,z:ironZ})
-  }else pausedPasses.delete(id)
+    pausedPasses.set(projectSlot(),{hot:new Set(hot),map:a.slice(),x:ironX,z:ironZ})
+  }else pausedPasses.delete(projectSlot())
   ironing=on;hot.clear();mouse=null;gesture=null
   document.body.classList.toggle('heat',on)
   tray.visible=shelf.visible=!on
@@ -5217,7 +6343,7 @@ $('fuse').onclick=()=>{
 function finish(){
   if(won)return
   won=true;gesture=null
-  const item={name:$('name').textContent,a:a.slice()}
+  const item={name:hasDetails(id)?albumTitle(id):$('name').textContent,a:a.slice()}
   state.album.unshift(item)
   const graduated=inLesson()
   if(graduated){state.learned=true;save()}
@@ -5613,18 +6739,24 @@ const beadPeer=(()=>{
 // The host serializes strokes. Undo checks ownership per peg so it can never
 // wipe out another player's later changes.
 const palaceMap=patternMap(megaPattern)
+const duetColors=new Set([...keys,...chartCodes])
 function duoPiece(key){
   const index=Number(key.slice(1))
   let title,guide=null,n
   if(key==='castle'){title=megaPattern[0];guide=palaceMap;n=101}
   else if(['b15','b29','b57','b101'].includes(key)){title='Free play';n=index}
   else if(key==='p'+index&&patterns[index]){title=patterns[index][0];guide=maps[index];n=boardSize(index)}
+  else if(key==='d'+index&&patterns[index]&&hasDetails(index)){
+    // Incoming snapshots change the beads, never the underlying pattern.
+    title=patterns[index][0]+' · Detailed';guide=detailMap(index);n=boardSize(index)
+  }
   else throw Error('Unknown design')
   return {key,n,title,guide,cells:blank(n),goal:guide?guide.filter(Boolean).length:n*n,
     placed:0,done:false,version:new Uint32Array(n*n),saved:false}
 }
 function packDuet(pieces){
-  return pieces.map(b=>({key:b.key,grid:b.cells.map(c=>c||'.').join(''),done:b.done}))
+  // A peg still occupies a single character even on a full 101 × 101 mural.
+  return pieces.map(b=>({key:b.key,grid:b.cells.map(packColor).join(''),done:b.done}))
 }
 function unpackDuet(data){
   if(!Array.isArray(data)||data.length<1||data.length>2)return null
@@ -5634,9 +6766,9 @@ function unpackDuet(data){
       const b=duoPiece(key)
       if((b.n===101)!==(data.length===1)||grid.length!==b.n*b.n)throw Error()
       for(let i=0;i<grid.length;i++){
-        const k=grid[i]
-        if(k==='.')continue
-        if(!keys.includes(k)||b.guide&&b.guide[i]!==k)throw Error()
+        if(grid[i]==='.')continue
+        const k=unpackColor(grid[i])
+        if(!duetColors.has(k)||b.guide&&b.guide[i]!==k)throw Error()
         b.cells[i]=k;b.placed++
       }
       if(done&&(!b.placed||b.guide&&b.placed!==b.goal))throw Error()
@@ -5673,7 +6805,7 @@ function duetGame(pieces){
     }
     if(op.kind!=='stroke'||!Array.isArray(op.cells)||!op.cells.length||op.cells.length>2048||
       !op.cells.every(i=>Number.isInteger(i)&&i>=0&&i<b.cells.length)||
-      typeof op.ink!=='string'||op.ink.length!==1||!(keys+'*-').includes(op.ink))return false
+      !(duetColors.has(op.ink)||op.ink==='-'||op.ink==='*'&&b.guide))return false
     const batch=[],v=++serial
     for(const i of new Set(op.cells)){
       const k=duetInk(b,i,op.ink)
@@ -5693,7 +6825,7 @@ function duetGame(pieces){
 function duetInk(b,i,ink){
   if(ink==='-')return ''
   if(ink==='*')return b.guide?.[i]||null
-  return !b.guide||b.guide[i]===ink?ink:null
+  return duetColors.has(ink)&&(!b.guide||b.guide[i]===ink)?ink:null
 }
 function duoPNG(b){
   const canvas=document.createElement('canvas'),step=Math.min(66,Math.floor(3636/b.n))
@@ -5713,11 +6845,15 @@ function duoPNG(b){
 }
 function duetSeat(root,b,player,submit,announce,refresh){
   const find=s=>root.querySelector(s)
-  const colors=[...keys].filter(k=>!b.guide||b.guide.includes(k))
+  const used=b.guide&&new Set(b.guide)
+  const shades=used?chartCodes.filter(k=>used.has(k)):chartCodes
+  const colors=used?[...keys,...shades].filter(k=>used.has(k)).slice(0,12):[...keys]
   const button=(action,label,pic)=>`<button data-do="${action}" title="${label}" aria-label="${label}">${icon(pic)}</button>`
   root.className='duoSeat player'+player
   root.innerHTML=`<div class="duoHead">
     <strong>P${player+1}</strong><span>${b.title}</span><small></small>
+    ${shades.length?`<button data-do="colors" aria-expanded="false" aria-haspopup="dialog" title="Choose a bead color">
+      <i></i><b>Colors</b>${icon('down')}</button>`:''}
     <button data-do="brush" title="Change brush width" aria-label="Brush width, 1 bead" ${b.n<41?'hidden':''}>${icon('pen')}<b>1</b></button>
   </div>
   <div class="duoSpace"><div class="duoStage"><canvas class="duoCanvas" aria-label="Player ${player+1} · ${b.title}, ${dimensions(b.n)} pegs"></canvas>
@@ -5732,16 +6868,56 @@ function duetSeat(root,b,player,submit,announce,refresh){
     ${button('out','Zoom out','minus')}${button('in','Zoom in','plus')}${button('move','Pan the board','hand')}
     <button data-do="iron">${icon('iron')}Iron</button>
   </div>
-  <div class="duoDone" hidden><button data-do="save">${icon('book')}Collect</button><button data-do="png">${icon('download')}PNG</button></div>`
+  <div class="duoDone" hidden><button data-do="save">${icon('book')}Collect</button><button data-do="png">${icon('download')}PNG</button></div>
+  <section class="duoPalette" role="dialog" aria-label="Player ${player+1} colors" hidden>
+    <div class="duoPaletteBar"><strong>P${player+1}</strong>${b.guide?'Pattern colors':'All colors'}
+      ${button('closeColors','Close colors','close')}</div>
+    <div class="duoPicker"></div>
+  </section>`
   const canvas=find('canvas'),ctx=canvas.getContext('2d'),stage=find('.duoStage')
   const get=act=>find(`[data-do="${act}"]`)
   let ink=b.guide?'*':player?'t':'p',moving=false,radius=0
   let left=0,top=0,span=b.n,raf=0,drag=null,hold=false
   const contacts=new Map(),preview=new Map()
   let pinch=null,finishTimer=0,cursorTimer=0,lastDone=b.done
+  const palette=find('.duoPalette'),picker=find('.duoPicker'),trigger=get('colors')
+  let cleanupPicker=null
+  function closeColors(focus=false){
+    if(palette.hidden)return
+    cleanupPicker?.()
+    cleanupPicker=null
+    picker.replaceChildren()
+    palette.hidden=true
+    trigger.setAttribute('aria-expanded','false')
+    for(const el of root.children)el.inert=false
+    if(focus)trigger.focus({preventScroll:true})
+  }
+  function openColors(){
+    if(!trigger||!palette.hidden||b.done)return
+    // Keep the other player's touch surface and palette fully interactive.
+    for(const el of root.children)el.inert=el!==palette
+    palette.hidden=false
+    trigger.setAttribute('aria-expanded','true')
+    cleanupPicker=colorPicker(picker,{active:ink,codes:shades,onPick:k=>{
+      if(!shades.includes(k))return
+      select(k)
+      closeColors(true)
+    }})
+    get('closeColors').focus({preventScroll:true})
+  }
+  palette.onkeydown=e=>{
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeColors(true)}
+  }
   function select(k){
+    if(k&&k!=='-'&&k!=='*'&&!duetColors.has(k))return
     if(k)ink=k
     moving=!k&&!moving
+    if(trigger){
+      const code=shades.includes(ink)?ink:''
+      trigger.querySelector('b').textContent=code||'Colors'
+      trigger.setAttribute('aria-label','Player '+(player+1)+' colors'+(code?', '+code:''))
+      trigger.querySelector('i').style.setProperty('--peg',C[ink]||'')
+    }
     for(const el of root.querySelectorAll('.duoColors button')){
       const choice=el.dataset.k||(el.dataset.do==='erase'?'-':'*')
       el.setAttribute('aria-pressed',!moving&&ink===choice)
@@ -5770,8 +6946,9 @@ function duetSeat(root,b,player,submit,announce,refresh){
         const gap=shown?size*.02:size*(detail?.12:.064)
         ctx.globalAlpha=shown?1:ink==='*'||ink===k||moving?.6:.14
         ctx.fillStyle=C[k];ctx.fillRect(px+gap,py+gap,size-2*gap,size-2*gap)
-        if(k==='w'||detail&&b.done){
-          ctx.lineWidth=Math.max(1,size*.025);ctx.strokeStyle=k==='w'?'#937899':'#59294845'
+        const pale=paleColors.has(k)
+        if(pale||detail&&b.done){
+          ctx.lineWidth=Math.max(1,size*.025);ctx.strokeStyle=pale?'#937899':'#59294845'
           ctx.strokeRect(px+gap,py+gap,size-2*gap,size-2*gap)
         }
         if(!shown&&detail)dot(ctx,px+size*.5,py+size*.5,size*.12,'#53345377')
@@ -5879,6 +7056,10 @@ function duetSeat(root,b,player,submit,announce,refresh){
   root.onpointerup=e=>{
     const btn=e.target.closest('button')
     if(e.pointerType!=='touch'||!btn||btn.disabled)return
+    // Opening or closing a palette changes what lies under this finger.
+    // For a primary contact use its native click to avoid a second action
+    // on the newly revealed control at the same coordinates.
+    if(e.isPrimary&&(palette.contains(btn)||btn===trigger))return
     const r=btn.getBoundingClientRect()
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return
     recent={btn,time:e.timeStamp}
@@ -5887,9 +7068,11 @@ function duetSeat(root,b,player,submit,announce,refresh){
   root.onclick=e=>{
     const btn=e.target.closest('button')
     if(e.detail&&recent?.btn===btn&&e.timeStamp-recent.time<600)return
-    if(!btn||contacts.size)return
+    if(!btn||contacts.size||!root.contains(btn)||picker.contains(btn))return
     if(btn.dataset.k)return select(btn.dataset.k)
     const a=btn.dataset.do
+    if(a==='colors')return openColors()
+    if(a==='closeColors')return closeColors(true)
     if(a==='brush'){
       radius=(radius+1)%3
       const size=radius*2+1
@@ -5925,10 +7108,12 @@ function duetSeat(root,b,player,submit,announce,refresh){
     find('.duoHead small').textContent=b.done?'Fused!':b.placed+' / '+b.goal
     get('undo').disabled=!available[0];get('redo').disabled=!available[1]
     get('brush').hidden=b.done||b.n<41
+    if(trigger)trigger.hidden=b.done
     get('iron').classList.toggle('ready',b.placed>0&&(!b.guide||b.placed===b.goal))
     find('.duoColors').hidden=find('.duoControls').hidden=b.done
     find('.duoDone').hidden=!b.done
     if(b.done){
+      closeColors()
       badge();camera(b.n,0,0)
       preview.clear()
       if(!lastDone&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -5949,6 +7134,7 @@ function duetSeat(root,b,player,submit,announce,refresh){
   }
   select(ink);camera(span,0,0)
   return {updateView,trace,dispose(){
+    closeColors()
     resize.disconnect();cancelAnimationFrame(raf);clearTimeout(finishTimer);clearTimeout(cursorTimer)
   }}
 }
@@ -6071,13 +7257,29 @@ function openTogether(invite=''){
           sel.append(group)
         }
       }
-      sel.value=key
+      // The detailed palette gets its own project key and its own save.
+      // Switching back to classic always restores the original drawing.
+      const project=document.createElement('div')
+      project.className='duoProject'
+      const detail=document.createElement('label')
+      detail.className='duoDetail'
+      const check=document.createElement('input')
+      check.type='checkbox'
+      check.setAttribute('aria-label',title+' detailed colors')
+      check.checked=key.startsWith('d')
+      detail.append(check,'Detailed colors')
+      sel.value=check.checked?'p'+key.slice(1):key
+      const canShade=()=>sel.value.startsWith('p')&&hasDetails(Number(sel.value.slice(1)))
+      detail.hidden=!canShade()
       sel.onchange=()=>{
+        detail.hidden=!canShade()
+        if(detail.hidden)check.checked=false
         if(mega)big=sel.value
-        else choice[p]=sel.value
+        else choice[p]=check.checked?'d'+sel.value.slice(1):sel.value
         preview()
       }
-      label.append(sel);box.append(label)
+      check.onchange=sel.onchange
+      label.append(sel);project.append(label,detail);box.append(project)
     }
     preview()
   }
@@ -6226,7 +7428,7 @@ function openTogether(invite=''){
       </div>
       <div class="duoHelpText" hidden>
         <b>${shared?'You share the same beads. Each player can zoom independently.':'Draw on your own board. Your partner works alongside you.'}</b>
-        Tap a color and draw. The sparkle brush matches any pattern color. On large boards, tap the pen beside the counter to paint 1, 3 or 5 beads wide. Pinch or use + and − to zoom. Drag with two fingers or choose the hand to move. Iron a complete pattern or any free drawing, then collect it or download a PNG.
+        Tap a color and draw. Use Colors on a blank board or a detailed pattern to search for a shade. The sparkle brush matches any pattern color. On large boards, tap the pen beside the counter to paint 1, 3 or 5 beads wide. Pinch or use + and − to zoom. Drag with two fingers or choose the hand to move. Iron a complete pattern or any free drawing, then collect it or download a PNG.
       </div>
       <div class="duoViews"></div>
       <small class="duoFoot">${pieces.some(b=>b.guide)?'Sparkle matches colors. ':''}Drag to bead · Pinch to zoom · Two fingers to move</small>
@@ -6262,8 +7464,8 @@ function openTogether(invite=''){
     for(const [i,v] of views.entries())v.updateView(side==='guest'?guestHistory:game.available(i))
     for(const el of body.querySelectorAll('.duoSeat'))el.inert=unavailable&&el.querySelector('.duoDone').hidden
   }
-  function syncRoom(trace){
-    if(!peer.send({type:'boards',pieces:packDuet(round.pieces),history:round.game.available(1),trace})){
+  function syncRoom(trace,pieces=packDuet(round.pieces)){
+    if(!peer.send({type:'boards',pieces,history:round.game.available(1),trace})){
       unavailable=true;refresh()
     }
   }
@@ -6285,12 +7487,13 @@ function openTogether(invite=''){
     const trace=op.kind==='stroke'?{player,cell:op.cells.at(-1)}:null
     if(trace&&round.pieces.length===1)views[1-player].trace?.(trace.cell)
     refresh()
+    const packed=packDuet(round.pieces)
     try{
-      localStorage.setItem(slot(),JSON.stringify(packDuet(round.pieces)))
+      localStorage.setItem(slot(),JSON.stringify(packed))
       localStorage.setItem('lastBeadTogether',slot())
     }
     catch{announce('Device storage is full. Keep this tab open and save a PNG.')}
-    if(side==='host')syncRoom(trace)
+    if(side==='host')syncRoom(trace,packed)
   }
   function message(msg){
     if(!active())return
@@ -6407,7 +7610,7 @@ function talkToPerlfuse(fromMenu=false){
         button.setAttribute('aria-pressed',String(memory.color===color))
       }else if(preview!=null){
         const art=document.createElement('canvas')
-        thumb(art,maps[preview],false,144)
+        thumb(art,projectMap(preview),false,144)
         button.append(art)
         button.className='chatOpenPattern'
       }else button.innerHTML=icon(mark)
@@ -6563,12 +7766,12 @@ function talkToPerlfuse(fromMenu=false){
     const list=patterns.map((p,j)=>j).filter(j=>{
       if(kind==='small')return boardSize(j)===15
       if(kind==='big')return boardSize(j)>=41
-      if(kind==='color')return maps[j].includes(memory.color)
+      if(kind==='color')return projectMap(j).includes(memory.color)
       return true
     })
     const score=j=>{
-      const share=memory.color?maps[j].filter(k=>k===memory.color).length/patternCounts[j]:0
-      const tried=state.album.some(item=>item.name===patterns[j][0])
+      const share=memory.color?projectMap(j).filter(k=>k===memory.color).length/patternCounts[j]:0
+      const tried=state.album.some(item=>item.name===albumTitle(j))
       return (tried?0:4)+(share?2+share:0)+(kind!=='color'&&j>=firstNew?1:0)-(j===id?8:0)
     }
     list.sort((j,k)=>score(k)-score(j))
@@ -6579,11 +7782,11 @@ function talkToPerlfuse(fromMenu=false){
   function suggest(j,kind='any'){
     if(locked)return nextStep()
     lastPattern=j
-    const [name,,size]=patterns[j],placed=state.boards[j]?.filter(Boolean).length||0
-    const color=memory.color,count=color&&maps[j].filter(k=>k===color).length
+    const [name,,size]=patterns[j],placed=state.boards[projectSlot(j)]?.filter(Boolean).length||0
+    const color=memory.color,count=color&&projectMap(j).filter(k=>k===color).length
     const pitch=placed?'You already placed '+placed+' beads. Want to pick it back up?':
       count?'I counted '+count+' of your favorite '+colorName(color)+' beads in it!':
-      size>29?'I’d zoom in and start in one corner.':'I’d start with the '+nameOf(maps[j].find(Boolean))+' jar.'
+      size>29?'I’d zoom in and start in one corner.':'I’d start with the '+nameOf(projectMap(j).find(Boolean))+' jar.'
     answer(name+' uses '+patternCounts[j]+' beads on a '+dimensions(size)+' board. '+pitch,
       [[(placed?'Resume ':'Open ')+name,()=>openPattern(j),'',null,j],
        ['Another idea',()=>recommend(kind),'redo'],
@@ -6667,6 +7870,10 @@ function talkToPerlfuse(fromMenu=false){
     if(matches(/\b(?:ai|robot|real|scripted|offline|chatbot)\b/))return answer('I’m a game character. My replies come from a script on this device. I can talk about crafts and palace stories, and remember your favorite bead color.',
       [favorite,startQuest,how,back],'welcome')
     if(matches(/\b(?:who are you|your name|about you|princess|where do you live|how old are you)\b/) && !matches(/portrait/))return about()
+    if(matches(/\b(?:image|photo|reference|trac\w*|import|upload|overlay)\b/))return answer('In Free play, tap Image and choose a picture. Drag it into place and tap Apply. For a matching jar, choose Colors, then Full chart, and tap an empty peg with an empty tool.',
+      [locked?how:['Free play',()=>{modal.close();if(id>=0)load(state.freeId);openTrace()},'pen'],how,back],'spark')
+    if(matches(/\b(?:chart|palette|shades|more colou?rs|detailed colou?rs|colou?r codes)\b/))return answer('Open Colors on a big pattern for a shaded version with its own save. In Free play you can search the whole chart by code. Try A04 for sunny yellow!',
+      [!locked&&(id<0||hasDetails(id))?['Bead colors',()=>{modal.close();openColors()},'spark']:how,played,back],'spark')
     if(matches(/\b(?:collection|save\w*|export|download|png|album)\b/))return collection()
     if(matches(/\b(?:progress|my board|my design|my project|how am i|how many|left to|my pattern)\b/))return progress()
     if(matches(/\b(?:help|next step|stuck|how to play|what next|what do i do|what should i do|tutorial)\b/))return nextStep()

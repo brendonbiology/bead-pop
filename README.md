@@ -6,12 +6,28 @@ Pour a jar of beads into the pink tray and listen to them rattle. Build a tiny p
 
 [![Bead Pop! main menu with Princess Perlfuse](./menu.jpg)](https://brendonbiology.github.io/bead-pop/#menu)
 
+## Trace a picture in Free play
+
+1. Pick a board size. Tap **Image** and choose a PNG, JPEG or WebP up to 32 MB. Drag your picture to position it. Adjust the size, opacity and grid, then tap **Apply**.
+2. Open **Colors → Full chart → From image** for the closest matches, starting with the most common shade. Tap **All** to browse the full set or type a code like `A04`.
+3. With an empty tool, tap an empty peg to pick the closest color under it. If that shade is already in the tray, your tool picks it up. Otherwise, pour from the matching jar. Set **Per pour** to 1, 5, 12 or Full for fine details or big blocks.
+
+Each Free play size remembers its own guide in this browser when local storage is available. Reopen **Image** to hide, adjust, replace or remove it. Pictures stay on this device. Only the beads appear in your collection and exported PNGs.
+
+## Choose your colors
+
+The tutorial and smaller patterns keep the original 12 jars. On any of the 22 patterns from 29 × 29 through 57 × 57, choose **Colors → Detailed** for a shaded version with 14–21 colors. Tap a code on the pattern card or any unfilled colored peg to get its shade. **Starter** and **Detailed** save separately. In Free play, switching palettes keeps your artwork on the same board.
+
+The full chart contains all 220 codes visible in the PixieCraft reference. Its title says 221, but B30 is missing. The on-screen shades are approximate. Check physical beads before buying supplies.
+
 ## Bead Together
 
 [Open Bead Together](https://brendonbiology.github.io/bead-pop/#together) or tap the **Bead Pop!** logo in the upper left.
 
 - **Side by side** gives each player their own board. Pick any of the 52 patterns or start with blank boards.
 - **Mega mural** gives you two views of the same 101 × 101 board. Build **Starlight Palace** with 7,435 beads or start a mural from scratch. Each player can zoom and undo independently.
+
+On blank boards, each player can search the full chart in **Colors**. For a large guided project, enable **Detailed colors** when you choose the pattern. Image guides are available in solo Free play.
 
 Choose **One screen** to play immediately. On a touchscreen, two people can draw at the same time. With a mouse, take turns. Tap a color and draw, or use the sparkle brush to match the pattern. On big boards, tap the little pen by the counter to switch between 1, 3 and 5 beads across. **Iron** finishes the design. Choose **Collect** or **PNG** to keep it.
 
