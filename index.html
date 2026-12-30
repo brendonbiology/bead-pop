@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bead Pop! • 3D Studio</title>
-<meta name="description" content="Make a tiny heart with Perlfuse Beads, follow a pattern or draw your own design on a 3D pegboard. Iron your beads and save your creation as a PNG.">
+<meta name="description" content="Pour colorful beads, follow 52 patterns or draw on five 3D boards up to 57×57. Iron your pixel art with Perlfuse Beads and save a PNG. Play on mobile or desktop.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bead Pop! • 3D Fuse Bead Studio">
+<meta property="og:description" content="Turn a handful of beads into a tiny penguin, a wizard cat or a whole mountain sunset. Pick a pattern or draw your own, then iron it and save your creation.">
+<meta property="og:image" content="https://brendonbiology.github.io/bead-pop/studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fffaf4">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23ffcb59'/%3E%3Cpath d='M2 5h2V3h3v2h2V3h3v2h2v4h-2v2h-2v2H6v-2H4V9H2Z' fill='%23ff3279' stroke='%23fff8e8' stroke-linejoin='round'/%3E%3Cpath d='M4 6h2v2H4z' fill='%23ffafc9'/%3E%3C/svg%3E">
 <style>
@@ -238,15 +243,18 @@ nav button.on{background:#fffaf6;box-shadow:0 2px 5px #5e372b22;color:#a13357}
 #browse:hover{transform:none}
 #browse:enabled:hover #mini{filter:drop-shadow(.04em .13em .07em #46162544)}
 #numbers,.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
-#numbers{font-size:.92em;color:#83655d}
+#numbers{font-size:.92em;color:#83655d;white-space:nowrap}
+#count,#needs{font-variant-numeric:tabular-nums}
+#count{font-weight:900}
 #bar{height:.57em;background:#ecdfd8;border-radius:2em;box-shadow:inset 0 1px 3px #69321f25;overflow:hidden}
 #fill{height:100%;background:#56c5a0;border-radius:inherit;transition:width .2s}
 #needs{display:flex;justify-content:center;min-height:1.68em;gap:.25em;align-items:center;font-size:.88em;flex-wrap:wrap}
-body:not(.narrow,.heat) #needs:has(button:nth-child(6)){display:grid;grid-template-columns:repeat(var(--columns),1fr);gap:.12em}
-#needs button{font-size:1em;gap:.14em;background:none;box-shadow:none;padding:.18em .15em;border-radius:.55em}
+body:not(.narrow,.heat) #needs:has(button:nth-child(6)){display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:.15em}
+#needs button{font-size:1em;gap:.17em;background:none;box-shadow:none;padding:.18em .12em;border-radius:.55em;white-space:nowrap}
+#needs i{flex:none}
 #needs button.on{background:#ffe0ed;box-shadow:0 0 0 1px #ec6790}
 #needs button.done{opacity:.55}
-#needs button.freeSize{padding:.38em .44em;border:1px solid #e3d3ca;background:#fff7f4}
+#needs button.freeSize{flex:0 0 calc((100% - .6em)/var(--columns));padding:.38em .15em;border:1px solid #e3d3ca;background:#fff7f4}
 #needs button.freeSize[aria-pressed=true]{color:#a8295b;background:#ffe2eb;border-color:#ee82a2}
 #needs button:enabled:hover{background:#f7e4df}
 #needs i,#step.swatch:before{height:1.04em;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 49% 46%,#492e50 20%,transparent 27%),radial-gradient(circle at 30% 20%,#fffa,transparent 22%),var(--color);box-shadow:inset 0 -.13em #53133033,0 0 0 1px #492e5038}
@@ -301,12 +309,18 @@ dialog.wide .libraryHead{position:sticky;top:0;z-index:2;background:var(--paper)
 #filters button{flex:1;max-width:132px;white-space:nowrap;font-weight:850;border-radius:20px;padding:8px}
 #filters [aria-pressed=true],#boards [aria-pressed=true]{background:#ffe1ed;color:#9b2450;box-shadow:inset 0 0 0 2px #eb7b9f,0 2px 0 #f4c6d3}
 #catalog,#gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#catalog button,#gallery button{position:relative;flex-direction:column;gap:3px;padding:14px 6px;color:#513743;background:#fffefb;border-radius:17px;box-shadow:inset 0 0 0 1px #f0ddd2,0 3px 0 #eeded5}
+#catalog button,#gallery button{position:relative;min-width:0;flex-direction:column;gap:3px;padding:14px 6px;color:#513743;background:#fffefb;border-radius:17px;box-shadow:inset 0 0 0 1px #f0ddd2,0 3px 0 #eeded5}
+#catalog button{justify-content:flex-end}
+#catalog button:is(.fresh,:has(span)){padding-top:29px}
 #catalog button:hover,#gallery button:hover,#catalog [aria-current=true]{background:#fff0f5;box-shadow:inset 0 0 0 2px #ed90ad,0 3px 0 #eebccc}
 #catalog canvas,#gallery canvas{height:auto;width:83%;margin:0 auto 6px;filter:drop-shadow(0 2px 1px #673e4930)}
 #catalog strong,#boards strong{font:600 18px Fredoka,system-ui}
+#catalog strong{font-size:clamp(15px,2.15vw,18px)}
 #catalog small,#boards small{display:block;color:#896659;font-weight:700}
-#catalog button span{display:grid;place-items:center;position:absolute;background:#ffdf8e;border-radius:24px;min-width:24px;min-height:24px;padding:4px;right:7px;top:7px;font-size:12px}
+#catalog small{font-size:clamp(10.5px,1.5vw,13px);text-wrap:balance}
+#catalog button span,#catalog button.fresh:before{position:absolute;top:7px;display:grid;place-items:center;border-radius:20px;min-width:20px;min-height:20px;padding:2px 6px;font-size:11px;line-height:1;font-weight:900}
+#catalog button.fresh:before{content:"New";left:8px;background:#ffe1eb;color:#a32455}
+#catalog button span{right:8px;background:#ffdf8e}
 #catalog button .finished{background:#b2f0d9;color:#17624c}
 .finished svg{width:16px;height:16px;stroke-width:3}
 #boards{display:grid;gap:10px}
@@ -324,11 +338,25 @@ dialog.wide .libraryHead{position:sticky;top:0;z-index:2;background:var(--paper)
   #catalog button,#gallery button{font-size:11px;padding:10px 4px}
   #catalog strong{font-size:14px}
   #catalog small{font-size:10.5px}
-  #filters{gap:4px}
-  #filters button{font-size:13px;padding:6px 2px}
+  #catalog button:is(.fresh,:has(span)){padding-top:25px}
+  #catalog button span,#catalog button.fresh:before{top:5px;min-height:18px;font-size:10px}
+  #catalog .finished svg{width:14px;height:14px}
+  #filters{gap:5px;margin-top:12px}
+  #filters button{font-size:13px;padding:6px 2px;min-height:37px}
+  #boards{gap:7px}
+  #boards button{padding:7px 12px;gap:12px;grid-template-columns:clamp(44px,8.3svh,59px) 1fr auto}
+  #boards small{font-size:12px}
   .wide .close{top:17px}
 }
+@media(max-width:520px){
+  #filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  #filters button{max-width:none}
+}
 @media(max-width:490px){#catalog,#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:340px){
+  dialog.wide{padding-inline:9px}
+  #catalog small{font-size:10px;letter-spacing:-.02em}
+}
 #load{display:grid;place-items:center;position:absolute;inset:0;background:#fff8ef;z-index:8;font-size:20px}
 #load div{text-align:center;max-width:85vw}
 #load a{color:#a42860}
@@ -350,17 +378,22 @@ body.narrow header{height:49px;padding:0 2vw;gap:4px}
 .narrow header svg{width:16px!important;height:16px!important}
 .narrow #layout{width:calc(var(--u)*24);height:calc(var(--u)*46);font-size:calc(var(--u)*.77)}
 .narrow #panel,.narrow #kit{display:contents}
-.narrow #pattern{position:absolute;left:2%;top:1%;width:96%;height:8%;border-radius:1em;display:grid;gap:.2em .45em;grid-template-columns:6.9em 1fr auto;grid-template-rows:1fr auto auto;align-items:center;text-align:left;padding:.33em .7em}
+.narrow #pattern{position:absolute;left:2%;top:.8%;width:96%;height:8.3%;border-radius:1em;display:grid;gap:.16em .4em;grid-template-columns:6.9em minmax(0,1fr) auto;grid-template-rows:1fr auto auto;align-items:center;text-align:left;padding:.26em .65em}
 .narrow #pattern:before,.narrow #number,.narrow #kit strong{display:none}
 .narrow #name{grid-area:1/2;font-size:1.18em}
 .narrow #sample{grid-area:1/1/4/2;height:100%}
 .narrow #browse{width:min(49cqw,100cqh);height:min(49cqw,100cqh)}
-.narrow #numbers{grid-area:1/3;font-size:.8em}
+.narrow #numbers{grid-area:1/3;font-size:.86em;gap:.5em}
 .narrow #bar{grid-area:2/2/3/4;height:.4em}
-.narrow #needs{grid-area:3/2/4/4;min-height:1em;justify-content:start;flex-wrap:nowrap}
-.narrow #needs.many{grid-column:1/4;font-size:.78em;justify-content:center}
+.narrow #needs{grid-area:3/2/4/4;min-height:1em;min-width:0;justify-content:safe center;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;gap:.18em;padding:.1em}
+.narrow #needs::-webkit-scrollbar{display:none}
+.narrow #needs button{flex:1 0 auto;min-height:2.14em;line-height:1.1;scroll-snap-align:start}
+.narrow #needs [data-color]{max-width:5em}
+.narrow #needs button:focus-visible{outline-offset:-2px}
+.narrow #needs button:active:enabled{transform:none}
+.narrow #needs.many{grid-column:1/4;font-size:.83em}
 .narrow #pattern:has(.many) #sample{grid-row:1/3}
-.narrow #needs button.freeSize{padding:.06em .55em}
+.narrow #needs button.freeSize{flex:1 1 0;padding:.12em .08em}
 .narrow #actions{bottom:35.6%;right:0;width:100%;justify-content:center;gap:.75em}
 .narrow #actions button{font-size:.98em;height:2.5em;width:2.6em}
 .narrow #actions svg{width:1.3em;height:1.3em}
@@ -378,6 +411,8 @@ body.narrow header{height:49px;padding:0 2vw;gap:4px}
 .narrow.heat #kit{display:none}
 @media(max-width:420px){.narrow #sound{display:none}.narrow h1{font-size:23px}}
 @media(max-width:375px){
+  .narrow #progress{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .narrow #numbers{font-size:.98em}
   .narrow h1{font-size:21px;margin-right:0}
   .narrow h1 svg{display:none}
   .narrow nav button{font-size:10.5px;padding:8px 4px}
@@ -1154,16 +1189,783 @@ const princessPattern = ['Princess Perlfuse', [
   '.kbttbbttkwrrrwkttttbkkwwkttk',
   '..kkkkkkttkwrwkttkkkkkkkkkkk.',
 ].join('/')]
+const patternsExtra = [
+  ['Lime Pop', [
+    '.....ggggg.....',
+    '....glllllg....',
+    '...glwwllllg...',
+    '...glwlllllg...',
+    '...glwlllllg...',
+    '...glllllllg...',
+    '...glklllklg...',
+    '...gpllkllpg...',
+    '...gtttttttg...',
+    '...gtttbbbtg...',
+    '...ggggggggg...',
+    '......oyo......',
+    '......oyo......',
+    '......oyo......',
+    '.......o.......'
+  ].join('/'), 15],
+  ['Set Sail', [
+    '.......rrrrr...',
+    '.......rrrp....',
+    '.......k.......',
+    '.......k.......',
+    '......bky......',
+    '.....ttkyo.....',
+    '....bwwkyyy....',
+    '...ttttkyyyo...',
+    '..bwwttkyyyyy..',
+    '.btttttkyyyyyo.',
+    'bbbbbbbkooooooo',
+    '.ooooooooooooo.',
+    '..orrryyrrrro..',
+    '...rrrrrrrrr...',
+    'tttbbbtttbbbttt'
+  ].join('/'), 15],
+  ['Snow Puff', [
+    '........kkkkk........',
+    '......kkbbbbbkk......',
+    '.....kbkkkkkkkbk.....',
+    '....kbkkkkkkkkkbk....',
+    '...kbkkkwwkwwkkkbk...',
+    '..kkkkwwwwwwwwwkkkk..',
+    '..kkkwwwwwwwwwwwkkk..',
+    '..kkkwwwkwwwkwwwkkk..',
+    '..kkkwwkkyyykkwwkkk..',
+    '..kkkwppwyoywppwkkk..',
+    '..kkkwwwwwowwwwwkkk..',
+    '..kkrrrrrrrrrrrrrkk..',
+    '..kkprrrwrrrwwrrpkk..',
+    '.kkkkrrrrrrrrrrrkkkk.',
+    '.kbkkwwwwwwwwwwkkkbk.',
+    '.kbkkrrrwwwwwwwwkkbk.',
+    '..kbkprpwwwwwwwwkbk..',
+    '...kbwwwwwwwwwwwbk...',
+    '....kbkwwwwwwwkbk....',
+    '....kooookkkooook....',
+    '.....kkkkkkkkkkk.....'
+  ].join('/'), 21],
+  ['Ramen Club', [
+    '............kk.......',
+    '...........kook...kk.',
+    '...........kook..krrk',
+    '..........kook..krrk.',
+    '.....kkk..kook.krrk..',
+    '...kkwwwkkook.krrk...',
+    '..kwwwwwwkookkrrkk...',
+    '..kwwyoywwoooooogok..',
+    '.kowwyoywwyoyyoglgok.',
+    'koywwyyywwgllgyoyoyok',
+    'koyywwwwwlgyyoyyoyyok',
+    'kwwwwwwwwwwwwwwwwwwwk',
+    'krrrrrrrrrrrrrrrrrrrk',
+    '.krrrkkrrrrrrrkkrrrk.',
+    '.kpppkkrrrrrrrkkpppk.',
+    '..krppprkrrrkppprrk..',
+    '...krrrrrkkkrrrrrk...',
+    '....krrrrrrrrrrrk....',
+    '.....kkkkkkkkkkk.....',
+    '.....kbbbbbbbbbk.....',
+    '......kkkkkkkkk......'
+  ].join('/'), 21],
+  ['Biscuit', [
+    '...kkk.................kkk...',
+    '..koook...............koook..',
+    '.koyoyok.............koyoyok.',
+    'koyyyoook...........koooyyyok',
+    'koypppoookkkkkkkkkkkooopppyok',
+    'koyppppoooyyyyyyyyyoooppppyok',
+    'koyppppkoooooyyyoooookppppyok',
+    'koyppkkoooooooooooooookkppyok',
+    'koykkoooooooowwwooooooookkyok',
+    'koyoooooooooowwwooooooooooyok',
+    'koyooooooooowwwwwoooooooooyok',
+    '.kooooowwooowwwwwooowwoooook.',
+    '.koooookkooowwwwwoookkoooook.',
+    'kooooowkwoowwwwwwwoowkwoooook',
+    'kooooookkoowwwwwwwookkooooook',
+    'koowpppooowwwwwwwwwooopppwook',
+    'kowwwppwwwwwwkkkwwwwwwppwwwok',
+    'kowwwwwwwwwwkkkkkwwwwwwwwwwok',
+    '.kowwwwwwwwwwkkkwwwwwwwwwwok.',
+    '..kwwwwwwwwwwwkwwwwwwwwwwwk..',
+    '...kwwwwwwkkkkkkkkkwwwwwwk...',
+    '....kwwwwwwwkpppkwwwwwwwk....',
+    '.....krrrrrrkpppkrrrrrrk.....',
+    '.....krrppprkpppkrppprrk.....',
+    '......krrrwwrkkkrwwrrrk......',
+    '.......kkrrrrrrrrrrrkk.......',
+    '.........kkrrrprrrkk.........',
+    '...........kkrrrkk...........',
+    '.............kkk.............'
+  ].join('/'), 29],
+  ['Bubble Drops', [
+    '...........kkkkkkk...........',
+    '.........kkrrrrrrrkk.........',
+    '........krppprrrrrrrk........',
+    '.......krrrrrrrrrrrrrk.......',
+    '.......kktwwwwwwwwwtkk.......',
+    '......ktwwwwwwwwwwwwwtk......',
+    '.....ktwttwwwwoyowwwwwtk.....',
+    '....ktwwtwrprowyyobtbwwtk....',
+    '....ktwwwrwppoyyybwttbwtk....',
+    '...kbwwwwrpppooyobtttbwwbk...',
+    '...ktwglgrrprruvubbtbbwwtk...',
+    '...ktgwllgbtbuwvvuboyowwtk...',
+    '...ktglllbwttuvvvuowyyowtk...',
+    '...kbgglgbtttuuvuuoyyyowbk...',
+    '...kbtgguvutbbuuglgoyootbk...',
+    '...kbtwuwvvurprgwllgoowtbk...',
+    '....kbtuvvvrwppglbtbwwtbk....',
+    '....kbbuuvurpppgbwttbtbbk....',
+    '.....kbbuuurrprrbtttbbbk.....',
+    '......kkkkkkkkkkkkkkkkk......',
+    '......kppppprrrrrrrrrrk......',
+    '......krrrrrkkkkkrrrrrk......',
+    '......kprrrkwtttkrrrrrk......',
+    '......kprrrktbbbkrrrrrk......',
+    '......kprrrrkkkkkrrrrrk......',
+    '.....kprrrrkkpppkkrrrrrk.....',
+    '.....kprrrrkprrrpkrrrrrk.....',
+    '....krrrrrrrrrrrrrrrrrrrk....',
+    '.....kkkkkkkkkkkkkkkkkkk.....'
+  ].join('/'), 29]
+]
+// 41 × 41 designs. Each dot leaves a peg empty.
+const patterns41 = [
+  ['Royal Axolotl', [
+    '.........................................',
+    '....................k....................',
+    '...................kyk...................',
+    '..................kyyyk..................',
+    '....kk........k...kyyyk...k........kk....',
+    '...krrkk.....kykkkywyyykkkyk.....kkrrk...',
+    '...krrrrk....kyyykyyyyykyyyk....krrrrk...',
+    '..krrwrrk....kyyyyyytyyyyyyk....krrwrrk..',
+    '..krrprrrk....kywyytttyyyyk....krrrprrk..',
+    '..krrrprrk..kkkoyyyytyyyyokkk..krrprrrk..',
+    '...krrprrrkkppkoooooooooookppkkrrrprrk...',
+    '...krrprrrkppppkkkkkkkkkkkppppkrrrprrk...',
+    '....krrprkpppppwwppppppppppppppkrprrk....',
+    '.kkkkrrrkppppwwwppppppppppppppppkrrrkkkk.',
+    'krrrrkrrkpppppppppppppppppppppppkrrkrrrrk',
+    'krwrrrrkpppppppppppppppppppppppppkrrrrwrk',
+    'krprrrrkpppppkkkpppppppppkkkpppppkrrrrprk',
+    'krrpprrkppppkwwkkpppppppkwwkkppppkrrpprrk',
+    '.krrrppkppwpkwkkkpppppppkwkkkppppkpprrrk.',
+    '..krrrrkppppkkkwkwwwwwwwkkkwkppppkrrrrk..',
+    '...krrrkrppppkkkwwwwwwwwwkkkpppprkrrrk...',
+    '....kkrrkprrprwwwwkwwwkwwwwrprrpkrrkk....',
+    '...krrrpkrrrprwwwwwkkkwwwwwrprrrkprrrk...',
+    '..krrrprrkrppwwwwwwwwwwwwwwwpprkrrprrrk..',
+    '..krpprrrrkrppwwwwwwwwwwwwwpprkrrrrpprkk.',
+    '..krrrrrrrkkrrpppwwwwwwwppprrkkrrrrrrrkk.',
+    '...krrrrkkkkkkrrrppppppprrrkkkkkkrrrrkrk.',
+    '....kkkk.kppppkkkrrrrrrrkkkppppk.kkkkrrrk',
+    '........kppppppkwkkkkkkkwkppppppk..krrprk',
+    '........kpwppppkwwrrwrrwwkppppwpk.krrpprk',
+    '.......kprrpppkwwrppppprwwkppprrpkrrrpprk',
+    '........kpprrkwwwrpwpppprwwkrrppkrrrpprrk',
+    '.........kkkkkkwwwrppprwwwkkkkkkrrppwprrk',
+    '..........kkpppkkwwrprwwkkpppkkppppppprk.',
+    '.........kpppppppkwwrwwkpppppppkppppprrk.',
+    '........kppwwpppppkwwwkpppppwwppkppprrrk.',
+    '........kpppppppppkwwwkpppppppppkprrrrk..',
+    '........kprppprprpkwwwkprprppprpkrrrkk...',
+    '.........kprppprpkrrrrrkprppprpkkkkk.....',
+    '..........kkrrrkk.kkkkk.kkrrrkkk.........',
+    '............kkk...........kkk............'
+  ].join('/')],
+  ['Wizard Cat', [
+    '.........................kkkk............',
+    '.....................kkkkuuuukkkk........',
+    '...................kkuuuuuuuuuuuuk.......',
+    '.................kkuuuuvvvuuuuuuuuk......',
+    '................kuuuvvvvvuuuuuuuuuk......',
+    '...............kuuvvvvvuuuuuuuuuuuuk.....',
+    '..............kuuvvvwuuuuuuukkkuuuuk.....',
+    '.............kuvvvvwwwuuuukk...kuuuk.....',
+    '....k.......kuvvvvvvkkkuuuk.....kkok.....',
+    '...kvkk....kuvvwvvvkyyykppk...k..oyo.....',
+    '...kvvvkk..kuvvpppkywoyykkkkkkvkoyyyo....',
+    '....kvvvvkkpppppppkyoooykuuukvvkkoyo.....',
+    '....kvpvvvkpkkkkkkkyyoyykuvkvpvkuko......',
+    '....kvppvvvkuuuuuvvkyyykvvkvppvkk........',
+    '....kvvppvvkvvvvvuuukkkuukvpppkk...k.....',
+    '...kkkvpppvvkuuuuuuuuukkkvpppvk...kok....',
+    '..kuukvppppvvkkkkkkkkkvkvppppvk...kyk....',
+    '...kukvvvvvvvkvvvvvvvvvvvvvvvvk..koyok...',
+    '....kkkvvvvvvkkvvvvvvvkkkvvkkkkkkkyyykkk.',
+    '......kvvvvkwwkkvvvvvkwwkkvvkoooooyyyoook',
+    '......kvvvvkwkkkvvvvvkwkkkvvvkoyyywyyyyk.',
+    '....kkkkkvvkkkwkvvwvvkkkwkvkkkkoyyyyyyok.',
+    '.......kvvvvkkkvvwwwwvkkkvvvvkkoyyyyyyk..',
+    '....kkkkkkpppwwwwwkwwwwwpppkkkkyyoooyyk..',
+    '....k...kvvwwwwwkkwkkwwwwwvvkkooookooook.',
+    '.........kvvwwwwwwwwwwwwwwvkukookkykkook.',
+    '.........kkkvwwwwwwwwwwwwkkuukkkoyok.kk..',
+    '..........ktkkkwwwkkkwwkkuuuukkooyk......',
+    '..........kutuukkkyyykkuuuutukkkyok......',
+    '.........kkkkkuukywyyykuuttukvvvkk.......',
+    '.........kkvvvkukyyyyykttuukvwvvvk.......',
+    '........kkvwvvvkkyyoyykuuukkvvvvvk.......',
+    '........kkvvvuvkukyyykkukkvkvvvvvk.......',
+    '.......kukvvvuvkukkkkwwkwvvkkvvvk........',
+    '......kubykvvvkkkwwwwwwwwvvkkkkkuk.......',
+    '.....kuubbykkkvvkwwwwwwwkvvkoykuuk.......',
+    '....kuubbbkkvvvvvkwwwwwkvvvkookuuuk......',
+    '.....kkuukkvvvvvvvkwwwkvvvvvkkkkuk.......',
+    '.......kkkkkuvvuvkwwwvkkvuvvukkuk........',
+    '..........kkuvvukkkkkk.kkuvvukkk.........',
+    '............kkkkk.......kkkkkk...........'
+  ].join('/')],
+  ['Firebird', [
+    '.....k.............................k.....',
+    '....krk..........k................krk....',
+    '....krrk........krk..............krrk....',
+    '....krrk....k...krrkk............krrk....',
+    '....krrrk..krkk.krrrrk..........krrrk....',
+    '...krprrk...krrkrpprrrk.........krrprk...',
+    '...krporrk..kkorrrkkkkkk.......krroprk...',
+    '...krrporkkkrrkkkkorrrrkk.....kkroprrk...',
+    '.k..krpoorrkkrrryrkkkkkrrk..kkrrooprk..k.',
+    'krkkkrrpowrrrkrrkyyrrrrrrkkkrrrwoprrkkkrk',
+    'krrrkkrpoowwrrkkrrryrooorrkrrwwooprkkrrrk',
+    '.krrrkkrpoyoworkkrrookwkrrkowoyoprkkrrrk.',
+    '.krrrrrkrooyyookkrrookkkokkkyyoorkrrrrrk.',
+    '.krrroorkroywyyokrooykkkwwyykyorkroorrrk.',
+    '..krproookrrywwykkryyyyyyyyyykrkooorprk..',
+    '.kkkrproookrryyykykoooooooooykkooorprkkk.',
+    'krrkrrproyyoooyykyykkkkkkkkyykyyorprrkrrk',
+    '.krrkrrproyyyyykoywkkkkrrkykkkyorprrkrrk.',
+    '.krrrkkrrrooyyykoywwwwyorrkyykorrrkkrrrk.',
+    '..krrrokkrrroyykoywwwwyorrkyorrrkkorrrk..',
+    '..krrrrookkoooykooywwyyoorkoookkoorrrrk..',
+    '...krrprooyyyykrroyywyyoorkyyyyoorprrk...',
+    '...kkkrkkrooyykrrooyyyoorkyyyoorkkrkkk...',
+    '..krrrrrrkkyookrrooyyyoorkoooykkrrrrrrk..',
+    '...krrrrrryyyrrkroooyoorkrrryyyrrrrrrk...',
+    '....kkrrrrrykkkkrroooorrkkkkkyrrrrrkk....',
+    '......kkrrkkkkrokoryoyrokorkkkkrrkk......',
+    '..kkk...kkkkrroooyyryyyyooorrkkkk...kkk..',
+    '.krrrkkkkrrroooookrryrkkooooorrrkkkkrrrk.',
+    '..krrrrrrrooyyoorkkkrkrkrooyyoorrrrrrrk..',
+    '...kprooooyyoorrorrokorrorrooyyoooorpk...',
+    '....kpppprrrrrrokrroyorrkorrrrrrppppk....',
+    '.....kkkrrrrrrokrpooyooprkorrrrrrkkk.....',
+    '........kkkroorkprooyoorpkroorkkk........',
+    '........kkrrroopkrroyoorkpoorrrkk........',
+    '......kkrrrooyyokrroyorrkoyyoorrrkk......',
+    '.....krrroyyyorkkkrroorkkkroyyyorrrk.....',
+    '......kkkrrrrkk...krork...kkrrrrkkk......',
+    '.........kkkk.....krrrk.....kkkk.........',
+    '...................krk...................',
+    '....................k....................'
+  ].join('/')],
+  ['Pocket Arcade', [
+    '.........................................',
+    '......kkkkkkkkkkkkkkkkkkkkkkkkk..........',
+    '.....kwwwwwwwwpppppppppppppppprkk........',
+    '.....kppkkkkkkkkkkykkkkkkkkkkprkukk......',
+    '.....kppkkpkkktkkkykkktkkkpkkprkbbukk....',
+    '.....kppkkkpktttyyyyytttkpkkkprkbvbbuk...',
+    '.....kppkkpkkktkkkykkktkkkpkkprkbvvvuk...',
+    '.....kppkkkkkkkkkkykkkkkkkkkkprkbvtvuk...',
+    '.....kpppppppppppppppppppppppprkbvtvuk...',
+    '.....krrrrrrrrrrrrrrrrrrrrrrrrrkbvtvuk...',
+    '......kkkkkkkkkkkkkkkkkkkkkkkkkkbvtvuk...',
+    '.......kkukkkkkkkkkkkkkkkkkkkkkbbvtvuk...',
+    '........kukwwvvvvvkvkkkkkkkkkvkbbvvvuk...',
+    '........kukkkkkkrrrkrrrkkktkkvkbbvvvuk...',
+    '........kukkkkkrpwprppprktttkvkbbvvvuk...',
+    '........kukktkkrwpppppprkktkkvkbbvvvuk...',
+    '........kuktttkkrppppprkkkkkkvkbbkkkuk...',
+    '........kukkkkkkkrppprkkkkkvkvkbbbvvuk...',
+    '........kkrrrkkkwkrprkkkkkkvkvkbbkkkuk...',
+    '........krwprrkkkkkrkkkkkwvwkvkbbbvvuk...',
+    '........krrrrrkkkkkkkkkkkkwkkkkbbkkkuk...',
+    '.......kkrrrrrkkkkkkkkkkkkkkkkkbbbvvuk...',
+    '......kttkrrrkttttttttttttttttkbbbvvuk...',
+    '.....kttttkwwktttttwwyttwwrtttkbbtbvuk...',
+    '....ktttttkwwktttttyyyttrrrtttkbbbtvuk...',
+    '....ktwwwwwkkttttttkkkttkkktttkbbbtvuk...',
+    '....kbbbbbbbbbbbbbbbbbbbbbbbbbkbpbtvuk...',
+    '....kbbbbbbbbbbbbbbbbbbbbbbbbbkbbpbbuk...',
+    '.....kkkkkkkkkkkkkkkkkkkkkkkkkkbbbpbuk...',
+    '.....kuvvvuuuukkkkkkkkuuuuuuuukbbbpbuk...',
+    '.....kuvbbvuuukttttttkuuuuuuuukbbbpbuk...',
+    '.....kuvvvvuuuktkykytkuuuuuuuukbbbbbuk...',
+    '.....kuvbbvuuuktkykytkuuyuuuuukbbtbbuk...',
+    '.....kuvvvvuuuktkkkktkuyyyuupukbbbttuk...',
+    '.....kuvbbvuuukttttttkuuyuuupukbbbbbuk...',
+    '.....kuvvvvuuukkkkkkkkuuuuuupukbbvvbuk...',
+    '.....kuvvvvuuuuuuuuuuuuuuuuupukbbbbbuk...',
+    '.....kuvvvvppppppppppppppppppukuuuuuuk...',
+    '.....kkkkkkkkkkkkkkkkkkkkkkkkkkuuuuuuk...',
+    '.....kuuuuuuuuuuuuuuuuuuuuuuuukuuuukk....',
+    '......kkkkkkkkkkkkkkkkkkkkkkkkkkkkk......'
+  ].join('/')],
+  ['Berry Layers', [
+    '...................rrr...................',
+    '..................rrrrr..................',
+    '.................rrrprrr.................',
+    '................rrpppyrrr................',
+    '........rrr.....rrwwpyrrr.....rrr........',
+    '.......rrrrr...rrpwypprrrr...rrrrr.......',
+    '......rrrprrr..prppppryrrr.prrrprrr......',
+    '.....rrpppyrrppwppprrrrrrppwppppyrrr.....',
+    '.....rrwwpyrpwwwprrrrryrpwwwpwwpyrrr.....',
+    '....rrpwypppwwwwwrrrprrrwwwwwpypprrrr....',
+    '....rrpppprpwwwwrrpppyrrrwwwwpppryrrr....',
+    '...krppppyrpwwwwrrwwpyrrrwwwwppyrrrrrk...',
+    '..kwwrryrrpywwwrrpwypprrrrwvvwprryrgrwk..',
+    '..kwrgglrrrpvvvrrppppryrrrvwwprrrlggrwk..',
+    '..kwwrgglllgpwwrppppyrrrrrwwpglllggrwwk..',
+    '..kpwwrrgggrrppprryrrryrgrpprrgggrrwwpk..',
+    '...kppwwrrrwwwwrgglrrrlggrwwwwrrrwwppk...',
+    '...kwwpppwwwwwwwrgglllggrwwwwwwwpppwwk...',
+    '...kpwwwpppppppwwrrgggrrwwpppppppwpyyk...',
+    '...kypwpyypwppppppprrrppppppppwpwpyyyk...',
+    '...kyypyyyypwpwwwpwwwpwpwwwpyyyypyyyyk...',
+    '...kyyyyyyyypyyyyypwpyyypwpyyyyyyyyyyk...',
+    '...krryyyyyyyyyyyyypyyyyypyyyyyyyyyrrk...',
+    '...kwwrrrryyyyyyyyyyyyyyyyyyyyyrrrrwwk...',
+    '...kwwrrrrrrrryyyyyyyyyyyyyrrrrrrrrrwk...',
+    '...kwwwrpprrwwrrrrrrrrrrrrrwwwrpprrwwk...',
+    '...kwwwwrrrwwwrrrrrrrwrrrrrrrwwrrrwwwk...',
+    '...koowwwrwwwwwrpprrwwwrpprrwwwwrwwook...',
+    '...koooyyywwwwwwrrrwwwwwrrrwwwwyyyoook...',
+    '..kkoooyyyyyyywwwrwwwwwwwrwyyyyyyyoookk..',
+    '.ktkooooyyoyyyyyyyyyyyyyyyyyyyyoyyoooktk.',
+    'kttkoooyyyyyoyyyyyyyyyyyyoyyyyyyyyoookttk',
+    'kbttkkooooyyyyyyoyyyyyyyyyyoyyyooookkttbk',
+    '.kbttwkkkkooooyyyyyyyyyyyyyooookkkkwttbk.',
+    '..kbbtwwwwkkkkoooooooooooookkkkwwtttbbk..',
+    '...kkbbbttwtttkkkkkkkkkkkkkttttttbbbkk...',
+    '.....kkkbbbbbbtttttttttttttbbbbbbkkk.....',
+    '........kkkkkkbbbbbbbbbbbbbkkkkkk........',
+    '..............kkkkkkkkkkkkk..............',
+    '.........................................',
+    '.........................................'
+  ].join('/')],
+  ['Bear Balloon', [
+    '.................kkkkkkk.................',
+    '.............kkkkttprpttkkkk.............',
+    '............ktttwprrrrrpwtttk............',
+    '..........kktwwppprrrrrpppwwtkk..........',
+    '.........ktttwppprrrrrrrpppwtttk.........',
+    '........ktttwwpwprrrrrrrpwpwwtttk........',
+    '........ktttwppwprrrrrrrpwppwtttk........',
+    '.......ktwtwwpwprrrrrrrrrpwpwwtwtk.......',
+    '.......kwtwwwpwprrrrrrrrrpwpwwwtwk.......',
+    '......ktwtwwwppprywryyyyrpppwwwtwtk......',
+    '......ktttywwpppryyyyyyyrpppwwytttk......',
+    '.....kyttyyywppprryyyyyrrpppwyyyttyk.....',
+    '.....kyytwywwppprrryyyrrrpppwwywtyyk.....',
+    '.....koyyyywwppprrrryrrrrpppwwyyyyok.....',
+    '.....kbooooyyyyprrrrrrrrrpyyyyoooobk.....',
+    '.....ktbtwwoyoyyyyyyyyyyyyyoyowwtbtk.....',
+    '......kbyyyyopoyoooooooooyopoyyyybk......',
+    '.......kbbwwwpppooooooooopppwwwbbk.......',
+    '.......kbbbkwpppprrrrrrrppppwkbbbk.......',
+    '........kbbbwwppprrrrrrrpppwwbbbk........',
+    '........kbbkowppprrrrrrrpppwokbbk........',
+    '.........kkkowyyyyyyyyyyyyywokkk.........',
+    '...........kobooyyyyyyyyyoobok...........',
+    '...........kokkkkkkkkkkkkkkkok...........',
+    '...........ko...............ok...........',
+    '...........ko...............ok...........',
+    '...........kkkkoookkkkkoookkkk...........',
+    '............kooopooyyyoopoook............',
+    '............kkoppyyyyyyyppokk............',
+    '.............kooyykyyykyyook.............',
+    '.............kkoyykwwwkyyokk.............',
+    '..............koypwwkwwpyok..............',
+    '..............kkkkykwkykkkk..............',
+    '.............kkoookkkkkoookk.............',
+    '............kykyookyyykooykyk............',
+    '............kykoookyyykoookyk............',
+    '.............krkkkrrrrrkkkrk.............',
+    '.............koyooyooyooyook.............',
+    '.............koyooyooyooyook.............',
+    '.............koooooooooooook.............',
+    '..............kkkkkkkkkkkkk..............'
+  ].join('/')]
+]
+// Each row is one line of pegs. A dot leaves a peg empty.
+const patterns57 = [
+  ['Amber Peaks', [
+    '.........................................................',
+    '.........................................................',
+    '.......................kkkkkkkkkkw.......................',
+    '....................kkkkkkkkkkkkwwwkk....................',
+    '.................wkkkkkkkkkkkkkkkwkkkkwk.................',
+    '...............kwwwkkkkkkkkkkkkkkkkkkwwwkk...............',
+    '..............uuuwuuuuuuuuuuuuuuuuuuuuwuuuu..............',
+    '............uuuuuuuuuuuuwuuuuuuuuuuuuuuuuuuuu............',
+    '...........uuuuuuuuuuuuwwwuuuuwuuuuuuuuuuuuuuu...........',
+    '..........uuuuuuuuuuuuuuwuuuuwwwuuuuuuuuuuuuuuu..........',
+    '.........vvwvvvvvvvvvvvvvvvvvvwvvvvvvvvvvvvvvvvv.........',
+    '........vvwwwvvvvvvvvvvvvvvvvvvvvvvvvpppppppppppp........',
+    '.......vvvvwvvvvvvvvvvvpppppppppppppvvvvvvwwwvvvvv.......',
+    '.......vvvvvvvvvvvvvvvvvvwvvvvvvvvyyyyyvvvvwvvvvvv.......',
+    '......pkppppppppppppppppwwwpppppyyyyyyyyypppppppppp......',
+    '.....pkkkppppppppppppppwwwwppppyyyyyyyyyyypppppppppp.....',
+    '.....pkkkvvvvvvvvvvvvpwwwwwwppyyyyyyyyyyyyyppppppkpp.....',
+    '....pkkkkkvvvvvvpppppwwwwvwwwpyyyyyyyyyyyyypwpppkkkpp....',
+    '....ppkkkppppppppppppvwwvvvvwyyyyyyyyyyyyyywwwppkkkpp....',
+    '....rrkkkrrurrrrrrrrwwwwvvvvvwyyyyyyyyyyoowwuuukkkkkr....',
+    '...rrkkkkkuuurrrrrrwwvwvvbvvvvvyyyyyyyyyywwwuuuukkkrrr...',
+    '...rkkkkkkkuuuppppwwwwvvbwvvvvvyyyyyyyyywvvuuuuukkkkpp...',
+    '...ookkkkkuuuutuowvwwwvwwbbvvvvvvvyyyyywvvvuuuukkkkkuu...',
+    '..oookkkkkuuuttwwwwwwwwwbbubvvvvvvvyyyvvvvuuuukkkkkkkuu..',
+    '..oukkkkkkktttwwvvwwwwwwbuubbvvvvvvvyvvvvuuuuuuukkkkuuu..',
+    '..ukkkkkkkkkttvvtwwwbwwbbubbbuvvvvvvvvvvvuuuuvukkkkkuuu..',
+    '..uukkkkkkkttvtttwbbwwbbuubuuuubvvvvvvvvvvuuuukkkkkkkuu..',
+    '..uukkkkkkktvkttwbbbwbbuuuuuubbbbvbvvvbvvuuuukkkkkkkkku..',
+    '..ukkkkkkkkktktbbbbwwbbuuuuubbbbbbubbvvuuuuuuukkkkkkkuu..',
+    '..kkkkkkkkkkkktbbbbwbbuuuubuuuuubbbubbuuuuuuuukkkkkkkuu..',
+    '..kkkkkkkkktkkkbbbbbbbuuuuuuuuuuuubbbbuuuuuuukkkkkkkkkk..',
+    '..kkkkkkkkkkkkkbbbbbbuuuuuuuuuuuuuubuuuuuuuukkkkkkkkkkk..',
+    '..kkkkkkkkkkkkkbbbbbuuuuuuuuuuuuuuuuuuuuuuuuukkkkkkkkkk..',
+    '..kkkkkkkkkkkkkkkbbbuuuuuuuuuuuuuuuuuuuuukkkkkkkkkkkkkk..',
+    '...kkkkkkkkkkkkkkkkkkuuuuuuuuuuuuuuuuukkkkkkkkkkkkkkkk...',
+    '...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk..',
+    '..kbbttkkkkkkkkktttkttttttttttttttttttttkkktkkkkkbkbbb...',
+    '....bbbkbbbkkkkkbbkkkbbbbbbpppppppppppppkkkpkkkkkbkbb....',
+    '....kbbkbbkkkkkkktkkkttttttttttttbbbbbbbkkkkkkkkkkkkk....',
+    '....kkkkbbkkkkkkkbkkkbbbbbbbbyyyyyyyyyykkkkkkkkkkkkkk....',
+    '.....kkkkbkkkkkkkbkkkbbbbbbbbbbbbbbbbbbbkkkkkkkkkkkk.....',
+    '.....kkkkkkkbkkkkkkkkkbbbpppppppppppppbkkkkkkkkkkkkk.....',
+    '......kkkkkkkkbbbbkkkbbbbbbbbbbbbbttkkkkkkkkkkkkkkk......',
+    '.......kkkkkkkkkbkbkkktttttttttttkkkkkkkkkkkkkkkkk.......',
+    '.......kkkkkkkkkkkbkbbbbbbbbbyyyyyybbbbbbbbkkkkkkk.......',
+    '........kkkkkkkkkkkkkbbbbbbbbbbbbbbbbbbbbbkkkkkkk........',
+    '.........kkkkkkkkkkkkkkkuuuuuuuuuuuuuuuuukkkkkkk.........',
+    '..........kkkkkkkkkkkkkkkkkbbppppppppbbbkkkkkkk..........',
+    '...........kkkkkkkkkkkkkkkkkkbbbbbbbbbbkkkkkkk...........',
+    '............kkkkkkkkkkkkkkkkkkkkuuuuuukkkkkkk............',
+    '..............kkkkkkkkkkkkkkkkkkkkbbbkkkkkk..............',
+    '...............kkkkkkkkkkkkkkkkkkkkkkkkkkk...............',
+    '.................kkkkkkkkkkkkkkkkkkkkkkk.................',
+    '....................kkkkkkkkkkkkkkkkk....................',
+    '.......................kkkkkkkkkkk.......................',
+    '.........................................................',
+    '.........................................................',
+  ].join('/')],
+  ['Sakura Tower', [
+    '.........................................................',
+    '............................k............................',
+    '............................k............................',
+    '........................oookkkooo........................',
+    '....................ooooooookoooooooo....................',
+    '..................ooooooyyykkkyyyoooooo..................',
+    '................oooooyyyyyyykyyyyyyyooooo................',
+    '...............ooooyyyyyyyykkkyyyyyyyyoooo...............',
+    '..............oooyyyyyyyyyyykyyyyyyyyyyyooo..............',
+    '............ooooyyyyyyyyyyykkkyyyyyyyyyyyoooo............',
+    '...........oooyyyyyyyyyyykkkukkkooooooooookoko...........',
+    '...........ooyyyyyyyyyyykkuukuukkyyooooooookoo...........',
+    '..........ooyyyyyyyyyyykuukkkkkuukyyyyyyyyyyyoo..........',
+    '.........oooyyyykyyyykuukkkkkkkkkuukyyyykyyyyooo.........',
+    '........oooooooookkkuukkkkkkkkkkkkkukkykyyykyyooo........',
+    '........ooyyyyyyykkkkkkkkkkkkkkkkkkkkkyykkkyyyyoo........',
+    '.......oooyyyyyyyykrrrrrrrrrrrrrrrrryyyyykyyyyyooo.......',
+    '.......ooyyyyyyyyyyyyykyyykyykkyyrkyyyyyykykyyyyoo.......',
+    '.....oooooooopppooooookyyyryyyryyrkyyyyyyykyyyyyooo......',
+    '......ooyyyppppppyyyyykyyyryyyryyrkyyyyyyyyyyyyyyoo......',
+    '......opppppwprpppyykkkkkkkkkkkkkkkkkyyyyyyyyyyyyoo......',
+    '.....pppppppprrrppyykykkkkkkukkkkkkykyyyyyyyyyyyyoo......',
+    '...pppwprppppprpwpyykykrkkuukuukkrkykyyyyyyyyyyyyyoo.....',
+    '.pppppprpppppppppyyyyykkuukkkkkuukkooooooooooooooooo.....',
+    'ppwprppppwprpppppyyykuuukkkkkkkkkuuukyyyyykyyyyyyyoo.....',
+    'ppprrrpppprrrpppkkuuukkkkkkkkkkkkkkkuuukkkyyyyyyyyoo.....',
+    'ppppppppppprpwpkkkkkkkkkkkkkkkkkkkkkkkkkkkyyyyyyyyoo.....',
+    '.pppppppppppppyykrrrrrrrrrrrrrrrrrrrrrrrkyyyyyyyyyoo.....',
+    '.ppwprppppppppyyyyyykrryykkyykkyyyrrkyyyyyyyyyyyyyoo.....',
+    '.ppprrrppkpppyyyyyyykrryyyryyyryyyrrkyyyyyyyyyyyyyoo.....',
+    '.pppprpwpkkyyyyyyyyykrryyyryyyryyyrrkyyyyyyyyyyyyyoo.....',
+    '..ppppppokooooooookkkkkkkkkkkkkkkkkkkkkyyyyyyyyyyoo......',
+    '...pppppkkyyypppyykykkkkkkkkukkkkkkkkykyyyyyyyyyyoo......',
+    '....pppkkkyppppppykykrkrkkuukuukkrkrkykyyyyyyyyyyoo......',
+    '......kkkkppwprpppyykkkkuukkkkkuukkkkyyyyyyoooooooo......',
+    '......kkkkppprrrppykuuuukkkkkkkkkuuuukyyyyyykyyyoo.......',
+    '.......kkkpppprpwpuukkkkkkkkkkkkkkkkkuuuukkkyyyooo.......',
+    '......kkkoyppppppkkkkkkkkkkkkkkkkkkkkkkkkkkkyyyoo........',
+    '......kkkooyppppprrrrrrrrrrrrrrrrrrrrrrrrrkyyyooo........',
+    '......kkkoooypppyykryykyykkyykkyykkryrkyyyyyyooo..ppp....',
+    '....pppkk.okkkyyyykryyryykookookyyrryrkyyyyyyoo.pppppp...',
+    '..pppppp.kkkoyyyyykryyryykookookyyrryrkyyyyyoo.ppwprppp..',
+    '.ppwprpppk.oooyykkkkkkkkkkookookkkkkkkkkkyyooppppprrrpp..',
+    '.ppprrrpp...ooookykkkkkkkkkkkkkkkkkkkkkykoopppppppprpwp..',
+    '.pppprpwp.....ookykrkrkrkkookookkrkrkrkykoppwprppppppp...',
+    '..ppppppk......oookrrrrrrkookookrrrrrrkoopppprpppppppp...',
+    '...pppppkk...rrrrrkkkkkkkkookookkkkkkkkppppppppwprppp....',
+    '....ppp.kk...rrrrrrrrrrrrkookookrrrrrrppwprppppprrrpp....',
+    '........kkkkkrrrrrrrrrrrrkookookrrrrrrppprrrppppprpwp....',
+    '....kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkpppprpwppppppp.....',
+    '....kkkkkkkkkkkkkvvvvvvvvvvvvvvvvvvvvvvppppppkkppppp.....',
+    '.....kkkkkk.....kkkkkkkkkkkkkkkkkkkkkkkkppppp.kkkkkkkk...',
+    '..............kvvvvvvvvvvvvvvvvvvvvvvvvvvppp.............',
+    '..............kkkkkkkkkkkkkkkkkkkkkkkkkkkkk..............',
+    '............kvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvk............',
+    '............kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk............',
+    '.........................................................',
+  ].join('/')],
+  ['Jade Drake', [
+    '.........................................................',
+    '.........k.....................................k.........',
+    '.........kk.................k.................kk.........',
+    '.........kyk...............kyk...............kyk.........',
+    '.........koyk..............kyk..............kyok.........',
+    '.........kooyk............kyyyk............kyook.........',
+    '.........kyoyykk.......k..kyyyk..k.......kkyyoyk.........',
+    '..........kooyykkk.....kkkyyyyykkk.....kkkyyook..........',
+    '..........koookyyykk...kyyyyyyyyyk...kkyyykoook..........',
+    '...........kookyyyykk..kkkkkkkkkkk..kkyyyykook...........',
+    '...........kokoyyykykkktttttttttttkkkykyyyokok...........',
+    '............koooookktttttttttttttttttkkoooook............',
+    '.............kookkttttttwtttttttwttttttkkook.............',
+    '....kkk.......kktttwwwwwwtttttttwwwwwwtttkk.......kkk....',
+    '....kttkkkkk..ktttwwwtttttttwttwwtttwwwtttk..kkkkkttk....',
+    '.....ktgttttkkttwwwwtttttttwywtttwwwtwwwwttkkttttgtk.....',
+    '.....kttgggtkttwwwttttttttttyttttttttttwwwttktgggttk.....',
+    'k.....ktgggkttttwtttttttttttttttttttttttwttttkgggtk.....k',
+    'kkkkkkkttggkttkktkkkktttttttttttttttkkkktkkttkggttkkkkkkk',
+    '.kukkkkktgktttttkkwkkktttttttttttttkkkwkktttttkgtkkkkkuk.',
+    '.kuuvkkkttktttttwwwkkktttttttttttttkkkwwwtttttkttkkkvuuk.',
+    '.kkvvvkkkkkttttkwwwkkkktttttttttttkkkkwwwkttttkkkkkvvvkk.',
+    '..kuvvvkkkkttttkkkkkkkktttttttttttkkkkkkkkttttkkkkvvvuk..',
+    '..kkuvvukkkttttkkkkkwkktttttttttttkkwkkkkkttttkkkuvvukk..',
+    '..kkuuvvukkgttttkbbbbkttkkkkkkkkkttkbbbbkttttgkkuvvuukk..',
+    '..kkuuvvvukkttttkbbbbkkklllllllllkkkbbbbkttttkkuvvvuukk..',
+    '...kkuuvvvukgtpppkkkkllklllllllllkllkkkkppptgkuvvvuukk...',
+    '...kkuuuvvuukppppptkllllklllllllkllllktpppppkuuvvuuukk...',
+    '...kkuuuuvvuukppptklllllllllllllllllllktpppkuuvvuuuukk...',
+    '...kkuuuuvvuuukgttkgllklllllllllllkllgkttgkuuuvvuuuukk...',
+    '...kkuuuuvvuuuukggklgllklllkkklllkllglkggkuuuuvvuuuukk...',
+    '...kkuuuuvvuuuuukkgkglllkkklllkkklllgkgkkuuuuuvvuuuukk...',
+    '...kkuuuuuvvuuuuukkkkggglllllllllgggkkkkuuuuuvvuuuuukk...',
+    '...kkuuuuuvvuuuuukttkkkkggglllgggkkkkttkuuuuuvvuuuuukk...',
+    '...kkukkkkuuuuuukttttkgkkkkkkkkkkkgkttttkuuuuuukkkkukk...',
+    '...kkkkkkkkuuuuukttttkkyyyyyyyyyyykkttttkuuuuukkkkkkkk...',
+    '...kkkk..kkuuuukttttttkyyyyyyyyyyykttttttkuuuukk..kkkk...',
+    '...kkk....kkuuukttttttkoooyyyyyoookttttttkuuukk....kkk.kk',
+    '...k.......kkukkttttttkyoooooooooykttttttkkukk.......kkkk',
+    '...........kkkkkttttttkyyyyyyyyyyykttttttkkkkk.......kykk',
+    '............kkkktttkktkyyyyyyyyyyyktkktttkkkk........kykk',
+    '............kggkttkggkkoooyyyyyoookkggkttkggk.......kyykk',
+    '...........kgggkkkggggkyoooooooooykggggkkkgggk......kyyk.',
+    '...........kgggkkkggggkyyyyyyyyyyykggggkkkgggk.....kyyyk.',
+    '..........kggggkgkkggkyyyyyyyyyyyyykggkkgkggggk....yyyyk.',
+    '..........kgggggkgkkkoooooyyyyyoooookkkgkgggggk..kkkkkgk.',
+    '..........kgggggkggggkyyoooooooooyykggggkgggggkkkggggggk.',
+    '..........kgggkkkggggkyyyyyyyyyyyyykggggkkkkkkkgggggggk..',
+    '...........kkktttkgggkyyyyyyyyyyyyykgggkkggggggggggggk...',
+    '...........ktwwtwwkgooooooyyyyyoooooogkwkgggggggggggk....',
+    '...........ktwwtwwtkgggkoooooooookgggktwkgggggggggkk.....',
+    '...........ktwwtwwtwkggkyyyyyyyyykggkwtwkgggggggkk.......',
+    '............kkttttttkkggkkyyyyykkggkktttkkkkkkkk.........',
+    '..............kkkkkk..kkkgkkkkkgkkk..kkkkkk..............',
+    '.........................kkkkkkk.........................',
+    '.........................................................',
+    '.........................................................',
+  ].join('/')],
+  ['Star Whale', [
+    '.........................................................',
+    '.........................................................',
+    '........................kkkkkkkkk........................',
+    '....................kkkkkkkkkkkkkkkkk....................',
+    '..................kkkkkvkkkwkkkkkkkkkkk..................',
+    '................kkkkkkkkkkwwwkkkkkkkkkkkk................',
+    '..............kkkkkkkkkkkkkwkkkkkkkpppkkkkk..............',
+    '.............kkkkkkkkkkkkkkkkkkkypppppppkkkk.............',
+    '............ykkkkkkkkkkkkkkkkkkyypppppppykykk............',
+    '...........yykkkkkkwkkkkkvkkkkkkppppppppyykkkk...........',
+    '..........yykkkkkkwwwkkkkkkkkkkkprrrrryypkkkkkk..........',
+    '.........kyykkkkkkkwkkkkkkkkkkkkppppyypppkkkkkkk.........',
+    '........kyyykkkkkkkkkkkkkkkkkvkkyyyyppppkvkkkkkkk........',
+    '.......kkyyykkkkkkkkkkkkkkkkkyvykpppppppkkkkkkkkkk.......',
+    '.......kkyyykkkkkkkkkkkkkkkkkvvvkkkpppkkkkkkkwkkkk.......',
+    '......kkkyyyykkkkkkkkkkkkkkkkkvkkkkkkvkkkkkkwwwkkkk......',
+    '......kkkyyyykkkkkkkkkkkkwkkkkkvkkkkkkkkkkkkkwkkkkk.....k',
+    '.....kkkkvyyyykkkkkkkvkkwwwkkkkkkkkkkkkkkkkkkkkkkkkk..kkk',
+    '.....kkkvvvyyyykkkkkkkkkkwkkkkkkkkkkbkkkkkkvkkkkkkkkkkkbk',
+    '....kkkkkvkyyyyyykkkkkkkkkkkkkkkkkkbbkkkkkkkkkkkkkkkkbbbk',
+    '....kkkkkkkkyyyyykkkkkkkkkkkkkkkkbbbkkkkkkkkkkkkkkkkbbtbk',
+    '....kkkkykkkkkttttttttttbbbbkkkkbbbbkkkkkkkkvkkkkkbbbtbbk',
+    '....kkkyyykttttttttttttttttbbbbbbbbbkkkkkkkvvvkkkbbtttbbk',
+    '...kkkkkktttwwwwwwtttttttttttbbbbbbbkkkkkkkkvkkkkbtttbbbk',
+    '...kkkkkttwwtttttttbbbbbbbbbttbbbbbbbkkkkkkkkkkkbbtttbbbk',
+    '...kkkkttwtttttbbbbbbbbbybbbbbbbbbbbbbbkkkkkkkkkbtttbbbkk',
+    '...kkktttttttkkkbbbbbbbyyybbbbbbbybbbbbbkkkkkkkbbtbbbbbkk',
+    '...kkbttttttkwwkkbbbbbbbybbbbbbbyyybbbbbbbkkkbbbtbbbbbkk.',
+    '...kbbtttttkkwkkkbbbbbbbbbbbybbbbybbbbbybbbbbbbbbbbbkkkk.',
+    '...kbbbttttbkkkkkbbbbbbbbbbyyybbbbbbbbyyybbbbbbbbbbkkkk..',
+    '...kkbbbtttbkkkkkbbbbbbbbbbbybbbbbbbbbbybbbbbbbbbkkkkk...',
+    '...kwkkbbttbbkkkbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbkkkkk...',
+    '...kbwwkkkbtbbbppppbbbkbbbbbbbbbbbbbbbbbbkkkbbbbtbkkk....',
+    '....kwwwvwkkkkkkbbbbbkbkbbbbbbbbbbbbbbbwkkkkbbbtbbkkk....',
+    '....kkwwwvwwvwwwkkkkbkbbkkbbbbbbbbbkkkwkkkkkkbtbbkkkk....',
+    '....kkwwwwvwwvwwvwwwkbbtbbkkkkkkkkkwwbkkkkkkktbbbkkkk....',
+    '.....kkkwwwvwwvwwvwwkbbttbbbvwwwwwwwbkkkkkkktbbbkkkk.....',
+    '.....kkkkwwwwwwvwwvwwkbbttbbbbbwwwwkkkkkvkkkbbkkkkkk.....',
+    '......kkkkkwwwwwwwwvwkbbbbtttbbbbbkkkkkvvvkkbkkkkkk......',
+    '......kkkkwwwkkwwwwwwwkkbbbbbtttbbbbkkkkvkkkkkkkkkk......',
+    '.......kkkkwkkkkkkkwkkkkkbbbbbbbbbbkkkkkvkkkkkkkkk.......',
+    '.......kkkkkkkkkkkkkkkkkkkbbbbbbbkkkkkkkkkkkkkkkkk.......',
+    '........kkkkkkkkvkkkkkkkkkkvkkkbkkkkkwkkkkkkkkkkk........',
+    '.........kkkkkkvvvkkkkkvkkkkkkkkkkkkwwwkkkkkkkkk.........',
+    '..........kkkkkkvkkkykvvvkkkkkkkkkkkkwkkkkkkkkk..........',
+    '...........kkkkkkkkyyykvkkkkkkkkkkvkkkkkkkkkkk...........',
+    '............kkkkkkkkykkkkkkkkkkkkvvvkkkkkkkkk............',
+    '.............kkkkkkkkkkkkkkkkkkwkkvkkkkkkkkk.............',
+    '..............kkkkkkkkvkkkkkkkwwwkkkkkkkkkk..............',
+    '................kkkkkkkkkkkkkkkwkkkkkkkkk................',
+    '..................kkkkkkkkkkkkkkkkkkkkk..................',
+    '....................kkkkkkkkkkkkkkkkk....................',
+    '........................kkkkkkkkk........................',
+    '.........................................................',
+    '.........................................................',
+    '.........................................................',
+    '.........................................................',
+  ].join('/')],
+  ['Beacon Bay', [
+    '....................k....................................',
+    '....................k....................................',
+    '....................k....................................',
+    '..................kkrkk..................................',
+    '.................krrrrrk.................................',
+    '................krrrrrrrk................................',
+    '..............kkrrrrrrrrrkk..............................',
+    '.............kkkkkkkkkkkkkkkt............................',
+    '................kywyykyyktttttttttt......................',
+    '................kywyykyykttttttttttttt...................',
+    '................kywyykyykttttttttttttttt.................',
+    '.............k.kkywyykyykktktttttttttttttt...............',
+    '.............kkkkkkkkkkkkkkkttttttttttttttt..............',
+    '.............ktkkkkkkkkkkktktttttttttttttttt.............',
+    '............tkkkkkkkkkkkkkkkttttttkktttkktttt............',
+    '...........twtwkwwwwwwwvvvktttttttttkykyyttttt...........',
+    '..........ttttwrrrrrrrrvvvktttttwwwwykyyyyytttt..........',
+    '.........ttttttrrrrrrrrvvvvttttttyyyyyyyyyyytttt.........',
+    '........ttttttkrrrrrrrrrvvvttwwwwwwwwwyyyyyyytttt........',
+    '........ttttttrrrrrrrrrrvvvttwwwwwwwwwyyyyykkyttkk.......',
+    '.......tttttttrrrrrrrrrrvvvttttyyyyyyyyyyyyyyktktt.......',
+    '.......tttwwwtrrrrrrrrrrvvvkttyyyyyyyyyyyyyyyykttt.......',
+    '......twwwwwwwwwwwwwwwwwvvvkttyyyyyyyyyyyyyyyyytttt......',
+    '......ttttwwwkwwwwwwkkwwvvvkttyyyyyyyyyyyyyyyyytttt......',
+    '.....ttttttttkwwwwwwkkwwvvvvttyyyyyyyyyyyyywwwwwwtt......',
+    '.....tkktttkkkwwwwwwwwwwvvvvttyyyyyyyyyyyyyyyyyttttt.....',
+    '.....tttktktkkrrrrrrrrrrvvvvkttyyyyyyyyywwwwwwwwwwwt.....',
+    '.....ttttkttkkrrrrrrrrrrvvvvkttyyyyyyyyywwwwwwwwwwwt.....',
+    '.....tttttttkrrrrrrrrrrrrvvvktttyyyyyyywwwwwwwwttttt.....',
+    '....ttttttttkrrrrrkkkkkrrvvvrttttyyyyyyyyyyytttttttt.....',
+    '....tttttttkkrrrrrkkkkkrrvvvvtttttyywwwwwwwwwwwwwttt.....',
+    '....tttttttkrrrrrrkkkkkrrvvvvtttttttwwwwwwwwwwwwwtttt....',
+    '....tttttllkwwwwwwkkkkkwwvvvvktttttttttttttttttttttt.....',
+    '....tttgggkwwwwwwwkkkkkwwvvvvkllllgttttttttttttttttt.....',
+    '....ttglllkkkkkkkkkkkkkkkkkkkkgggggbbbbbbbbbbbbbbbbb.....',
+    '.....glllllgggggggggggggggggggggggggbbbbbbbbbbbbbbbb.....',
+    '.....lllggggggggggggggggggggggggggggbbbbbbbbbbbbbbbb.....',
+    '....lgggggggguuuuuuuuuuuuuuuuugggggggttttttttttttttt.....',
+    '....gkkkuuuuuuuuuuuuuuuuuuuuuuuuuukkgbbbbbbbbbbbbbb......',
+    '.....kkwwwuuuuuuuuuuuuuuuuuuuuuuuuukktttwwwttbbbbbb......',
+    '.....kwtwwwuuuuuuuuuukkkkkkkkkkkkkkukbbwtwwwbbbbbbb......',
+    '.....wtbtkkwuuuuuuukkkkkkkkkkkkkkkkkkkwtbtbbwbbbbb.......',
+    '....wttbttwkkwkkukkkkkkkkkkkkkkkkkkkkwttbttwbbwbbb.......',
+    '....ttbbtttwwwwwkkkkkkkkkkkkkkkkkkkkkttbbtttwwwww........',
+    '........kkwtwwwkkkkkkkkkkkkkkkkkkkkkkkkkkkbbbbbbb........',
+    '.........wtbtkkwkkkkkkkkwwwkkkkkkkkkkkkkkktttttt.........',
+    '..........tbttwkkwkkkkkwtwwwkkkkkkkwwwkkkkkkbbb..........',
+    '..........bbtttwwwwwkkwtbtkkwkkkkkwtwwwkkkkkkkk..........',
+    '............bbkkkkkkkwttbttwkkwkkwtbtkkwkkkkkk...........',
+    '.............bbbbbbkkttbbtttwwwwwttbttwbbwbbb............',
+    '..............bbbbbbbbbkkkkkkkkkttbbtttwwww..............',
+    '...............ttttttttttttttttttttttttttt...............',
+    '.................bbbbbtttttttttttttttbbb.................',
+    '...................bbbbbbbbbbbbbbbbbbb...................',
+    '......................bbbbbbbbbbbbb......................',
+    '............................b............................',
+    '.........................................................',
+  ].join('/')],
+  ['Moss Cottage', [
+    '.........................................................',
+    '........................................vvvvvvvv.........',
+    '........................................vvvvvvvv.........',
+    '.......................................vvv...............',
+    '...................................kkkkvvvkkk............',
+    '.........................kkkkkkkk..kvvvvvvvvk............',
+    '.....................kkkkrrrrrrrrkkkvvvvvvvvk............',
+    '...................kkrrrrrrrprrrrrrkkkkkkkkkk............',
+    '.................kkrrrrrrpppppppprrrrkkuuuuk.............',
+    '...............kkrrrrpppppppppppppppprrkuuuk.............',
+    '...............krrrrwwwpprrrrrrrrrrwwwrrkuuk.............',
+    '..............krrrpwwwwwrrrrrrrrrrwwwwwrrkuk.............',
+    '.............krrrpwwwwwwwrrrrrrrrrwwwwwrrrkk.k...........',
+    '............krrpppwwwwwwwrrrrrrrrrwwwwwrrrrk.g...........',
+    '............krppppwwwwwwwrrrrrrrrrrppprrrrrrkg...........',
+    '...........krrpppppwwwwwrrrrrrrrrrrrrrrrrrrrrkk..........',
+    '..........krrppppprrppprrrrrrwwwrrrrrrrrrrrrrkg..........',
+    '.........krrrpppprrrrrrrrrrwwwwwwwrrrrrrrrrrrrk..........',
+    '.........krrpwwwrrrrrrrrrrrwwwwwwwrrrrrrrrrrrrrk.........',
+    '........krrrwwwwwrrrrrrrrrwwwwwwwwwrrrrrrrwwwrrk.........',
+    '........krrwwwwwwwrrrrrrrrwwwwwwwwwrrrrrrwwwwwrrk........',
+    '.......krrrwwwwwwwrrrrrrrrwwwwwwwwwrrrrrwwwwwwwrrk.......',
+    '.......krrpwwwwwwwrrrrrrrrrwwwwwwwrrrrrrwwwwwwwrrk.......',
+    '......krrrrrwwwwwrrrrrrrrrrwwwwwwwrrrrrrwwwwwwwrrrk......',
+    '......krrrrrrppprrrrrrrrrrrrrppprrrrrrrrrwwwwwrrrkk......',
+    '......kkkrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrppprrkkpk......',
+    '......kkpkrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrkkppkk......',
+    '.......kkpkkkkkrrrrrrrrrrrrrrrrrrrrrrrkkkkkkkpppkkk......',
+    '.......ggkkppppkkkkkkkkkkkkkkkkkkkkkkkppppppppkkggg......',
+    '.......ggggkkkpppppppppppppppppppppppppppppkkkggggg......',
+    '......ggggkkkkkkkkkkpppppppppppppppppkkkkkkkkkggggg......',
+    '......ggggkkkkvvvvvvkkkkkkkkkkkkkkkkkvvvvvvkkkggggg......',
+    '......kggggkkkvwkkkwwwwwwkoooookwwwwwwkkkvvkkkgggggg.....',
+    '......gggggkkkwkkkkkwwwwkookkkookwwwwkkkkkvkkkgggggg.....',
+    '......ggggggkkkookookwwkorktttkrokwwkookookkkggggggg.....',
+    '.....gggggkkkkkyykyykwkookttwttkookwkyykyykkkggggggg.....',
+    '.....ggggkggkkkkkkkkkwkooktwtttkookwkkkkkkkkkggkggggg....',
+    '.....kggggggkkkyykyykwkooktttttkookwkyykyykkkgkgggggk....',
+    '.....gggggggkkwyykyywwkoorktttkrookwwyykykkkkgggggggg....',
+    '.....gggggkkkkkkkkkkkkkoorokkkorookkkkkkklllkkgggkkkg....',
+    '....gkkkkklplkkkkkwwwwkoorooroorookwwwwkllpllkkkkllpkk...',
+    '....kkkkklpwpkklllkkwwkooroorookkokkkkkglpwplkkkllpwpk...',
+    '...k.kkkgllplklllplkwwkoorooroorokklllkkllpkklkglllplgk..',
+    '...kkpllkkllkgllpwpgkwkooroorooroklllplkgllkllkglllllgk..',
+    '...kpwpllkllkglllplgkwkoorooroorkgllpwpgkgkgllpgglllggk..',
+    '..kglplllgkgkgglllggkkkoorooroorkglllplgkgkglpwpgggggk...',
+    '..kglllllgkggkgggggkllkkkkkkkkkkkgglllggkkkgglpkkgggkkk..',
+    '..kgglllggkkkkkgggkklllkvvvvvvvvvkgggggklllkgggggkkklgk..',
+    '..kkgggggklllllkkklllllkkkkkkkkkkkkgggkklllkkgggkklgggk..',
+    '...kkgggkklllllllllllkvvvvvvvvvklllkkklllllllkkklggggk...',
+    '....kkkkgggglllllllllkkkkkkkkkkklllllllllllllggggggkk....',
+    '......kkkggggggggglllllkvvvvvvvvvvvvkllgggggggggkkk......',
+    '.........kkkkggggggggggkkkkkkkkkkkkkkgggggggkkkk.........',
+    '.............kkkkkkggggggkvvvvvvvvvvvvvkkkkk.............',
+    '...................kkkkkkkkkkkkkkkkkkkkk.................',
+    '.........................................................',
+    '.........................................................',
+  ].join('/')],
+]
 // The first 12 ids and free-play id -1 also occur in the original browser saves.
-const sizes = [15,21,29]
+const sizes = [15,21,29,41,57]
 const patterns = [
   ...[...originals,...patterns15].map(p=>[...p,15]),
   ...patterns21.map(p=>[...p,21]),
   ...patterns29.map(p=>[...p,29]),
   // Keep the first portrait at 32 so it retains its own board and tray.
   [...perlfusePattern,29],
-  [...princessPattern,29]
+  [...princessPattern,29],
+  // Append new patterns so old saves, free boards and portraits keep their ids.
+  ...patternsExtra,
+  ...patterns41.map(p=>[...p,41]),
+  ...patterns57.map(p=>[...p,57])
 ]
+const firstNew=patterns.length-patternsExtra.length-patterns41.length-patterns57.length
 const portraitId=patterns.findIndex(p=>p[0]===princessPattern[0])
 // Practice is a temporary workspace outside the catalogue and save slots.
 const lessonId=patterns.length
@@ -1187,6 +1989,7 @@ function patternMap([name,pattern,n]){
   return map
 }
 const maps=patterns.map(patternMap)
+const patternCounts=maps.map(map=>map.filter(Boolean).length)
 const lessonPattern=['Tiny Heart','.p.p./ppppp/.ppp./..p..',15]
 const lessonMap=patternMap(lessonPattern)
 const modal=$('modal')
@@ -1209,7 +2012,7 @@ function save(){
 }
 
 // The small previews reuse a single raster of each color. Leave a margin
-// around the tile for the drop shadow and keep full-size exports vector-drawn.
+// around the tile for the drop shadow. Large exports reuse native-size tiles.
 const previewTiles=new Map()
 function previewTile(k,fused){
   const key=k+(fused?'+':'')
@@ -1226,10 +2029,19 @@ function thumb(el,map,fused=false,pixels=360){
   el.width=el.height=pixels
   const ctx=el.getContext('2d')
   ctx.scale(pixels/(66*n),pixels/(66*n))
+  // Dense previews need crisp blocks of color even on a small screen.
+  if(n>29&&pixels<66*n){
+    map.forEach((k,i)=>{
+      if(!k)return
+      ctx.fillStyle=C[k]
+      ctx.fillRect(i%n*66,Math.floor(i/n)*66,64,64)
+    })
+    return
+  }
   map.forEach((k,i)=>{
     if(!k)return
     const x=i%n*66,y=Math.floor(i/n)*66
-    if(pixels===66*n)bead(ctx,x+33,y+33,k,fused)
+    if(pixels===66*n&&n<=29)bead(ctx,x+33,y+33,k,fused)
     else ctx.drawImage(previewTile(k,fused),x-4,y-4)
   })
 }
@@ -1476,8 +2288,9 @@ for (const [i,kind] of Object.keys(toolList).entries()) {
 
 const T=THREE,table=$('table'),scene=new T.Scene(),camera=new T.OrthographicCamera(-20,20,12,-12,.1,180)
 const renderer=new T.WebGLRenderer({canvas:table,antialias:true,alpha:false,powerPreference:'high-performance'})
+const mobileGPU=matchMedia('(pointer: coarse)').matches||Math.min(screen.width,screen.height)<700
 renderer.shadowMap.enabled=true
-renderer.shadowMap.type=T.PCFSoftShadowMap
+renderer.shadowMap.type=mobileGPU?T.PCFShadowMap:T.PCFSoftShadowMap
 renderer.outputColorSpace=T.SRGBColorSpace
 const PI=Math.PI,TAU=2*PI,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t)
 let seed=43891
@@ -1489,7 +2302,8 @@ function tex(w,h,paint){
   return t
 }
 function woodGrain(){
-  return tex(2048,1536,(c,w,h)=>{
+  const width=mobileGPU?1024:2048
+  return tex(width,width*.75,(c,w,h)=>{
     const a=c.createImageData(w,h),d=a.data
     const noise=Array.from({length:h*4+512},()=>random()-.5)
     // Reuse spatial frequencies on startup across the three million texels.
@@ -1509,7 +2323,7 @@ function woodGrain(){
       }
     }
     c.putImageData(a,0,0)
-    for(let i=0;i<11000;i++){
+    for(let i=0;i<(mobileGPU?3300:11000);i++){
       c.fillStyle=random()<.5?'#a44f2310':'#fff7dc22'
       c.fillRect(random()*w,random()*h,2+random()*46,random()*1.1)
     }
@@ -1592,7 +2406,7 @@ scene.environment=envTex
 const hemi=new T.HemisphereLight(0xfff9f8,0xffdbc8,.69)
 const sun=new T.DirectionalLight(0xfff4e2,1.54)
 sun.position.set(-16,32,-14);sun.castShadow=true
-sun.shadow.mapSize.set(2048,2048)
+sun.shadow.mapSize.setScalar(mobileGPU?1024:2048)
 Object.assign(sun.shadow.camera,{left:-24,right:24,top:25,bottom:-25,near:2,far:92})
 sun.shadow.bias=-.00032;sun.shadow.normalBias=.021
 const rim=new T.DirectionalLight(0xe3ebff,.43)
@@ -1621,8 +2435,13 @@ function place(o,x,y,z,col,rx=0,ry=0,rz=0,s=1,sy=s,sz=s){
   if(col!=null)o.setColorAt(i,tint.set(col))
 }
 function sync(o){
-  o.instanceMatrix.needsUpdate=true
-  if(o.instanceColor)o.instanceColor.needsUpdate=true
+  // The buffers have room for the biggest board. Upload just the live prefix.
+  for(const attr of [o.instanceMatrix,o.instanceColor]){
+    if(!attr||!o.count)continue
+    attr.clearUpdateRanges()
+    attr.addUpdateRange(0,o.count*attr.itemSize)
+    attr.needsUpdate=true
+  }
   o.visible=!!o.count
 }
 // Repeated fixed pieces share one draw call in their parent's coordinates.
@@ -1660,19 +2479,27 @@ for(const [r,h,y,m] of [[.148,.042,.409,lavender],[.096,.05,.412,white]]){
   copies(platen,new T.CylinderGeometry(r,r,h,24),m,corners.flatMap(x=>corners.map(z=>[x,y,z])),false)
 }
 const pegGeo=new T.LatheGeometry([[.205,0],[.176,.07],[.149,.52],[.13,.566],[.103,.582],[0,.586]].map(p=>new T.Vector2(...p)),12)
+const miniPeg=new T.CylinderGeometry(.14,.18,.58,7).translate(0,.29,0)
+const miniTile=solid(.996,.38,.996,.085,.042,0,1,1)
+const smoothTile=solid(.996,.38,.996,.085,.042,0,3,1)
 const pegs=pool(base,pegGeo,mat(0xeee9ed,.32),capacity)
 const faint=pool(base,new T.CircleGeometry(.43,24).rotateX(-PI/2).translate(0,.006,0),stencils.clone(),capacity,false)
 faint.material.opacity=.18
 const marks=pool(base,new T.CircleGeometry(.46,32).rotateX(-PI/2).translate(0,.006,0),stencils,capacity,false)
 const whiteRims=pool(base,new T.TorusGeometry(.433,.034,5,24),mat(0x887794,.58),capacity,false)
 const beads=pool(base,beadGeo,beadMat,capacity)
-const fusedBeads=pool(fusing,solid(.996,.38,.996,.085,.042,0,3,1),mat(0xffffff,.32),capacity)
+const fusedBeads=pool(fusing,smoothTile,mat(0xffffff,.32),capacity)
 const heatBeads=pool(fusing,beadGeo,beadMat,capacity)
 const pegShadow=pool(base,new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:shadowMap,color:0x4a2f37,transparent:true,depthWrite:false,opacity:.36}),capacity,false)
 function resizeBoard(){
   const factor=(span+2)/17
   // At 21+ columns each bead only covers a small fraction of the screen.
-  beads.geometry=heatBeads.geometry=span>=21?denseGeo:beadGeo
+  const distant=span>29||mobileGPU&&span>=21
+  pegs.geometry=distant?miniPeg:pegGeo
+  pegs.castShadow=!distant
+  beads.geometry=heatBeads.geometry=distant?smallGeo:span>=21||mobileGPU?denseGeo:beadGeo
+  fusedBeads.geometry=distant?miniTile:smoothTile
+  for(const o of [beads,heatBeads,fusedBeads])o.castShadow=!distant
   for(const g of [platen,pad])g.scale.set(factor,1,factor)
   boardShadow.scale.setScalar(factor)
   pegs.count=pegShadow.count=0
@@ -1701,7 +2528,7 @@ slab(tray,11.38,.89,8.5,.92,.09,plastic,0,.535,0,.27)
 slab(tray,11.38,.124,8.5,.92,.05,palePink,0,.96,0,.285)
 copies(tray,solid(.098,.095,7.47,.035,.04,0,3,2),palePink,Array.from({length:9},(_,i)=>[(i-4)*1.105,.251,0]),false)
 for(let side of [-1,1])slab(tray,.58,.14,2.2,.22,.05,plastic,side*5.73,.81,0)
-const pile=pool(tray,beadGeo,beadMat,64)
+const pile=pool(tray,mobileGPU?denseGeo:beadGeo,beadMat,64)
 const pileShadows=pool(tray,new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:shadowMap,color:0x6a1b28,transparent:true,opacity:.5,depthWrite:false}),64,false)
 const airborne=pool(scene,beadGeo,beadMat,Math.max(...sizes))
 const held=pool(scene,beadGeo,beadMat,16)
@@ -1822,7 +2649,7 @@ function layout(){
   W=$('room').clientWidth;H=$('room').clientHeight
   unit=narrow?Math.min(W/24,H/46):Math.min(W/39,H/20.6)
   document.documentElement.style.setProperty('--u',unit+'px')
-  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio,2000/W))
+  renderer.setPixelRatio(Math.min(mobileGPU?1.6:2,window.devicePixelRatio,2000/W))
   renderer.setSize(W,H,false)
   camera.left=-W*.5/unit;camera.right=-camera.left;camera.top=H*.5/unit;camera.bottom=-camera.top
   camera.updateProjectionMatrix()
@@ -1864,32 +2691,70 @@ function closeGrip(on){
   }
 }
 let ironX=0,ironZ=0
+// Keep the sole large enough to steer on the two larger boards.
+const ironScale=()=>Math.max(1,N/29)
 function positionIron(x,z){
   ironX=x;ironZ=z
   iron.position.set(board.position.x+x*bScale,1.38*bScale,board.position.z+z*bScale)
-  iron.scale.setScalar(bScale)
+  iron.scale.setScalar(bScale*ironScale())
   iron.rotation.y=-.32
 }
+// A heat pass uses the whole board. Keep its cold instances packed so each
+// newly fused peg only changes one existing slot and appends one tile.
+const coldSlot=new Int32Array(capacity),coldPeg=new Int32Array(capacity)
+let heatGoal=0,heatDirty=false
+function resetHeatMeshes(){
+  heatBeads.count=fusedBeads.count=0
+  coldSlot.fill(-1)
+  if(ironing)for(let i=0;i<a.length;i++){
+    if(!a[i])continue
+    if(hot.has(i)){
+      place(fusedBeads,gx(i),.55,gz(i),C[a[i]])
+    }else{
+      coldSlot[i]=heatBeads.count
+      coldPeg[heatBeads.count]=i
+      place(heatBeads,gx(i),.821,gz(i),C[a[i]])
+    }
+  }
+  heatGoal=heatBeads.count+fusedBeads.count
+  heatDirty=true
+}
+function fusePeg(i){
+  const slot=coldSlot[i]
+  if(slot<0)return
+  const last=--heatBeads.count
+  if(slot!==last){
+    const moved=coldPeg[last]
+    coldPeg[slot]=moved
+    coldSlot[moved]=slot
+    heatBeads.instanceMatrix.copyAt(slot,heatBeads.instanceMatrix,last)
+    heatBeads.instanceColor.copyAt(slot,heatBeads.instanceColor,last)
+  }
+  coldSlot[i]=-1
+  hot.add(i)
+  place(fusedBeads,gx(i),.55,gz(i),C[a[i]])
+  heatDirty=true
+}
+function syncHeatMeshes(){
+  if(!heatDirty)return
+  sync(heatBeads);sync(fusedBeads)
+  heatDirty=false
+}
 function refreshBoard(){
-  for(const o of [marks,faint,whiteRims,beads,fusedBeads,heatBeads])o.count=0
   base.visible=!ironing;fusing.visible=ironing;iron.visible=ironing
+  if(ironing)return
+  for(const o of [marks,faint,whiteRims,beads])o.count=0
   const focus=loadout?.k||jar?.k
-  for(let i=0;i<a.length;i++){
-    const x=gx(i),z=gz(i)
-    if(Math.abs(x)>half||Math.abs(z)>half)continue
-    if(ironing){
-      if(!a[i])continue
-      if(hot.has(i)){
-        place(fusedBeads,x,.55,z,C[a[i]])
-      }else place(heatBeads,x,.821,z,C[a[i]])
-    }else if(a[i]){if(landing?.i!==i)place(beads,x,.865,z,C[a[i]])}
+  for(let z=-half;z<=half;z++)for(let x=-half;x<=half;x++){
+    const i=(row0+z+half)*N+col0+x+half
+    if(a[i]){if(landing?.i!==i)place(beads,x,.865,z,C[a[i]])}
     else if(m[i]){
       const dim=focus&&focus!==m[i]
       place(dim?faint:marks,x,.399,z,C[m[i]])
       if(!dim&&m[i]==='w')place(whiteRims,x,.421,z,null,PI/2)
     }
   }
-  for(const o of [marks,faint,whiteRims,beads,fusedBeads,heatBeads])sync(o)
+  for(const o of [marks,faint,whiteRims,beads])sync(o)
 }
 // Steam stays over the hot patch of cloth after the iron moves away.
 const ironSteam=(()=>{
@@ -1935,9 +2800,9 @@ const ironSteam=(()=>{
     p.size=size*(.9+Math.random()*.2)
     // Exit at the sides of the steel sole, which is rotated around Y.
     p.side=side
-    const offset=Math.random()*1.55-1
-    p.x=x+side*1.99-offset*.315
-    p.z=z+side*.66+offset*.949
+    const offset=Math.random()*1.55-1,scale=ironScale()
+    p.x=x+(side*1.99-offset*.315)*scale
+    p.z=z+(side*.66+offset*.949)*scale
     side=-side
   }
   function puff(x,z){
@@ -1959,7 +2824,8 @@ const ironSteam=(()=>{
     if(reduced.matches){clear();return}
     // Give steam a minimum screen size on tiny boards without scaling up
     // the iron or obscuring the bead colors under the plume.
-    const boost=clamp(Math.max(23/unit,.81)/bScale,1,1.6)
+    const scale=ironScale()
+    const boost=clamp(Math.max(23/unit,.81)/(bScale*scale),1,1.6)
     for(let i=0;i<pool.length;i++){
       const p=pool[i],s=p.sprite
       if(!s.visible)continue
@@ -1967,8 +2833,8 @@ const ironSteam=(()=>{
       if(age>=1){s.visible=false;count--;continue}
       const drift=p.side*(age*.9+.18*Math.sin(TAU*age))
       // Also drift back a little so the plume still rises in the overhead view.
-      s.position.set(p.x+drift,1.48+age*2.55,p.z-age*(.5+tilt*.88))
-      const size=p.size*boost*(1.26+1.43*age)
+      s.position.set(p.x+drift*scale,1.48+age*2.55*scale,p.z-age*(.5+tilt*.88)*scale)
+      const size=p.size*boost*scale*(1.26+1.43*age)
       s.scale.set(size,1.5*size,1)
       s.material.rotation=-p.side*(.15+.2*Math.sin(PI*age))
       s.material.opacity=(.53+.39*ease(Math.min(1,age*6)))*(1-ease(age))
@@ -1977,7 +2843,10 @@ const ironSteam=(()=>{
   }
   return {puff,tick,clear,get active(){return count}}
 })()
+let previews=null
+modal.addEventListener('close',()=>{if(!modal.open)previews?.disconnect()})
 function show(html,wide=false){
+  previews?.disconnect()
   perlfuseActor.reset()
   modal.classList.toggle('wide',wide)
   modal.innerHTML=html
@@ -1993,12 +2862,27 @@ modal.addEventListener('click',e=>{
 })
 const dimensions=n=>n+' × '+n
 const patternPreviews=[]
+function drawPreview(pic){
+  const j=Number(pic.dataset.preview),n=boardSize(j)
+  if(patternPreviews[j])return
+  thumb(pic,maps[j],false,n*Math.min(14,Math.floor(330/n)))
+  patternPreviews[j]=pic
+}
 function picker(filter=0){
   if(gesture||ironing||pour||won||inLesson())return
   mouse=parkedPointer();wake()
   show('<div class="libraryHead"><h2>Choose a pattern</h2>'+closeButton+
     '<div id="filters" role="group" aria-label="Board size"></div></div><div id="catalog"></div>',true)
   const filters=$('filters'), grid=$('catalog')
+  if('IntersectionObserver' in window){
+    previews=new IntersectionObserver((entries,observer)=>{
+      for(const {target,isIntersecting} of entries){
+        if(!isIntersecting||!target.isConnected)continue
+        drawPreview(target)
+        observer.unobserve(target)
+      }
+    },{root:modal,rootMargin:'240px 0px'})
+  }
   for(const size of [0,...sizes]){
     const b=document.createElement('button')
     b.textContent=size?dimensions(size):'All'
@@ -2008,27 +2892,32 @@ function picker(filter=0){
   }
   function render(size){
     for(const b of filters.children)b.setAttribute('aria-pressed',Number(b.dataset.size)===size)
+    previews?.disconnect()
     grid.replaceChildren()
     // Show a mix of sizes in the first row. Keep ids stable for existing games.
     const ids=patterns.map((p,j)=>j)
+    ids.unshift(...ids.splice(firstNew))
     const groups=sizes.map(n=>ids.filter(j=>j>=originals.length&&boardSize(j)===n))
     const featured=ids.flatMap((_,i)=>groups.map(group=>group[i]).filter(j=>j!=null))
-    const order=size?ids:featured.concat(ids.slice(0,originals.length))
+    const order=size?ids:featured.concat(ids.filter(j=>j<originals.length))
     for(const j of order){
       const [name,,n]=patterns[j]
       if(size&&size!==n)continue
       const b=document.createElement('button')
-      const goal=maps[j].filter(Boolean).length
+      const goal=patternCounts[j]
       const placed=state.boards[j]?.filter(Boolean).length||0
       const fused=state.album.some(item=>item.name===name)
       b.dataset.pattern=j
       b.setAttribute('aria-current',id===j)
+      if(j>=firstNew)b.classList.add('fresh')
+      const pic=patternPreviews[j]||document.createElement('canvas')
+      pic.dataset.preview=j
+      pic.style.aspectRatio='1'
+      b.append(pic)
       if(!patternPreviews[j]){
-        const pic=document.createElement('canvas')
-        thumb(pic,maps[j],false,n*14)
-        patternPreviews[j]=pic
+        if(previews)previews.observe(pic)
+        else drawPreview(pic)
       }
-      b.append(patternPreviews[j])
       const label=document.createElement('strong')
       label.textContent=name
       const info=document.createElement('small')
@@ -2079,7 +2968,7 @@ function view(item,win=false,graduated=false){
     const words=graduated?'Now we have matching hearts! I’ve added yours to your collection.':
       item.name===princessPattern[0]?'You got every bead in my crown! This one belongs in the palace.':
       item.name===perlfusePattern[0]?'My old star clip! I wore it before I got my crown.':
-      n===29?'Look at all that detail! Every bead was worth it.':
+      n>=29?'Look at all that detail! Every bead was worth it.':
       'Beautiful work! You can save your design as a PNG.'
     const thanks=document.createElement('span')
     thanks.innerHTML='<strong>Wow! You did it!</strong>'
@@ -2090,13 +2979,22 @@ function view(item,win=false,graduated=false){
   }
   modal.querySelector('p').textContent=(win?item.name+' · ':'')+dimensions(n)+' · '+item.a.filter(Boolean).length+
     ' beads'+(win?(persist?'\nSaved to your collection':'\nSaved for this session'):'')
-  thumb($('finished'),item.a,true,n*66)
+  // Keep the onscreen preview small. Only allocate the full 14 MP canvas
+  // when a player actually saves a large design.
+  thumb($('finished'),item.a,true,n>29?n*12:n*66)
   if(win&&!matchMedia('(prefers-reduced-motion: reduce)').matches)celebrate()
   $('png').onclick=()=>{
-    const link=document.createElement('a')
-    link.href=$('finished').toDataURL()
-    link.download=item.name+'.png'
-    link.click()
+    const full=n>29?document.createElement('canvas'):$('finished')
+    if(n>29)thumb(full,item.a,true,n*66)
+    full.toBlob(blob=>{
+      if(n>29)full.width=full.height=1
+      if(!blob)return
+      const link=document.createElement('a')
+      link.href=URL.createObjectURL(blob)
+      link.download=item.name+'.png'
+      link.click()
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+    })
   }
   $('done').onclick=()=>{
     if(!win)return album()
@@ -2199,7 +3097,7 @@ $('find').onclick=()=>{
 }
 $('zoom').onclick=()=>{
   if(zoomed())return moveWindow(N,0,0)
-  const width=N===29?13:N===21?11:9
+  const width=N>=29?(narrow?11:13):N===21?11:9
   const index=m.findIndex((k,i)=>k&&!a[i]&&(!loadout||k===loadout.k))
   const center=index>=0?index:Math.floor(N*N/2)
   moveWindow(width,center%N-(width-1)/2,Math.floor(center/N)-(width-1)/2)
@@ -2597,7 +3495,7 @@ const perlfuseActor=(()=>{
   function cue(tip){
     const target=tip.target
     if(won||pour)return ''
-    if(ironing)return hot.size>=.76*a.filter(Boolean).length?'close':'sweep'
+    if(ironing)return hot.size>=.76*heatGoal?'close':'sweep'
     if(target?.tray)return 'pour'
     if(target?.jar)return inLesson()?'pink':'jar'
     if(target?.bead)return 'pick'
@@ -2607,8 +3505,8 @@ const perlfuseActor=(()=>{
     if(tool==='erase')return 'undo'
     return ''
   }
-  function prompt(tip,explicit=false){
-    const now=performance.now(),total=a.filter(Boolean).length
+  function prompt(tip,explicit=false,placed){
+    const now=performance.now(),total=ironing?heatGoal:placed??a.filter(Boolean).length
     const key=cue(tip),switched=boardId!==id
     const added=!switched&&total>previousCount
     // Wait for a pause before nudging the player about the last few beads.
@@ -2713,13 +3611,11 @@ function leaveLesson(){
 
 // A single recommendation drives both the speech bubble and the optional
 // highlight. Recompute from the board so Undo, changed tools and zoom work.
-function advice(){
+function advice(placed,left){
   const lesson=inLesson()
-  const n=a.filter(Boolean).length
-  const preferred=lesson?'p':id<0?'r':m.find((k,i)=>k&&!a[i])
-  const need=b=>id<0||remaining(b.k)>0
-  const stock=loose.find(need)
+  const n=ironing?heatGoal:placed??a.filter(Boolean).length
   // Loading another bead is still part of placing the rest of the heart.
+  const stock=!ironing&&loose.find(b=>id<0||(left?left[b.k]:remaining(b.k))>0)
   const step=won||ironing||complete()?5:n?4:stock||loadout?3:jar||pour?2:1
   const say=(text,detail,target)=>({text,detail,target,step})
   if(won)return say('Beautiful work! Your charm is ready.','')
@@ -2733,7 +3629,7 @@ function advice(){
   if(!jar&&!loadout&&resumablePass())return say('Ready to finish? Tap Resume ironing.',
     'I’ve kept the beads you fused. Changing the design starts a fresh ironing pass.',{button:'fuse'})
   if(jar)return say('Tap the pink tray to pour your '+nameOf(jar.k).toLowerCase()+' beads.',
-    'Tap the tray or drag the jar over it. One pour fits up to '+N+' beads. I’ll measure out just what the pattern needs.',
+    'Tap the tray or drag the jar over it. One pour fits up to '+Math.min(N,cap)+' beads. I’ll measure out just what the pattern needs.',
     {tray:true})
   if(loadout){
     const k=loadout.k
@@ -2775,11 +3671,14 @@ function advice(){
   if(stock){
     const label=toolList[tool].label.toLowerCase()
     return say(tool==='tweezers'?(n?'Pick your next bead from the pink tray.':'Tap a loose bead to pick it up.'):'Tap a bead to load the '+label+'.',
-      tool==='tweezers'?'Tap one bead in the tray, then its peg. You can also drag it there in one motion.':'Pick a color in the tray. Your '+label+' holds up to '+N+' beads of that color.',{bead:stock})
+      tool==='tweezers'?'Tap one bead in the tray, then its peg. You can also drag it there in one motion.':'Pick a color in the tray. Your '+label+' holds up to '+Math.min(N,cap)+' beads of that color.',{bead:stock})
   }
   if(loose.length>=cap)return say('Let’s empty the tray to make room.',
     'Empty tray puts the loose beads back on the shelf. Your design stays on the board.',{button:'empty'})
-  const color=nameOf(preferred),count=remaining(preferred)
+  const preferred=lesson?'p':id<0?'r':m.find((k,i)=>k&&!a[i])
+  const color=nameOf(preferred),count=left?.[preferred]??remaining(preferred)
+  if(mobileGPU&&N>29&&!zoomed()&&!n)return say('Spread two fingers to zoom in, then pick a jar.',
+    'Drag with two fingers to move around. Pinch to zoom out or tap the magnifier to see the whole board.',{button:'zoom'})
   const text=lesson?'Let’s make a heart! Pick the Pink jar.':
     id===portraitId&&!n?'That’s me! Start with the '+color+' jar.':
     id<0?'Which color do you love? Pick any jar.':
@@ -2789,8 +3688,8 @@ function advice(){
 }
 
 let currentTip=null,pointing=false
-function updateGuide(){
-  currentTip=advice()
+function updateGuide(placed,left){
+  currentTip=advice(placed,left)
   const lesson=inLesson()
   document.body.classList.toggle('learning',lesson)
   document.body.classList.toggle('minimal',!!state.hideMentor&&!lesson)
@@ -2805,7 +3704,7 @@ function updateGuide(){
   if(swatch)$('step').style.setProperty('--color',C[swatch])
   for(const key of ['mentor','guide','leaveLesson'])$(key).disabled=!!pour||won
   message(currentTip.text)
-  perlfuseActor.prompt(currentTip)
+  perlfuseActor.prompt(currentTip,false,placed)
   positionCue()
 }
 function message(text,bad=false){
@@ -2895,7 +3794,7 @@ function showMentor(){
   const how=[
     'My royal scepter! Tap a bead, then its peg. Lift a placed bead to move it or return it.',
     'Load a tray color. Tap for five across, or drag a row or column.',
-    'Load up to '+N+' beads of one color, then drag across pegs to draw.',
+    'Load up to '+Math.min(N,cap)+' beads of one color, then drag across pegs to draw.',
     'Drag over beads to remove them. Undo restores a whole stroke.'
   ]
   const list=Object.keys(toolList).map((k,i)=>'<div>'+toolArt(k)+'<span><b>'+(i+1)+'. '+toolList[k].label+'</b> '+how[i]+'</span></div>').join('')
@@ -2919,7 +3818,7 @@ function showMentor(){
       </div>
       <section id="instructions" hidden style="--load:#31b775">
         ${list}
-        <p>Zoom with the magnifier or Z. Use the arrows or drag on the small preview. Escape puts things back. Use Ctrl or Cmd + Z to undo.</p>
+        <p>Pinch to zoom and drag with two fingers to move. You can also zoom with the magnifier or Z, then use the arrows or drag on the small preview. Escape puts things back. Use Ctrl or Cmd + Z to undo.</p>
       </section>
       <div id="guideOptions">
         <button id="guideTips">${icon('book')}Tools &amp; tips</button>
@@ -3263,7 +4162,7 @@ function updateNeeds(left){
       if(id<0){
         b.className='freeSize'
         b.dataset.size=key
-        b.textContent=dimensions(key)
+        b.textContent=key+'×'+key
         b.setAttribute('aria-pressed',N===key)
         b.onclick=()=>load(freeId(key))
       }else{
@@ -3277,7 +4176,7 @@ function updateNeeds(left){
     }
     const colors=needs.childElementCount
     needs.classList.toggle('many',colors>6)
-    needs.style.setProperty('--columns',colors>5?Math.ceil(colors/2):colors)
+    needs.style.setProperty('--columns',id<0?3:colors>8?4:colors>5?Math.ceil(colors/2):colors)
   }
   for(const b of needs.children){
     const k=b.dataset.color
@@ -3299,6 +4198,14 @@ function setLabel(element,text){
 function update(redraw=true){
   strokeDirty=false
   clearTimeout(tipTime)
+  // Mid-sweep, only the counter, tip and heat meshes change. Leave the
+  // inventory, preview canvas and other controls alone until release.
+  if(!redraw&&ironing&&!won&&gesture?.mode==='iron'){
+    setLabel($('count'),hot.size+' / '+heatGoal)
+    $('fill').style.width=(100*hot.size/heatGoal)+'%'
+    updateGuide()
+    return
+  }
   refreshBoard();paintStock()
   let n=0,limit=id<0?a.length:0
   const left={}
@@ -3309,7 +4216,7 @@ function update(redraw=true){
       left[m[i]]=(left[m[i]]||0)+(a[i]?0:1)
     }
   }
-  const done=ironing?hot.size:n,goal=ironing?n:limit
+  const done=ironing?hot.size:n,goal=ironing?heatGoal:limit
   setLabel($('number'),inLesson()?'Practice board':ironing?'Ironing board':id<0?'Your design':'Pattern '+(id+1)+' of '+patterns.length)
   setLabel($('name'),inLesson()?lessonPattern[0]:id<0?'Free play':patterns[id][0])
   setLabel($('progress'),ironing?'Fused':'Beads placed')
@@ -3355,7 +4262,7 @@ function update(redraw=true){
     for(const k of ['prev','next','size','match','free'])$(k).disabled=true
   }
   pointing=false
-  updateGuide()
+  updateGuide(n,left)
   if(!gesture&&!pour)store()
   if(redraw)wake()
 }
@@ -3436,6 +4343,7 @@ function placeAt(h){
 function paint(h){
   const g=gesture,prev=g.prev||h
   const n=Math.max(1,Math.ceil(Math.hypot(h.bx-prev.bx,h.bz-prev.bz)*3))
+  const radius=ironing?2.13*ironScale():0
   let changed=false
   for(let j=1;j<=n;j++){
     const x=mix(prev.bx,h.bx,j/n),z=mix(prev.bz,h.bz,j/n)
@@ -3443,14 +4351,17 @@ function paint(h){
       const ix=clamp(x,-half-1,half+1),iz=clamp(z,-half-1,half+1)
       positionIron(ix,iz)
       const before=hot.size
-      // Only check the cells under the sole, even on the biggest board.
-      for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++){
-        const i=cell(x+dx,z+dz)
-        if(i>=0&&a[i]&&!hot.has(i)&&Math.hypot(x-gx(i),z-gz(i))<2.13){
-          hot.add(i);changed=true
+      // The ironing view always exposes all pegs. Clip the sole to the board
+      // before stepping across each row so edge strokes cannot wrap around.
+      const left=Math.max(-half,Math.ceil(x-radius)),right=Math.min(half,x+radius)
+      const top=Math.max(-half,Math.ceil(z-radius)),bottom=Math.min(half,z+radius)
+      for(let row=top;row<=bottom;row++){
+        const width2=radius*radius-(row-z)*(row-z)
+        for(let col=left;col<=right;col++){
+          if((col-x)*(col-x)<width2)fusePeg((row+half)*N+col+half)
         }
       }
-      if(hot.size>before)ironSteam.puff(ix,iz)
+      if(hot.size>before){changed=true;ironSteam.puff(ix,iz)}
     }else{
       const i=cell(x,z)
       if(i===-1)continue
@@ -3469,7 +4380,7 @@ function paint(h){
     if(g.mode==='pen'&&loadout&&id>=0&&!remaining(loadout.k))putDown()
     if(ironing)fx.hiss()
     else fx.stroke(g.mode==='erase')
-    if(ironing&&hot.size===a.filter(Boolean).length){finish();return}
+    if(ironing&&hot.size===heatGoal){finish();return}
     strokeDirty=true
     wake()
   }
@@ -3514,7 +4425,8 @@ function down(e){
       carryPose(boardLoc(gx(h.i),.865,gz(h.i)))
       a[h.i]=''
       pop(858);update()
-    }else notice(loose.length?'Pick up a bead in the tray first.':'Pick a jar, then pour beads into the tray.')
+    }else if(touching&&!inLesson())begin('hint',null)
+    else notice(loose.length?'Pick up a bead in the tray first.':'Pick a jar, then pour beads into the tray.')
   }
   wake()
 }
@@ -3545,6 +4457,11 @@ function up(e){
   const g=gesture
   mouse=getPt(e)
   const h=hitAt(mouse)
+  if(g.mode==='hint'){
+    gesture=null;mouse=null
+    if(!g.moved)notice(loose.length?'Pick up a bead in the tray first.':'Pick a jar, then pour beads into the tray.')
+    wake();return
+  }
   if(g.mode==='jar'){
     gesture=null
     if(h.bin)startPour(h)
@@ -3582,7 +4499,7 @@ function stop(e){
   const g=gesture;gesture=null
   lift=null
   if(g.mode==='jar')returnJar()
-  if(!ironing)restore(g.old)
+  if(!ironing&&g.old)restore(g.old)
   mouse=parkedPointer();wake()
 }
 table.onpointerdown=down
@@ -3695,6 +4612,7 @@ function tick(time){
   if(pour){animatePour(dt);wake()}
   if(settling>0){simulate(dt);paintStock();wake()}
   pose()
+  syncHeatMeshes()
   ironSteam.tick(time)
   if(inLesson()||pointing)positionCue()
   renderer.render(scene,camera)
@@ -3814,7 +4732,7 @@ function stage(on){
   // Keep a partial heat pass while the player checks the board. A changed
   // design must be fused from scratch, even if it has the same bead count.
   const resume=on&&resumablePass()
-  if(!on&&hot.size&&hot.size<a.filter(Boolean).length&&!inLesson()){
+  if(!on&&hot.size&&hot.size<heatGoal&&!inLesson()){
     pausedPasses.set(id,{hot:new Set(hot),map:a.slice(),x:ironX,z:ironZ})
   }else pausedPasses.delete(id)
   ironing=on;hot.clear();mouse=null;gesture=null
@@ -3830,6 +4748,7 @@ function stage(on){
     }else positionIron(-half*.7,half*.7)
     fx.play('stamp',.38,.72)
   }
+  resetHeatMeshes()
   update()
 }
 $('fuse').onclick=()=>{
@@ -3874,5 +4793,66 @@ layout()
 load(state.id)
 renderer.render(scene,camera)
 $('load').hidden=true
+// A second finger turns the whole contact sequence into navigation. The
+// first finger can start drawing immediately, with no delay on regular taps.
+;(()=>{
+  const points=new Map()
+  let pinch=null,queued=0
+  function pair(){
+    const [p,q]=points.values()
+    const pt=getPt({clientX:(p.clientX+q.clientX)/2,clientY:(p.clientY+q.clientY)/2})
+    return {...boardHit(pt),distance:Math.max(10,Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY))}
+  }
+  function pan(){
+    queued=0
+    if(!pinch||points.size<2||pinch.id!==id||modal.open)return
+    const h=pair(),ratio=pinch.distance/h.distance
+    // Suppress jitter from nearly parallel two-finger motion. Keep the peg
+    // beneath the initial midpoint under the moving midpoint at any zoom.
+    const scale=Math.abs(1-ratio)<.045?1:ratio
+    const width=clamp(2*Math.round(((pinch.span+2)*scale-3)/2)+1,9,N)
+    const k=(width+2)/(span+2),edge=(width-1)/2
+    moveWindow(width,pinch.x-edge-h.bx*k,pinch.z-edge-h.bz*k)
+  }
+  function reset(){
+    if(queued)cancelAnimationFrame(queued)
+    queued=0;points.clear();pinch=null
+  }
+  function touch(e){
+    if(e.pointerType!=='touch')return
+    const pid=e.pointerId
+    if(e.type==='pointerdown'){
+      if(!pinch&&(ironing||won||pour||inLesson()||modal.open||!boardHit(getPt(e)).inside))return
+      if(!points.size&&!e.isPrimary)return
+      points.set(pid,e)
+      if(points.size===1)return
+      table.setPointerCapture(pid)
+      if(!pinch){
+        stop()
+        stopMotion()
+        mouse=parkedPointer()
+        const h=pair()
+        pinch={id,span,distance:h.distance,x:col0+half+h.bx,z:row0+half+h.bz}
+        wake()
+      }
+    }
+    if(!points.has(pid))return
+    if(pinch){
+      e.stopImmediatePropagation()
+      if(e.type==='pointermove'&&points.size===2&&!pinch.done){
+        points.set(pid,e)
+        if(!queued)queued=requestAnimationFrame(pan)
+      }
+    }
+    if(e.type==='pointerdown'||e.type==='pointermove')return
+    if(queued){cancelAnimationFrame(queued);pan()}
+    if(pinch)pinch.done=true
+    points.delete(pid)
+    if(!points.size)reset()
+  }
+  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])
+    table.addEventListener(type,touch,true)
+  for(const type of ['blur','resize'])window.addEventListener(type,reset)
+})()
 </script>
 </body></html>
