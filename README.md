@@ -1,10 +1,26 @@
 # Bead Pop! ✨
 
-**[Play Bead Pop!](https://brendonbiology.github.io/bead-pop/)** · [Main menu](https://brendonbiology.github.io/bead-pop/#menu) · [Bead Together](https://brendonbiology.github.io/bead-pop/#together) · [Talk to Perlfuse](https://brendonbiology.github.io/bead-pop/#perlfuse)
+**[Play Bead Pop!](https://brendonbiology.github.io/bead-pop/)** · [Single player](https://brendonbiology.github.io/bead-pop/#studio) · [Story mode](https://brendonbiology.github.io/bead-pop/#story) · [Bead Together](https://brendonbiology.github.io/bead-pop/#together) · [Talk to Perlfuse](https://brendonbiology.github.io/bead-pop/#perlfuse)
 
-Pour a jar of beads into the pink tray and listen to them rattle. Build a tiny penguin, a wizard cat or a dragon with a golden crown. When you’re happy with your design, sweep the iron over it and watch the beads melt into pixel art.
+Spend a quiet afternoon at the bead table. Make a gift for Princess Perlfuse, draw from a favorite photo or invite a friend to build a giant mural. Pour some beads, listen to them rattle in the tray and watch them melt into pixel art under the iron.
 
 [![Bead Pop! main menu with Princess Perlfuse](./menu.jpg)](https://brendonbiology.github.io/bead-pop/#menu)
+
+## Letters from the Kingdom
+
+[Start Story mode](https://brendonbiology.github.io/bead-pop/#story) and help Perlfuse take her little sister Pip to the Moon Boat Festival. Their first stop is Daisy Meadow. Pip needs a pin for her satchel, and you’ll find a letter from the princess waiting there.
+
+[![The story map with six destinations and a letter from Perlfuse](./story.jpg)](https://brendonbiology.github.io/bead-pop/#story)
+
+Read a letter, make the gift, then iron it to send it on its way. Each delivery unlocks a reply and the next stop. Visit a stamp on the **Story map** to reread a letter or revisit the board. Finish the six gifts to save a festival postcard.
+
+Your story has its own boards and progress. Return to the menu anytime and choose **Single player** to pick up your previous studio project. Select **Story mode** to continue the journey.
+
+## Take your time
+
+- **Easy mode** matches the colors for you. Tap or drag over the pattern and iron it when you’re ready. Story gifts start with Easy mode on. Select any jar or tool to switch back to hand placement. You can also turn Easy mode on for any of the 52 studio patterns.
+- Tap the **music note** on the menu or story map to play *Windowsill Garden*, a quiet instrumental loop. Music starts off and remembers your choice. The speaker mutes everything, and **? → Voice** controls Perlfuse’s spoken tips.
+- There’s no timer and no score. You can undo a whole stroke, pause to chat or save some beading for another day.
 
 ## Trace a picture in Free play
 
@@ -47,7 +63,7 @@ Her replies come from an offline script. The game remembers your color and quest
 
 ## Solo studio
 
-[![A 57×57 Jade Drake taking shape in the 3D studio, with colorful jars, a bead tray and Perlfuse’s tips](./studio.jpg)](https://brendonbiology.github.io/bead-pop/)
+[![A 57×57 Jade Drake taking shape in the 3D studio, with colorful jars, a bead tray and Perlfuse’s tips](./studio.jpg)](https://brendonbiology.github.io/bead-pop/#studio)
 
 ## Pick a project
 
