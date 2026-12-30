@@ -735,6 +735,8 @@ button[data-music][aria-pressed=true]{background:#ffdfeb;color:#982653}
   display:flex;flex-direction:column;min-height:100%;color:#543244
 }
 #duetScene button{font-size:inherit;line-height:1.15}
+/* Keep each tap on the button even when the pressed illustration shifts. */
+.duoSeat button>*{pointer-events:none}
 .duoBar{display:flex;align-items:center;gap:10px;padding:12px 2.8%;background:#fffcf5;box-shadow:0 2px #af6a4b26;position:relative;z-index:2}
 .duoBar>div{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.38em;color:#9e3158;font:600 clamp(18px,2.2vw,30px) Fredoka;white-space:nowrap}
 .duoBar>div svg{width:1.52em;height:1.52em;fill:none;stroke:#2b7d72;stroke-linecap:round;stroke-width:2;background:#c8f5e6;border-radius:45%;padding:.19em}
@@ -894,22 +896,46 @@ button[data-music][aria-pressed=true]{background:#ffdfeb;color:#982653}
 
 #duetScene .duoHead [data-do=brush]{flex:none;padding:.26em .55em;color:var(--ink-seat);background:var(--pale);box-shadow:none;font:850 .8em Nunito;gap:4px;max-width:none;border-radius:12px}
 .duoHead [data-do=brush] svg{width:1em;height:1em}
+#duetScene .duoHead [data-do=tools]{flex:none;gap:.25em;padding:.15em .45em;max-width:none;background:var(--pale);color:var(--ink-seat);font:900 .79em Nunito;box-shadow:none;border-radius:18px}
+.duoHead [data-do=tools] svg:first-child{width:2.05em;height:1.65em}
+.duoHead [data-do=tools] svg:last-child{width:1em;height:1em}
+@container (max-width:490px){
+  .duoHead [data-do=tools] b{display:none}
+  .duoHead{gap:.3em}
+}
 .duoHead span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.duoSeat{position:relative}
+.duoSeat{position:relative;container-type:inline-size}
 #duetScene .duoHead [data-do=colors]{flex:none;padding:.33em .55em;gap:4px;max-width:none;background:var(--pale);color:var(--ink-seat);font:900 .79em Nunito;box-shadow:none;border-radius:18px}
 .duoHead [data-do=colors] i{width:1.12em;height:1.12em;border-radius:50%;box-shadow:inset 0 0 0 1px #46233433;background:radial-gradient(circle,#47243d 19%,#fff9 21%,transparent 33%),var(--peg,conic-gradient(#fa365a,#ffda36,#35d8d1,#8855d9,#fa365a))}
 .duoHead [data-do=colors] svg{width:1em;height:1em}
-.duoPalette{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:9px;padding:clamp(8px,1.3vw,19px);background:var(--paper);border-radius:inherit;overflow:hidden}
+.duoPalette,.duoTools{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:9px;padding:clamp(8px,1.3vw,19px);background:var(--paper);border-radius:inherit;overflow:hidden}
 .duoPaletteBar{display:flex;gap:8px;align-items:center;font:600 clamp(16px,1.55vw,22px) Fredoka}
 .duoPaletteBar strong{background:var(--pale);color:var(--ink-seat);padding:.2em .5em;border-radius:22px;font-size:.86em}
 .duoPaletteBar button{padding:6px;margin-left:auto;border-radius:50%}
 .duoPaletteBar button svg{width:17px;height:17px}
 .duoPicker{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;text-align:left}
 #duetScene .duoPicker button{max-width:none}
+.duoToolList{display:grid;gap:clamp(8px,1.5vh,18px);align-content:start;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px;justify-content:center;margin:auto 0}
+#duetScene .duoToolList button{position:relative;max-width:480px;background:#fff9f4;justify-content:flex-start;text-align:left;font:750 clamp(12px,3cqw,17px)/1.25 Nunito;padding:.85em 2.1em .85em .7em;gap:.7em}
+.duoToolList button svg{width:4.4em;height:3.55em;filter:drop-shadow(0 2px 1px #591a2f22)}
+.duoToolList button b{display:block;font:600 1.17em Fredoka;margin-bottom:.1em}
+#duetScene .duoToolList button[aria-pressed=true]{background:var(--pale);color:var(--ink-seat);box-shadow:inset 0 0 0 2px var(--strong)}
+.duoToolList button[aria-pressed=true]:after{content:'✓';position:absolute;right:.6em;font-size:1.3em}
+#duetScene .duoToolList button:disabled{opacity:1;color:#745961;background:#eee9e7}
+.duoToolList button:disabled svg{opacity:.6}
+@media(max-height:758px){
+  .duoTools{gap:4px}
+  .duoToolList{gap:5px}
+  #duetScene .duoToolList button{padding:.4em 1.8em .4em .5em;gap:.45em}
+  .duoToolList button svg{width:3em;height:2.4em}
+}
+@media(max-height:360px){
+  #duetScene .duoToolList button{padding:.27em 1.8em .27em .5em;line-height:1.1}
+}
 @media(max-aspect-ratio:9/10){
   .couch .duoColors,.couch .duoControls{grid-template-columns:repeat(3,minmax(0,36px))}
   .couch .duoControls{align-self:start}
-  .couch .duoHead{gap:.45em}
+  .couch .duoHead{gap:.3em}
 }
 @media(max-aspect-ratio:9/10) and (max-height:758px){
   .couch{min-height:495px}
@@ -928,6 +954,13 @@ button[data-music][aria-pressed=true]{background:#ffdfeb;color:#982653}
 }
 @media(max-height:530px) and (orientation:landscape){
   .duoWork{height:calc(100dvh - 64px);min-height:280px}
+}
+@container(max-width:315px){
+  #duetScene .duoHead [data-do=colors],#duetScene .duoHead [data-do=brush]{padding-inline:.35em;gap:2px}
+  .duoSeat .duoHead [data-do=colors] svg{display:none}
+}
+@container(max-width:260px){
+  .duoHead:has([data-do=brush]:not([hidden])) span{display:none}
 }
 #modal:has(#chatScene){
   margin:0;padding:0;width:100%;max-width:100%;height:100%;height:100dvh;max-height:100%;
@@ -1432,6 +1465,57 @@ body:not(.narrow) #artControls:not([hidden])+#trayInfo{gap:.63em}
   .letterLinks{margin-top:0}
   .kingdomPage{padding:8px}
 }
+/* Put the placement style where the Free play reward sits. The four
+   original tools stay in shortcut order, including in the lesson. */
+body:not(.narrow,.learning) #rack{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4em}
+body:not(.narrow,.learning) #rack button{font-size:.78em;line-height:1.18;padding:.45em .08em .54em}
+#rack #pace{background:#e1f6ed;color:#225d51}
+#rack #pace[data-mode=speed]{background:#fff2c7;color:#714314}
+#rack #pace[data-mode=precision]{background:#ede6ff;color:#68478c}
+#rack #pace:after{content:'';position:absolute;top:.45em;right:.5em;width:.38em;height:.38em;transform:rotate(45deg);border:solid currentColor;border-width:0 .15em .15em 0}
+#rack .locked{background:#eee9f5;color:#645773}
+#rack .locked>svg{opacity:.62}
+#rack .locked:before{content:'';position:absolute;right:.66em;top:.42em;width:.55em;height:.57em;border:.17em solid #6a527e;border-radius:.5em;z-index:1}
+#rack .locked:after{content:'';position:absolute;right:.5em;top:.88em;width:1.2em;height:.87em;background:radial-gradient(circle at center,#fff8dc 15%,#6a527e 21%);border-radius:.24em;box-shadow:0 0 0 1px white}
+.narrow:not(.learning) #rack{width:78%;gap:.22em}
+.narrow:not(.learning) #rack button{min-width:0;font-size:min(.89em,2.43vw);line-height:1.12;justify-content:center;gap:.15em}
+.narrow:not(.learning) #rack button svg{height:min(3.6em,4.6svh);min-height:0}
+.narrow:not(.learning) #rack button[aria-pressed=true]:after{top:.1em;right:.18em}
+.narrow:not(.learning,.heat) #fuse{width:17.8%;font-size:.9em}
+@media(max-width:460px) and (min-height:540px){
+  .narrow:not(.learning) #rack{left:calc(50% - 48.5vw);width:78.3vw;min-height:42px}
+  .narrow:not(.learning) #rack button{font-size:2.49vw;letter-spacing:-.024em}
+  .narrow:not(.learning,.heat) #fuse{right:calc(50% - 48.5vw);width:17.8vw;min-height:42px;font-size:2.8vw}
+}
+.narrow:not(.learning) #row span{font-size:.9em;letter-spacing:-.035em}
+#hint #fix{flex:none;font-size:.91em;padding:.6em .82em;border-radius:1.4em;background:#ffdf8e;color:#694010;box-shadow:0 .13em #e4a457}
+#paceDialog p{margin:12px auto 18px;line-height:1.35}
+#paceDialog>button,#tryDispenser{width:100%;padding:.85em;display:flex;gap:.6em;background:#f9eee7;box-shadow:inset 0 0 0 1px #cbadaa55;border-radius:17px;text-align:left;font-size:14px;font-weight:750;line-height:1.3;margin:0 0 10px}
+#paceDialog>button:hover:enabled,#tryDispenser:hover{background:#ffe8ed}
+#paceDialog>button[aria-pressed=true]{background:#dff8ee;box-shadow:inset 0 0 0 2px #69c4aa;color:#234f46}
+#paceDialog>button:disabled{opacity:.72}
+#paceDialog>button svg:first-child,#tryDispenser>svg{width:17%;height:auto;filter:drop-shadow(0 2px 1px #88463a28)}
+#paceDialog>button span{flex:1}
+#paceDialog>button strong,#tryDispenser strong{font:600 19px/1.24 Fredoka;display:block;margin-bottom:2px}
+#paceDialog>button[aria-pressed=false] svg:last-child{display:none}
+#paceDialog small{color:#784758;font-size:13px;display:block;margin:16px auto 0}
+#tryDispenser{background:#dff7fa;box-shadow:inset 0 0 0 1.5px #70c7db;color:#265469;gap:14px;padding:.58em;margin:0;--load:#ff759d}
+#tryDispenser span svg{vertical-align:middle;width:16px;height:16px}
+#dispenserGift>svg{width:44%;margin-top:15px;--load:#ff82ac;filter:drop-shadow(0 6px 4px #a460802e)}
+#dispenserGift h3{font:600 24px Fredoka;margin:4px 0 12px}
+#dispenserGift strong{color:#935076}
+#dispenserGift .primary{margin:19px auto 5px}
+@media(max-width:410px){
+  #paceDialog>button{font-size:13px}
+  #paceDialog>button strong{font-size:17px}
+  #paceDialog .libraryHead h2{font-size:21px;padding-right:20px}
+}
+
+@media(max-height:620px){
+  #paceDialog p{margin:6px auto 9px;font-size:14px}
+  #paceDialog>button{padding-block:.55em;margin-bottom:7px}
+  #paceDialog small{margin-top:9px}
+}
 </style>
 </head>
 <body>
@@ -1458,6 +1542,7 @@ body:not(.narrow) #artControls:not([hidden])+#trayInfo{gap:.63em}
     <div id="speaker">Perlfuse Beads<span id="lessonLabel" hidden></span></div>
     <div id="step" role="status">Pick a jar of beads from the shelf.</div>
   </div>
+  <button id="fix" hidden title="Find a misplaced bead and equip Tweezers"></button>
   <button id="find" hidden>Find pegs</button>
   <button id="guide" aria-haspopup="dialog"><s data-i="play"></s><span>Tutorial</span></button>
   <button id="leaveLesson" hidden>Exit</button>
@@ -3377,7 +3462,7 @@ const toolList = {
   },
   row: {
     label:'Row placer',
-    hint:'Tap to stamp five across, or drag in any direction to set the length of a row or column.',
+    hint:'Tap for up to five beads across, or drag to preview a row or column.',
     help:'Tap to place up to five beads to the right. Drag for a custom row or column. Release to stamp.'
   },
   pen: {
@@ -3389,6 +3474,16 @@ const toolList = {
     label:'Eraser',
     hint:'Drag to remove beads. Select a color in the tray to switch back to placing beads.',
     help:'Tap or drag to erase. You can also right-click on the board.'
+  },
+  threader: {
+    label:'Threader',
+    hint:'Pick up to ten beads from the tray. Drag straight along a row or column to feed them one at a time.',
+    help:'Drag in a straight line to slide up to ten beads onto the board.'
+  },
+  dispenser: {
+    label:'Dispenser',
+    hint:'Choose a color and draw. The dispenser refills as you go.',
+    help:'Choose a color and draw a continuous trail with automatic refills.'
   }
 }
 let tool = Object.hasOwn(toolList,state.studioTool) ? state.studioTool : 'tweezers'
@@ -3413,12 +3508,16 @@ document.body.insertAdjacentHTML('afterbegin',`
   <linearGradient id="ice" x2="0" y2="1">
     <stop stop-color="#f8ffff"/><stop offset=".35" stop-color="#bdf9ed"/><stop offset="1" stop-color="#53cbbc"/>
   </linearGradient>
+  <linearGradient id="aquaGrip" x2="0" y2="1">
+    <stop stop-color="#b8f6ff"/><stop offset=".37" stop-color="#41dffd"/>
+    <stop offset=".70" stop-color="#129fdf"/><stop offset="1" stop-color="#2266ab"/>
+  </linearGradient>
 </defs></svg>`)
 function toolArt(kind,holding=false,slots=5) {
   const width=slots*17+11
   const left=56-width/2
   const scale=Math.min(1,width/54)
-  const ring=(x,y,r=7,color='var(--load)')=>`
+  const ring=(x,y,r=7,color='var(--load,#fa75a4)')=>`
     <g transform="translate(${x} ${y}) scale(${r/7})">
       <circle cy="1" r="7" fill="${color}" stroke-width="1.5"/>
       <circle r="6.4" fill="${color}" stroke="none"/>
@@ -3472,6 +3571,33 @@ function toolArt(kind,holding=false,slots=5) {
         <path d="M-15 -23H22V16H-15Z" fill="url(#ice)"/>
         <path d="M-10 -18H16" stroke="white" stroke-width="3"/>
         <path d="M3 -11L6 -5 12 -2 6 1 3 7 0 1 -6 -2 0 -5Z" fill="#fff7a6" stroke-width="1.8"/>
+      </g>`,
+    threader:`
+      <g transform="translate(10 75) rotate(-36)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 -4H67" stroke-width="5"/>
+        <path d="M0 -4H67" stroke="#acadc6" stroke-width="2.5"/>
+        <path fill="#40374f" fill-rule="evenodd" d="M64 -7H73C80 -7 80 -14 91 -14A14 14 0 0 1 91 14C80 14 80 7 73 7H5Q-1 7 3 12H72C79 12 81 19 91 19A19 19 0 0 0 91 -19C81 -19 79 -12 72 -12H64Z"/>
+        <path d="M10 9H73M84 -15Q98 -21 105 -8" fill="none" stroke="#a19caf" stroke-width="2.1"/>
+        <rect x="63" y="-13" width="7" height="13" rx="2" fill="url(#rose)" stroke-width="1.8"/>
+        ${Array.from({length:6},(_,i)=>`<g transform="translate(${4+9.65*i} -11)">
+          <rect width="9.6" height="14.8" rx="2.6" fill="var(--load,#98df52)" stroke-width="1.6"/>
+          <path d="M2.7 3H7" stroke="#fff" opacity=".8" stroke-width="2.3"/>
+          <path d="M2.7 11.5H7" opacity=".28" stroke-width="2.6"/>
+        </g>`).join('')}
+      </g>`,
+    dispenser:`
+      <g transform="translate(14 82) rotate(-40)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 -3L15 -6V6L0 3Z" fill="url(#steel)"/>
+        <path d="M8 -6Q11 -12 18 -12H51Q58 -12 75 -19V19Q58 12 51 12H18Q11 12 8 6Z" fill="#d6faff" fill-opacity=".88"/>
+        ${[22,36,50].map(x=>ring(x,0,6.8,'var(--load,#fa75a4)')).join('')}
+        ${[-7,7].map(y=>ring(65,y,6.6,'var(--load,#fa75a4)')).join('')}
+        <path d="M19 -8H52L68 -12" fill="none" stroke="#fff" stroke-width="4" opacity=".86"/>
+        <path d="M11 8H47Q51 8 51 12V15H18Q11 15 11 8Z" fill="url(#aquaGrip)"/>
+        <path d="M74 -19H86Q108 -16 108 0Q108 16 86 19H74Z" fill="url(#aquaGrip)"/>
+        <path d="M74 -19V19H84V-19Z" fill="url(#aquaGrip)" stroke-width="2"/>
+        <path d="M76 -13H82M76 -7H82M76 0H82M76 7H82M76 13H82M37 10V14M42 10V14M47 10V14" stroke="#2465a3" stroke-width="2.2"/>
+        <path d="M89 -13Q97 -11 99 -7" stroke="white" fill="none" stroke-width="3.5"/>
+        <circle cx="16" cy="-10" r="7" fill="url(#aquaGrip)"/>
       </g>`
   }
   return '<svg aria-hidden="true" viewBox="0 0 112 90"><g stroke="#482d50" stroke-width="2.6">'+art[kind]+'</g></svg>'
@@ -3688,6 +3814,9 @@ const pegs=pool(base,pegGeo,mat(0xeee9ed,.32),capacity)
 const faint=pool(base,new T.CircleGeometry(.43,24).rotateX(-PI/2).translate(0,.006,0),stencils.clone(),capacity,false)
 faint.material.opacity=.18
 const marks=pool(base,new T.CircleGeometry(.46,32).rotateX(-PI/2).translate(0,.006,0),stencils,capacity,false)
+// Concentric outlines stay legible on both pale and dark beads at small zoom.
+const repairRings=pool(base,new T.TorusGeometry(.411,.096,6,24),new T.MeshBasicMaterial({color:0x652d44}),capacity,false)
+const repairHighlights=pool(base,new T.TorusGeometry(.407,.068,5,24),new T.MeshBasicMaterial({color:0xffdc69}),capacity,false)
 const whiteRims=pool(base,new T.TorusGeometry(.433,.034,5,24),mat(0x887794,.58),capacity,false)
 const beads=pool(base,beadGeo,beadMat,capacity)
 const fusedBeads=pool(fusing,smoothTile,mat(0xffffff,.32),capacity)
@@ -3831,6 +3960,78 @@ slab(stamp,1.27,.79,3.89,.48,.22,plastic,0,.45,-1.89)
 slab(stamp,.91,.07,2.85,.35,.03,palePink,0,.85,-1.98)
 slab(rubber,2.6,.86,1.2,.18,.14,plastic,0,0,0)
 slab(rubber,1.43,.92,1.25,.14,.14,mat(0x7ad5cd),.34,0,0)
+
+// The tip of each tool is at the origin. Its handle extends along -Z.
+const threaderModel=tools3D.threader=group(),feederModel=tools3D.dispenser=group()
+const threaded=pool(threaderModel,beadGeo,beadMat,10)
+const feedQueue=pool(feederModel,beadGeo,beadMat,10)
+{
+  // A single flexible arm curves back on itself to form the finger loop.
+  const charcoal=mat(0x302c40,.32,.22),seam=mat(0x615b75,.29,.15)
+  const bow=new T.Shape()
+  bow.moveTo(-.14,6.35)
+  bow.lineTo(-.14,6.91)
+  bow.bezierCurveTo(-.14,7.43,-.62,7.51,-.62,8.25)
+  bow.bezierCurveTo(-.62,9.6,1.37,9.6,1.37,8.25)
+  bow.bezierCurveTo(1.37,7.51,.89,7.43,.89,6.91)
+  bow.lineTo(.89,.23)
+  bow.quadraticCurveTo(.75,-.03,.61,.23)
+  bow.lineTo(.61,6.91)
+  bow.bezierCurveTo(.61,7.52,1.00,7.62,1.00,8.25)
+  bow.bezierCurveTo(1.00,9.09,-.25,9.09,-.25,8.25)
+  bow.bezierCurveTo(-.25,7.62,.14,7.52,.14,6.91)
+  bow.lineTo(.14,6.35)
+  bow.closePath()
+  const handleGeo=new T.ExtrudeGeometry(bow,{depth:.33,bevelSize:.05,bevelThickness:.06,bevelSegments:3,curveSegments:14})
+  mesh(threaderModel,handleGeo.rotateX(-PI/2),charcoal,0,-.165)
+  between(threaderModel,[0,0,0],[0,0,-6.44],.082,.112,steel)
+  slab(threaderModel,.44,.49,.33,.085,.05,plastic,0,0,-6.52)
+  slab(threaderModel,.31,.07,1.19,.09,.028,seam,.75,.211,-6.09)
+  copies(threaderModel,solid(.30,.059,.066,.02,.02,0,2,2),charcoal,
+    Array.from({length:6},(_,i)=>[.75,.247,-5.69-.16*i]),false)
+  cylinder(threaderModel,.135,.035,plastic,.375,.238,-9.05,false)
+}
+{
+  // A clear, flared hopper feeds a narrow channel. Keep the front of the
+  // channel open to view even at small scales or with a pale bead color.
+  const cyan=mat(0x12bbe7,.2,.14),blue=mat(0x1779b5,.25,.22)
+  const frost=glass.clone()
+  frost.color.set(0xb7efff)
+  frost.opacity=.29
+  const cap=mat(0x38dbfa,.17,.1,{transparent:true,opacity:.72,depthWrite:false})
+  const profile=(points,material)=>{
+    const geo=new T.LatheGeometry(points.map(p=>new T.Vector2(...p)),36)
+    const part=mesh(feederModel,geo.rotateX(-PI/2),material,0,0,0,material!==frost)
+    if(material.transparent)part.renderOrder=1
+  }
+  profile([[.145,0],[.19,.04],[.19,.33],[.29,.54],[.26,.73]],steel)
+  profile([[.20,.32],[.36,.41],[.50,.75],[.53,1],[.53,4.92],[.56,5.12],[.95,6.44],[.98,6.79]],frost)
+  profile([[.31,.44],[.42,.50],[.48,.68],[.47,.76],[0,.76]],blue)
+  profile([[0,6.73],[.97,6.73],[1.03,6.8],[1.03,7.05],[1,7.46],[.96,7.51],[.96,7.64],[.86,8.14],[.69,8.54],[.44,8.8],[.22,8.88],[0,8.91]],cap)
+  profile([[.96,6.67],[1.03,6.69],[1.04,6.80],[1.03,6.86],[.92,6.89],[0,6.89]],blue)
+  profile([[1.01,7.36],[1.036,7.39],[1.036,7.49],[1.01,7.54],[.95,7.55]],cyan)
+  copies(feederModel,new T.CylinderGeometry(.036,.036,.46,7).rotateX(-PI/2),cyan,
+    Array.from({length:36},(_,i)=>[Math.sin(i*TAU/36)*1.018,Math.cos(i*TAU/36)*1.018,-7.12]),false)
+  slab(feederModel,.21,.59,3.74,.094,.088,cyan,.49,.0,-2.69)
+  copies(feederModel,solid(.27,.65,.072,.026,.02,0,2,2),blue,
+    Array.from({length:7},(_,i)=>[.49,0,-3.35-.147*i]),false)
+  slab(feederModel,.26,.30,.88,.105,.064,blue,-.46,.09,-1.21)
+  cylinder(feederModel,.27,.22,cyan,-.46,.3,-1.21)
+  cylinder(feederModel,.175,.038,blue,-.46,.424,-1.21,false)
+  slab(feederModel,.058,.054,2.46,.025,.02,white,.204,.484,-3.38,0,false)
+}
+function updateNewTools(k,n){
+  threaded.count=feedQueue.count=0
+  if(k&&C[k]&&(tool==='threader'||tool==='dispenser'))for(let i=0;i<Math.min(10,n);i++){
+    if(tool==='threader')place(threaded,0,0,-.328-.631*i,C[k],PI/2,0,0,.658)
+    if(tool==='dispenser'){
+      if(i<8)place(feedQueue,0,0,-1.079-.646*i,C[k],PI/2,0,0,.67)
+      else place(feedQueue,(i===8?-.393:.393),0,-6.277,C[k],i===8?.38:-.32,.33,0,.72)
+    }
+  }
+  sync(threaded);sync(feedQueue)
+}
+
 slab(iron,3.96,.24,5.03,1.62,.103,steel,0,.12)
 slab(iron,3.85,.86,4.96,1.58,.29,plastic,0,.56)
 slab(iron,3.39,.27,4.48,1.42,.11,white,0,.95)
@@ -3882,7 +4083,7 @@ function atRest(){
   item.rotation.set(0,tool==='row'?.08:-1.475,0)
   const x=tool==='row'?-4:tool==='erase'?-4:-6.4
   if(tool==='row')item.rotation.set(0,-.55,0)
-  item.position.set(x,tool==='tweezers'?.18:.66,worldZ(tool==='row'?9.82:9.01))
+  item.position.set(x,tool==='tweezers'?.18:tool==='threader'?.24:tool==='dispenser'?.78:.66,worldZ(tool==='row'?9.82:9.01))
   item.scale.setScalar(tool==='row'?.55:tool==='erase'?.9:.73)
   closeGrip(false)
 }
@@ -3947,18 +4148,24 @@ function refreshBoard(){
   syncTrace()
   base.visible=!ironing;fusing.visible=ironing;iron.visible=ironing
   if(ironing)return
-  for(const o of [marks,faint,whiteRims,beads])o.count=0
+  for(const o of [marks,faint,whiteRims,beads,repairRings,repairHighlights])o.count=0
   const focus=loadout?.k||jar?.k
   for(let z=-half;z<=half;z++)for(let x=-half;x<=half;x++){
     const i=(row0+z+half)*N+col0+x+half
-    if(a[i]){if(landing?.i!==i)place(beads,x,.865,z,C[a[i]])}
+    if(a[i]){
+      if(landing?.i!==i)place(beads,x,.865,z,C[a[i]])
+      if(misplaced(i)){
+        place(repairRings,x,1.365,z,null,PI/2)
+        place(repairHighlights,x,1.413,z,null,PI/2)
+      }
+    }
     else if(m[i]){
       const dim=focus&&focus!==m[i]
       place(dim?faint:marks,x,.399,z,C[m[i]])
       if(!dim&&paleColors.has(m[i]))place(whiteRims,x,.421,z,null,PI/2)
     }
   }
-  for(const o of [marks,faint,whiteRims,beads])sync(o)
+  for(const o of [marks,faint,whiteRims,beads,repairRings,repairHighlights])sync(o)
 }
 // Steam stays over the hot patch of cloth after the iron moves away.
 const ironSteam=(()=>{
@@ -4109,7 +4316,7 @@ function picker(filter=0){
       if(size&&size!==n)continue
       const b=document.createElement('button')
       const goal=patternCounts[j]
-      const placed=state.boards[projectSlot(j)]?.filter(Boolean).length||0
+      const placed=savedCount(j)
       const fused=state.album.some(item=>item.name===albumTitle(j))
       b.dataset.pattern=j
       b.setAttribute('aria-current',id===j)
@@ -4170,6 +4377,7 @@ function view(item,win=false,graduated=false){
     const cheer=document.createElement('div')
     cheer.id='cheer'
     const words=graduated?'Now we have matching hearts! I’ve added yours to your collection.':
+      item.gift===gifts.length-1&&dispenserUnlocked()?'Pip sent you a Dispenser! Try it in Free play or Bead Together.':
       item.gift!=null?'Your gift reached '+letters[item.gift].place+'! A letter is waiting for you.':
       item.name===princessPattern[0]?'You got every bead in my crown! This one belongs in the palace.':
       item.name===perlfusePattern[0]?'My old star clip! I wore it before I got my crown.':
@@ -4272,7 +4480,7 @@ function updateLocator(){
   $('browse').setAttribute('aria-label',$('browse').title)
   const missing=closer&&loadout&&id>=0&&remaining(loadout.k)>0&&
     !m.some((c,i)=>c===loadout.k&&!a[i]&&Math.abs(gx(i))<=half&&Math.abs(gz(i))<=half)
-  $('find').hidden=!missing
+  $('find').hidden=!missing||!$('fix').hidden
   if(!closer)return
   const box=$('window')
   box.style.width=box.style.height=100*span/N+'%'
@@ -4719,7 +4927,7 @@ const perlfuseActor=(()=>{
     return ''
   }
   function prompt(tip,explicit=false,placed){
-    const now=performance.now(),total=ironing?heatGoal:placed??a.filter(Boolean).length
+    const now=performance.now(),total=ironing?heatGoal:placed??a.filter((k,i)=>k&&!misplaced(i)).length
     const key=cue(tip),switched=boardId!==id
     const added=!switched&&total>previousCount
     // Wait for a pause before nudging the player about the last few beads.
@@ -4826,7 +5034,7 @@ function leaveLesson(){
 // highlight. Recompute from the board so Undo, changed tools and zoom work.
 function advice(placed,left){
   const lesson=inLesson()
-  const n=ironing?heatGoal:placed??a.filter(Boolean).length
+  const n=ironing?heatGoal:placed??a.filter((k,i)=>k&&!misplaced(i)).length
   // Loading another bead is still part of placing the rest of the heart.
   const stock=!ironing&&loose.find(b=>id<0||(left?left[b.k]:remaining(b.k))>0)
   const step=won||ironing||complete()?5:n?4:stock||loadout?3:jar||pour?2:1
@@ -4838,8 +5046,20 @@ function advice(placed,left){
       'Round beads still need heat. Glide over the last ones and I’ll save the design in Collection.',
       {peg:i})
   }
+  if(repairCount&&!jar&&!pour&&!easyMode){
+    const i=m.findIndex((k,i)=>misplaced(i)&&Math.abs(gx(i))<=half&&Math.abs(gz(i))<=half)
+    if(tool==='tweezers'&&!loadout&&i>=0)return say('Tap a gold ring to fix the color.',
+      'I’ll swap this bead for '+nameOf(m[i])+'. Tap the gold counter to jump to another one.',{peg:i})
+    return say('Tap “'+repairCount+' to fix” for my tweezers.',
+      'Gold rings mark mixed-up colors. Tap the counter to find one, then tap its ring with empty tweezers. Undo works too.',{button:'fix'})
+  }
+  if(tool==='dispenser'&&id<0){
+    return dispenserInk?say(nameOf(dispenserInk)+' · Draw without refills.',
+      'Glide over the board to fill empty pegs. Tap another jar to change colors. Esc clears the pen.',{button:'colors'}):
+      say('Tap a jar to fill your Dispenser.','Choose a shade on the shelf or in Colors. The pen refills itself and protects your other beads.',{button:'colors'})
+  }
   if(easyMode&&!complete()){
-    const i=m.findIndex((k,i)=>k&&!a[i]&&Math.abs(gx(i))<=half&&Math.abs(gz(i))<=half)
+    const i=m.findIndex((k,i)=>k&&a[i]!==k&&Math.abs(gx(i))<=half&&Math.abs(gz(i))<=half)
     if(i<0)return say('Zoom out to see the other colors.','Tap the magnifier to see your whole board.',{button:'zoom'})
     return say(n?'Glide over the colored pegs at your own pace.':'Tap or drag over the colors to add beads.',
       'Easy mode picks the matching color for you. Choose a tool or jar to place beads by hand.',{peg:i})
@@ -4854,7 +5074,7 @@ function advice(placed,left){
     const k=loadout.k
     if(!$('find').hidden)return say('There are more '+nameOf(k)+' pegs out of view.',
       'Tap Find pegs and I’ll move the board to the next matching peg.',{button:'find'})
-    const available=i=>Math.abs(gx(i))<=half&&Math.abs(gz(i))<=half&&canPlace(i,k)
+    const available=i=>Math.abs(gx(i))<=half&&Math.abs(gz(i))<=half&&canPlace(i,k)&&(id<0||m[i]===k)
     let i=a.findIndex((_,i)=>available(i))
     if(id<0&&available(cell(0,0)))i=cell(0,0)
     if(i<0)return say('No matching spot here. Try Put back.',
@@ -4871,11 +5091,22 @@ function advice(placed,left){
         if(len>best){i=j;best=len}
         if(best===5)break
       }
-      return say(lesson?'Tap the glowing peg to stamp this row.':loadout.n+' loaded. Tap to stamp or drag a line.',
-        'Tap the start of a row to stamp up to five beads to the right. Drag to set the length or make a column.',{peg:i})
+      return say(lesson?'Tap the glowing peg to stamp this row.':
+        precisionMode?loadout.n+' loaded. Check colors before stamping.':
+        speedMode?loadout.n+' loaded. Drag to skip gaps.':
+        loadout.n+' loaded. '+(id<0?'Tap to stamp or drag a line.':'I’ll stop at the next color.'),
+        precisionMode?'Hold to preview and drag to shorten the stamp. Slide back to the start for one bead. A gold ring marks a color to fix.':
+        speedMode?'Tap for up to five across. Drag for a longer row or column. I’ll skip other colors and filled pegs.':
+        'Tap for up to five across. Drag for a shorter line or a column. Three greens before red? I’ll place three and keep the rest.',{peg:i})
     }
-    if(tool==='pen')return say(loadout.n+' loaded. Drag across the pegs to draw.',
-      'A single stroke can cross several rows. I’ll skip occupied spots and colors that don’t match.',{peg:i})
+    if(tool==='threader')return say(loadout.n+' loaded. Slide along a row or column.',
+      'Tap for one bead or drag in a straight line. The Threader holds ten. It stops when a peg is full.'+
+      (precisionMode?' Watch for color changes.':' I’ll stop at a new color.'),{peg:i})
+    if(tool==='pen')return say(loadout.n+' loaded. Drag to draw'+(precisionMode?' carefully.':'.'),
+      id<0?'Draw around corners to fill empty pegs. Undo lifts the whole stroke.':
+      speedMode?'I’ll skip gaps, occupied spots and other colors.':
+      precisionMode?'The pen holds six beads and turns corners. You can undo the whole stroke or use tweezers to fix a color.':
+      'Draw around corners with up to six beads. I’ll stop at a gap or a new color. For long sweeps, choose Speed under Relaxed.',{peg:i})
     return say(lesson?'Now tap the glowing pink peg.':id<0?'Pick any empty peg for your '+spokenColor(k)+' bead.':'Place your '+spokenColor(k)+' bead on a matching peg.',
       'Tap the peg to set your bead down. The tweezers can also lift a placed bead and move it or return it to the tray.',{peg:i})
   }
@@ -4889,8 +5120,13 @@ function advice(placed,left){
     'Free play is yours to finish whenever you like. One bead is enough to try the iron.',{button:'fuse'})
   if(stock){
     const label=toolList[tool].label.toLowerCase()
+    if(tool==='tweezers'&&id>=0&&!lesson){
+      const i=m.findIndex((k,i)=>k===stock.k&&!a[i]&&Math.abs(gx(i))<=half&&Math.abs(gz(i))<=half)
+      if(i>=0)return say('Tap a '+nameOf(stock.k)+' peg to take one from the tray.',
+        'Empty tweezers can grab a bead straight from the tray when you tap its matching peg. Lift a placed bead to move it.',{peg:i})
+    }
     return say(tool==='tweezers'?(n?'Pick your next bead from the pink tray.':'Tap a loose bead to pick it up.'):'Tap a bead to load the '+label+'.',
-      tool==='tweezers'?'Tap one bead in the tray, then its peg. You can also drag it there in one motion.':'Pick a color in the tray. Your '+label+' holds up to '+Math.min(N,cap)+' beads of that color.',{bead:stock})
+      tool==='tweezers'?'Tap one bead in the tray, then its peg. You can also drag it there in one motion.':'Pick a color in the tray. Your '+label+' holds up to '+toolCapacity(tool)+' beads of that color.',{bead:stock})
   }
   if(loose.length>=cap)return say('Let’s empty the tray to make room.',
     'Empty tray puts the loose beads back on the shelf. Your design stays on the board.',{button:'empty'})
@@ -4919,7 +5155,7 @@ function updateGuide(placed,left){
   const lesson=inLesson()
   document.body.classList.toggle('learning',lesson)
   document.body.classList.toggle('minimal',!!state.hideMentor&&!lesson)
-  $('guide').hidden=lesson||!$('find').hidden
+  $('guide').hidden=lesson||!$('find').hidden||!$('fix').hidden
   const label=$('guide').querySelector('span'),text=ironing||state.learned?'Tips':'Tutorial'
   if(label.textContent!==text)label.textContent=text
   $('leaveLesson').hidden=!lesson
@@ -5019,12 +5255,14 @@ function showMentor(){
     'See the heart on my crown? Let’s make one for you! I’ll show you how to pour, place and fuse 11 pink beads.'
   const label=canStart?(state.learned?'Replay tutorial':'Start tutorial'):'Keep going'
   const how=[
-    'My royal scepter! Tap a bead, then its peg. Lift a placed bead to move it or return it.',
-    'Load a tray color. Tap for five across, or drag a row or column.',
-    'Load up to '+Math.min(N,cap)+' beads of one color, then drag across pegs to draw.',
-    'Drag over beads to remove them. Undo restores a whole stroke.'
+    'Place or move a bead. On patterns, tap a peg to take a matching bead from the tray. Tap a gold ring to fix a color.',
+    'Tap for up to five across or drag a shorter row or column. Relaxed stops at a new color.',
+    'Draw around corners. Holds six on Relaxed and Precision patterns.',
+    'Drag to remove beads. Undo restores a whole stroke.',
+    'Load up to ten of a tray color. Slide along a row or column, one peg at a time.',
+    'Deliver all six Story gifts. In Free play and Bead Together, choose a color and draw without refilling.'
   ]
-  const list=Object.keys(toolList).map((k,i)=>'<div>'+toolArt(k)+'<span><b>'+(i+1)+'. '+toolList[k].label+'</b> '+how[i]+'</span></div>').join('')
+  const list=Object.keys(toolList).slice(0,practice?4:6).map((k,i)=>'<div>'+toolArt(k)+'<span><b>'+(i+1)+'. '+toolList[k].label+'</b> '+how[i]+'</span></div>').join('')
   show(`<div id="guideDialog">
     <div id="character">
       <button id="portraitArt" title="See full character" aria-label="See full character" aria-controls="royalView">${icon('expand')}</button>
@@ -5045,7 +5283,7 @@ function showMentor(){
       </div>
       <section id="instructions" hidden style="--load:#31b775">
         ${list}
-        ${practice?'':'<p>In Easy mode, tap or drag across a pattern to match colors. Pick a jar or a tool to switch back to placing beads by hand.</p>'}
+        ${practice?'':'<p>Easy mode matches colors as you draw. Tap Relaxed in the rack for Speed, which skips gaps, or Precision on large patterns, which lets stray colors land.</p>'}
         ${practice?'':'<p>On 29 × 29 and larger patterns, open Colors for a detailed version with its own save. In Free play, use Image to trace a picture. Select Full chart in Colors to match its shades.</p>'}
         <p>Pinch to zoom and drag with two fingers to move. You can also zoom with the magnifier or Z, then use the arrows or drag on the small preview. Escape puts things back. Use Ctrl or Cmd + Z to undo.</p>
       </section>
@@ -5574,7 +5812,7 @@ function setShelf(colors){
 }
 function refreshShelf(){
   if(!richMode())return setShelf(jarKeys)
-  const colors=id<0?[...state.recent,...rainbowShelf]:[...m.filter((k,i)=>k&&!a[i]),...m.filter(Boolean)]
+  const colors=id<0?[...state.recent,...rainbowShelf]:[...m.filter((k,i)=>k&&a[i]!==k),...m.filter(Boolean)]
   setShelf([...new Set(colors)].slice(0,12))
 }
 function ensureJar(k){
@@ -5682,7 +5920,7 @@ function openColors(){
     }
     $('simplePalette').setAttribute('aria-pressed',!full)
     $('fullPalette').setAttribute('aria-pressed',full)
-    $('portions').hidden=!free||!full
+    $('portions').hidden=!free||!full||tool==='dispenser'
     for(const option of $('portions').querySelectorAll('button')){
       const limit=Number(option.dataset.limit)
       option.setAttribute('aria-pressed',(state.portion||0)===limit)
@@ -5693,12 +5931,12 @@ function openColors(){
       }
     }
     const image=free?traceColors():[]
-    $('colorsDialog').querySelector('p').textContent=free?
+    $('colorsDialog').querySelector('p').textContent=tool==='dispenser'?'Choose a color to feed the pen. Your loose beads stay in the tray.':free?
       traceActive()&&full?'Tap an empty peg with an empty tool to pick its closest shade.':
       image.length&&!full?'Choose Full chart for matches from your image.':'Pick a jar, then pour it into the pink tray. Your art stays in place.':
       full?'Separate save. Tap any unfilled color on the board to get its jar.':'Each version has its own save. Pick a color to grab its jar.'
     const codes=full?detailed:[...jarKeys].filter(k=>free||m.includes(k))
-    colorPicker($('shadePicker'),{codes,active:jar?.k||loadout?.k,
+    colorPicker($('shadePicker'),{codes,active:tool==='dispenser'?dispenserInk:jar?.k||loadout?.k,
       imageCodes:full?image:[],recent:free&&full?state.recent:[],
       counts:free?null:Object.fromEntries(codes.map(k=>[k,remaining(k)])),
       onPick:k=>{modal.close();if(jar?.k!==k)pickColorJar(k)}})
@@ -5724,6 +5962,7 @@ const stamps=gifts.map(gift=>{
 })
 const storyCount=i=>state.boards[projectSlot(storyId(i))]?.filter(Boolean).length||0
 state.story??={sent:0}
+const dispenserUnlocked=()=>state.story.sent>=gifts.length
 icons.letter='M4 5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 7l9 7 9-7M3 19l6-7m12 7-6-7'
 const letters=[
   {
@@ -5817,10 +6056,16 @@ function openStory(start){
         <p>Pip fell asleep with her crown tipped over one eye. As the boats turned the bend, every window in the kingdom lit up, one by one.</p>
         <p>“They’re saying thank you,” I told her. “All the way home.”</p>
         <div class="signed">With love, Perlfuse</div>
+        <button id="tryDispenser">${toolArt('dispenser')}<span><strong>Dispenser unlocked!</strong>Try it in Free play ${icon('right')}</span></button>
         <button id="storyPostcard" class="primary">${icon('download')}Save festival postcard</button>
         <button id="storyAgain" class="subStory">${icon('letter')}Revisit the letters</button>`
       paper.querySelector('.storyPortrait').append(perlfuseActor.wrap(portrait()))
       perlfuseActor.react('cheer',1500)
+      $('tryDispenser').onclick=()=>{
+        modal.close()
+        load(state.freeId)
+        choose('dispenser')
+      }
       $('storyPostcard').onclick=savePostcard
       $('storyAgain').onclick=()=>read(0,true)
       state.story.unread=null
@@ -5909,6 +6154,149 @@ async function savePostcard(){
     })
   }catch{if($('storyPostcard'))$('storyPostcard').textContent='Try saving again'}
 }
+// Placement rules are saved with each pattern variant. A mode switch never
+// changes a finished peg. Even after switching modes, repairs remain available.
+let precisionMode=false,speedMode=false,dispenserInk=null,repairCount=0
+function misplaced(i){return !!(m[i]&&a[i]&&m[i]!==a[i])}
+function savedCount(j){
+  const board=state.boards[projectSlot(j)]
+  if(!board)return 0
+  if(j<0)return board.filter(Boolean).length
+  const pattern=projectMap(j)
+  return board.reduce((n,k,i)=>n+Number(!!k&&k===pattern[i]),0)
+}
+function toolCapacity(kind){
+  if(kind==='tweezers')return 1
+  if(kind==='threader')return 10
+  if(!speedMode&&kind==='row')return 5
+  if(!speedMode&&id>=0&&kind==='pen')return 6
+  return Math.min(cap,N)
+}
+// Older saves and undo records can contain a full Speed cartridge. Keep
+// the excess in the tray when going back to the smaller hand tools.
+function fitLoad(){
+  if(!loadout)return
+  const amount=toolCapacity(tool)
+  if(loadout.n<=amount)return
+  const kept={...loadout,n:amount}
+  loadout.n-=amount
+  putDown()
+  loadout=kept
+}
+const paceButton=document.createElement('button')
+paceButton.id='pace'
+paceButton.setAttribute('aria-haspopup','dialog')
+$('rack').append(paceButton)
+const paceNames={relaxed:'Relaxed',speed:'Speed',precision:'Precision'}
+const paceArt={
+  relaxed:`<path fill="#69dacf" d="M32 66C19 34 51 22 84 16 89 55 66 77 32 66Z"/><path fill="#93f1bd" d="M32 66C19 34 51 22 84 16 73 34 50 50 32 66Z"/><path fill="none" d="M22 76 70 33M42 58 63 56M51 50 52 38"/><circle cx="78" cy="60" r="11" fill="#90eaff"/><circle stroke="none" cx="75" cy="56" r="4" fill="white"/>`,
+  speed:`<path fill="#ffc64e" d="M58 10H83L59 37H87L36 81 48 51H26Z"/><path fill="none" d="M24 24H43M15 34H33M19 62H33"/><path stroke="white" stroke-width="4" d="M59 19 44 38"/>`,
+  precision:`<circle cx="49" cy="51" r="31" fill="#ff7da6"/><circle cx="49" cy="51" r="21" fill="#fff5ed"/><circle cx="49" cy="51" r="10" fill="#ff7da6"/><path fill="#8be5d8" d="m49 51 25-26 1-8 14-9-1 10 10 1-14 12-9-1Z"/>`
+}
+function paceIcon(key){
+  return '<svg aria-hidden="true" viewBox="0 0 112 90"><g stroke="#593549" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">'+paceArt[key]+'</g></svg>'
+}
+const placementMode=()=>precisionMode?'precision':speedMode?'speed':'relaxed'
+paceButton.onclick=()=>{
+  if(gesture||ironing||pour||won||id<0||inLesson())return
+  const options={
+    relaxed:'Stamp up to 5 in a row. Your pen holds 6. Both stop at a new color or a gap.',
+    speed:'Load a tray color in one go. Rows can stretch across the board. The pen and stamp skip gaps and other colors.',
+    precision:'Every patterned peg takes your color. Tap a gold ring with empty tweezers to fix a slip, or undo the stroke.'
+  }
+  show(`<section id="paceDialog">
+    <div class="libraryHead"><h2>How do you bead?</h2>${closeButton}</div>
+    <p>Choose a style for this design. Change it any time.</p>
+    ${Object.keys(options).map(key=>`<button id="${key}" aria-pressed="${!easyMode&&key===placementMode()}" ${key==='precision'&&!hasDetails(id)?'disabled':''}>
+      ${paceIcon(key)}<span><strong>${paceNames[key]}</strong>${key==='precision'&&!hasDetails(id)?'Try placing and fixing stray colors on a 29 × 29 or larger pattern.':options[key]}</span>${icon('check')}</button>`).join('')}
+    <small>No timers. No lost progress. Undo works in every style.</small>
+  </section>`)
+  for(const key in options)$(key).onclick=()=>{
+    modal.close()
+    easyMode=false
+    precisionMode=key==='precision'&&hasDetails(id)
+    speedMode=key==='speed'
+    fitLoad()
+    update()
+    pop(660,.075)
+  }
+}
+function updatePlacement(){
+  const free=id<0,lesson=inLesson(),locked=!dispenserUnlocked()
+  $('threader').hidden=lesson
+  $('dispenser').hidden=!free
+  $('dispenser').classList.toggle('locked',locked)
+  $('dispenser').title=locked?'Deliver all six Story gifts to unlock the Dispenser':'Dispenser (6) · Choose a color and draw without refills'
+  $('dispenser').setAttribute('aria-label',locked?'Dispenser · Unlock in Story mode':'Dispenser')
+  paceButton.hidden=free||lesson
+  paceButton.disabled=!!pour||won
+  const mode=placementMode()
+  if(paceButton.dataset.mode!==mode){
+    paceButton.dataset.mode=mode
+    paceButton.title='Change placement style · '+paceNames[mode]
+    paceButton.setAttribute('aria-label',paceButton.title)
+    paceButton.innerHTML=paceIcon(mode)+'<span></span>'
+  }
+  setLabel(paceButton.querySelector('span'),easyMode?'By hand':paceNames[mode])
+  $('fix').hidden=!repairCount||ironing
+  $('fix').disabled=!!pour||won
+  setLabel($('fix'),repairCount+' to fix')
+  const ink=tool==='dispenser'?dispenserInk:loadout?.k
+  updateNewTools(ink||null,tool==='dispenser'&&ink?10:loadout?.n||0)
+}
+$('fix').onclick=()=>{
+  if(gesture||ironing||pour||won)return
+  putDown()
+  choose('tweezers')
+  const i=a.findIndex((_,i)=>misplaced(i))
+  if(i<0)return
+  const width=Math.min(span,narrow?11:15)
+  moveWindow(width,i%N-(width-1)/2,Math.floor(i/N)-(width-1)/2)
+  pointing=true
+  updateGuide()
+  wake()
+}
+function inviteToStory(){
+  show(`<section id="dispenserGift">
+    <div class="libraryHead"><h2>Pip’s gift</h2>${closeButton}</div>
+    ${toolArt('dispenser')}
+    <h3>Automatic bead dispenser</h3>
+    <p>Deliver the six gifts in Story mode to unlock this pen in Free play and Bead Together. Pick a color and draw as long as you like. It leaves every placed bead safe.</p>
+    <strong>${state.story.sent} of ${gifts.length} gifts delivered</strong>
+    <button id="goStory" class="primary">${icon('letter')}Story mode${icon('right')}</button>
+  </section>`)
+  $('goStory').onclick=()=>openStory()
+}
+function selectInk(k){
+  dispenserInk=k
+  pop(850,.065)
+  mouse=null
+  update()
+}
+// Lock the spindle onto the first direction the player pulls. Each peg
+// passes the tip only once, even if the finger doubles back or turns.
+function feedThreader(h){
+  const g=gesture
+  if(g.blocked||!loadout)return
+  const dx=clamp(Math.round(h.bx),-half,half)-gx(g.start)
+  const dz=clamp(Math.round(h.bz),-half,half)-gz(g.start)
+  if(!g.step&&(dx||dz))g.step=Math.abs(dx)>Math.abs(dz)?Math.sign(dx):Math.sign(dz)*N
+  const end=g.step?(Math.abs(g.step)===1?dx:dz)*Math.sign(g.step):0
+  g.fed??=0
+  const k=loadout.k,before=g.fed
+  while(g.fed<=end&&loadout){
+    const i=g.start+g.fed*(g.step||0)
+    if(!canPlace(i,k)){g.blocked=true;break}
+    a[i]=k
+    g.fed++
+    if(!--loadout.n)loadout=null
+  }
+  if(g.fed===before)return
+  if(loadout&&id>=0&&!remaining(k))putDown()
+  g.changed=strokeDirty=true
+  fx.stroke(false)
+  wake()
+}
 let jar=null,pour=null,loose=[],loadout=null,gesture=null,mouse=null,settling=0
 let lift=null,landing=null,easyMode=false
 let tipTime=0,viewTarget=0,frame=0,lastTime=0,hoverKey='',touching=false
@@ -5925,8 +6313,7 @@ function resumablePass(){
 const cap=42
 const nameOf=k=>names[keys.indexOf(k)]||k
 const spokenColor=k=>k.length===1?nameOf(k).toLowerCase():k
-const countOf=(arr,k)=>arr.reduce((n,c)=>n+(c===k),0)
-function remaining(k){return countOf(m,k)-countOf(a,k)}
+function remaining(k){return m.reduce((n,c,i)=>n+Number(c===k&&a[i]!==c),0)}
 function complete(){return a.some(Boolean)&&m.every((k,i)=>!k||k===a[i])}
 function trayLoc(x,y,z){
   const s=tray.scale.x
@@ -5957,13 +6344,14 @@ function restore(s){
   loose=s.stock;loadout=s.carry
   if(loadout)easyMode=false
   if(loadout&&loadout.tool!==tool)putDown()
+  fitLoad()
   mouse=parkedPointer()
   settle(.3)
   update()
 }
 function store(){
   if(inLesson())return
-  state.stock[projectSlot()]={loose:loose.map(({x,z,k,rot})=>({x,z,k,rot})),loadout:loadout&&{...loadout},tool,easy:easyMode}
+  state.stock[projectSlot()]={loose:loose.map(({x,z,k,rot})=>({x,z,k,rot})),loadout:loadout&&{...loadout},tool,easy:easyMode,pace:placementMode(),ink:id<0?dispenserInk:null}
   save()
 }
 function makeBead(k,x,z,vx=0,vz=0){
@@ -6010,10 +6398,12 @@ function returnJar(){
 function cancel(){
   if(ironing||pour||gesture)return
   returnJar();putDown();mouse=null
+  if(tool==='dispenser')dispenserInk=null
   update()
 }
 function takeJar(item){
   if(pour||ironing||gesture||won)return
+  if(tool==='dispenser')return selectInk(item.k)
   if(jar===item){cancel();return}
   easyMode=false
   returnJar();putDown()
@@ -6237,18 +6627,20 @@ function update(redraw=true){
   }
   refreshBoard();paintStock()
   let n=0,limit=id<0?a.length:0
+  repairCount=0
   const left={}
   for(let i=0;i<a.length;i++){
-    if(a[i])n++
+    if(misplaced(i))repairCount++
+    else if(a[i])n++
     if(m[i]){
       limit++
-      left[m[i]]=(left[m[i]]||0)+(a[i]?0:1)
+      left[m[i]]=(left[m[i]]||0)+(a[i]===m[i]?0:1)
     }
   }
   const done=ironing?hot.size:n,goal=ironing?heatGoal:limit
   setLabel($('number'),inLesson()?'Practice board':ironing?'Ironing board':id<0?'Your design':inStory()?'Letter '+(storyIndex()+1)+' of '+gifts.length:'Pattern '+(id+1)+' of '+patterns.length)
   setLabel($('name'),inLesson()?lessonPattern[0]:id<0?'Free play':inStory()?gifts[storyIndex()][0]:patterns[id][0])
-  setLabel($('progress'),ironing?'Fused':'Beads placed')
+  setLabel($('progress'),ironing?'Fused':repairCount?'Matched':'Beads placed')
   setLabel($('count'),done+' / '+goal)
   $('fill').style.width=(100*done/goal)+'%'
   const controls=updatePaletteUI()
@@ -6258,7 +6650,7 @@ function update(redraw=true){
   $('cancel').hidden=!(jar||loadout)||!!pour
   $('undo').disabled=!historyList.length||!!pour
   $('redo').disabled=!redoList.length||!!pour
-  $('clear').disabled=!n||!!pour
+  $('clear').disabled=!(n+repairCount)||!!pour
   const action=ironing?'← Back to beading':resumablePass()?'Resume ironing':'Iron design'
   if($('fuse').dataset.action!==action){
     $('fuse').dataset.action=action
@@ -6285,7 +6677,8 @@ function update(redraw=true){
     $(k).disabled=!!pour
   }
   $('match').classList.toggle('on',id>=0);$('free').classList.toggle('on',id<0)
-  const key=loadout?.k||jar?.k||loose[0]?.k||m.find((k,i)=>k&&!a[i])||'r'
+  updatePlacement()
+  const key=(tool==='dispenser'?dispenserInk:null)||loadout?.k||jar?.k||loose[0]?.k||m.find((k,i)=>k&&!a[i])||'r'
   $('rack').style.setProperty('--load',C[key])
   cartridge.count=0
   if(tool==='pen'&&loadout)for(let i=0;i<Math.min(6,loadout.n);i++)place(cartridge,0,0,-3-.87*i,C[key],PI/2,0,0,.873)
@@ -6326,26 +6719,35 @@ function hitAt(pt){
   }
   return {...boardHit(pt),tx,tz,bin,nearest,match}
 }
-function canPlace(i,k){return i>=0&&!a[i]&&(id<0||m[i]===k)}
+function canPlace(i,k){return i>=0&&!a[i]&&(id<0||m[i]===k||precisionMode&&!!m[i])}
 function line(hit,start){
   if(start<0)return []
   const dx=clamp(Math.round(hit.bx),-half,half)-gx(start),dz=clamp(Math.round(hit.bz),-half,half)-gz(start)
   let delta=Math.abs(dx)>=Math.abs(dz)?dx:dz
   let step=Math.abs(dx)>=Math.abs(dz)?1:N
-  if(!delta)delta=Math.min(4,half-gx(start))
+  // A tap stamps across. After a drag, pulling back to the first peg
+  // deliberately shortens the run to a single bead, including in Precision.
+  if(!delta&&!gesture?.adjusted)delta=Math.min(4,half-gx(start))
   return Array.from({length:Math.abs(delta)+1},(_,n)=>start+n*step*Math.sign(delta))
 }
 function targets(h){
   if(!loadout||h.inside===false)return []
   const cells=tool==='row'?line(h,gesture?.mode==='row'?gesture.start:h.i):[h.i]
-  return cells.filter(i=>canPlace(i,loadout.k)).slice(0,loadout.n)
+  const run=[]
+  for(const i of cells){
+    if(canPlace(i,loadout.k))run.push(i)
+    else if(!speedMode)break
+    if(run.length===loadout.n)break
+  }
+  return run
 }
 function pickStock(h){
   const b=loose[h.nearest]
   if(!b)return
   easyMode=false
   if(tool==='erase')tool='tweezers'
-  const amount=tool==='tweezers'?1:N
+  if(tool==='dispenser')return selectInk(b.k)
+  const amount=toolCapacity(tool)
   const batch=loose.filter(p=>p.k===b.k).sort((l,r)=>Math.hypot(l.x-b.x,l.z-b.z)-Math.hypot(r.x-b.x,r.z-b.z)).slice(0,amount)
   loose=loose.filter(p=>!batch.includes(p))
   loadout={k:b.k,tool,n:batch.length,x:b.x,z:b.z}
@@ -6371,12 +6773,13 @@ function placeAt(h){
   if(!loadout.n)loadout=null
   else if(id>=0&&!remaining(k))putDown()
   if(tool==='row')fx.play('stamp',.43,.98+Math.random()*.09)
-  else if(tool==='pen')fx.stroke(false)
+  else if(tool==='pen'||tool==='threader')fx.stroke(false)
   else fx.play('snap',.21,.97+Math.random()*.1,landing.duration*.00065)
   return true
 }
 function paint(h){
   const g=gesture,prev=g.prev||h
+  if(g.mode==='threader')return feedThreader(h)
   const n=Math.max(1,Math.ceil(Math.hypot(h.bx-prev.bx,h.bz-prev.bz)*3))
   const radius=ironing?2.13*ironScale():0
   let changed=false
@@ -6400,13 +6803,17 @@ function paint(h){
     }else{
       const i=cell(x,z)
       if(i===-1)continue
-      if(g.mode==='easy'&&m[i]&&!a[i]){a[i]=m[i];changed=true}
+      if(g.mode==='easy'&&m[i]&&m[i]!==a[i]){a[i]=m[i];changed=true}
+      else if(g.mode==='dispenser'&&dispenserInk&&!a[i]){a[i]=dispenserInk;changed=true}
       else if(g.mode==='erase'&&a[i]){
         addLoose(a[i]);a[i]='';changed=true
-      }else if(g.mode==='pen'&&loadout&&canPlace(i,loadout.k)){
+      }else if(g.mode==='pen'&&loadout&&!g.blocked&&i!==g.lastPeg){
+        g.lastPeg=i
         const k=loadout.k
-        a[i]=k;loadout.n--;changed=true
-        if(!loadout.n)loadout=null
+        if(canPlace(i,k)){
+          a[i]=k;loadout.n--;changed=true
+          if(!loadout.n)loadout=null
+        }else if(id>=0&&!speedMode)g.blocked=true
       }
     }
   }
@@ -6446,16 +6853,23 @@ function down(e){
       update()
       if(!success)notice('Tray full. The bead went back on its peg.')
     }else if(h.nearest>=0){
-      begin('pickup');pickStock(h)
+      if(tool!=='dispenser')begin('pickup')
+      pickStock(h)
     }else notice(loose.length?'Aim at a bead in the tray.':'Pick a jar from the shelf first.')
   }else if(h.inside){
     if(easyMode){begin('easy');paint(h)}
     else if(tool==='erase'){begin('erase');paint(h)}
+    else if(tool==='dispenser'&&dispenserInk){begin('dispenser');paint(h)}
+    else if(tool==='dispenser'&&!pegShade(h.i))studioToast('Tap a jar or open Colors to load the dispenser.')
     else if(loadout){
       if(h.i>=0){
-        begin(tool==='pen'?'pen':tool==='row'?'row':'place')
-        if(tool==='pen')paint(h)
+        begin(tool==='tweezers'?'place':tool)
+        if(tool==='pen'||tool==='threader')paint(h)
       }
+    }else if(tool==='tweezers'&&misplaced(h.i)){
+      begin('repair')
+    }else if(tool==='tweezers'&&!inLesson()&&m[h.i]&&!a[h.i]&&loose.some(b=>b.k===m[h.i])){
+      begin('detail')
     }else if(h.i>=0&&a[h.i]&&tool==='tweezers'){
       begin('pickup')
       loadout={k:a[h.i],from:h.i,n:1,tool,x:0,z:0}
@@ -6476,7 +6890,11 @@ function move(e){
   if(gesture){
     const g=gesture
     if(Math.hypot(mouse.x-g.startPt.x,mouse.v-g.startPt.v)>.26)g.moved=true
-    if(['pen','erase','iron','easy'].includes(g.mode)){
+    if(g.mode==='row'){
+      const {i}=boardHit(mouse)
+      if(i>=0&&i!==g.start)g.adjusted=true
+    }
+    if(['pen','erase','iron','easy','threader','dispenser'].includes(g.mode)){
       // A browser may group several stylus/finger samples into one event.
       // Follow the actual curve and interpolate gaps between samples.
       const samples=e.getCoalescedEvents?.()||[]
@@ -6511,9 +6929,17 @@ function up(e){
     else if(touching)mouse={x:tray.position.x,v:v(tray.position.z)-2}
     wake();return
   }
-  if(['pen','erase','iron','easy'].includes(g.mode))paint(h)
+  if(['pen','erase','iron','easy','threader','dispenser'].includes(g.mode))paint(h)
   if(won)return
   let fail=false,full=false
+  if(h.i===g.start&&g.mode==='repair'){
+    a[h.i]=m[h.i]
+    fx.play('snap',.27,1.4)
+  }
+  if(h.i===g.start&&g.mode==='detail'){
+    pickStock({nearest:loose.findIndex(b=>b.k===m[h.i])})
+    placeAt(h)
+  }
   if(g.mode==='pickup'){
     if(h.i>=0&&(loadout.from!==h.i||g.moved))fail=!placeAt(h)
     else if(h.bin&&loadout.from!=null){
@@ -6525,7 +6951,7 @@ function up(e){
       full=!dropInTray(h)
     }else if(h.i>=0||(g.mode==='row'&&h.inside))fail=!placeAt(h)
   }
-  if(g.mode==='pen'&&!g.changed&&loadout)fail=true
+  if((g.mode==='pen'||g.mode==='threader')&&!g.changed&&loadout)fail=true
   gesture=null
   if(!ironing&&(g.changed||g.mode==='pickup'||g.old.map.some((k,i)=>k!==a[i])))remember(g.old)
   if(touching&&!loadout&&!jar)mouse=null
@@ -6585,7 +7011,7 @@ function pose(){
       table.style.cursor='grab'
     }else if(h.inside||h.bin||loadout){
       if(easyMode&&h.inside){
-        if(h.i>=0&&m[h.i]&&!a[h.i]){
+        if(h.i>=0&&m[h.i]&&a[h.i]!==m[h.i]){
           puck.visible=true
           puck.position.set(gx(h.i),.46,gz(h.i))
           puck.material.color.set(0x45c197)
@@ -6597,7 +7023,7 @@ function pose(){
       const item=tools3D[tool]
       item.visible=true
       table.style.cursor='none'
-      const k=loadout?.k
+      const k=tool==='dispenser'?dispenserInk:loadout?.k
       const scale=h.bin?tray.scale.x:bScale
       let y=(h.bin?1.74:1.75)*scale
       let x=mouse.x,z=worldZ(mouse.v,y),ang=-.87
@@ -6608,7 +7034,12 @@ function pose(){
       }
       if(h.i>=0){
         const code=a[h.i]||pegShade(h.i)
-        if(!touching&&code.length===3){
+        if(!touching&&misplaced(h.i)){
+          $('tip').textContent=nameOf(a[h.i])+' → '+nameOf(m[h.i])
+          $('tip').style.left=clamp(W*.5+mouse.x*unit,76,W-76)+'px'
+          $('tip').style.top=clamp(H*.5+mouse.v*unit-10,33,H-6)+'px'
+          $('tip').style.visibility='visible'
+        }else if(!touching&&code.length===3){
           $('tip').textContent=code+(!k&&!a[h.i]&&tool!=='erase'?' · Pick color':'')
           $('tip').style.left=clamp(W*.5+mouse.x*unit,76,W-76)+'px'
           $('tip').style.top=clamp(H*.5+mouse.v*unit-10,33,H-6)+'px'
@@ -6617,9 +7048,9 @@ function pose(){
         x=board.position.x+gx(h.i)*bScale
         z=board.position.z+gz(h.i)*bScale
         y=(loadout?1.70:a[h.i]?1.14:1.21)*bScale
-        puck.visible=!!loadout||!!a[h.i]||tool==='erase'
+        puck.visible=!!k||!!a[h.i]||tool==='erase'
         puck.position.set(gx(h.i),a[h.i]?1.38:.46,gz(h.i))
-        puck.material.color.set(!loadout||canPlace(h.i,k)?0x45c197:0xf2456c)
+        puck.material.color.set(!k?0x45c197:!canPlace(h.i,k)?0xf2456c:m[h.i]&&m[h.i]!==k?0xffb82f:0x45c197)
       }
       if(tool==='tweezers'){
         closeGrip(!!k)
@@ -6637,15 +7068,31 @@ function pose(){
         if(cells.length){
           puck.visible=true
           puck.position.set(gx(cells[0]),.46,gz(cells[0]))
-          puck.material.color.set(0x45c197)
+          const slips=cells.filter(i=>m[i]&&m[i]!==k).length
+          puck.material.color.set(slips?0xffb82f:0x45c197)
           for(const i of cells)place(guides,gx(i),.925,gz(i),C[k])
+          if(!touching||gesture?.mode==='row'){
+            $('tip').textContent=cells.length+(cells.length===1?' bead':' beads')+(slips?' · '+slips+' off color':'')
+            $('tip').style.left=clamp(W*.5+mouse.x*unit,78,W-78)+'px'
+            $('tip').style.top=clamp(H*.5+mouse.v*unit-(touching?36:16),38,H-6)+'px'
+            $('tip').style.visibility='visible'
+          }
           x=board.position.x+(gx(cells[0])+gx(cells[cells.length-1]))*.5*bScale
           z=board.position.z+(gz(cells[0])+gz(cells[cells.length-1]))*.5*bScale
           y=1.75*bScale
         }else if(loadout)for(let j=0;j<Math.min(5,loadout.n);j++)place(held,x+(j-2)*scale,y-.5*scale,z,C[k],0,0,0,scale)
         item.rotation.set(.49,vertical?-PI/2:0,0)
-      }else if(tool==='pen'){
-        item.rotation.set(.74,ang,0)
+      }else if(tool==='threader'){
+        item.rotation.set(.58,ang,0)
+        if(gesture?.mode==='threader'&&gesture.fed){
+          const last=gesture.start+(gesture.fed-1)*(gesture.step||0)
+          x=board.position.x+gx(last)*bScale
+          z=board.position.z+gz(last)*bScale
+          y=1.79*bScale
+          puck.visible=false
+        }
+      }else if(tool==='pen'||tool==='dispenser'){
+        item.rotation.set(tool==='dispenser'?.76:.74,ang,0)
         if(k)place(held,x,y-.25*scale,z,C[k],0,0,0,scale)
       }else item.rotation.set(.23,.38,0)
       item.position.set(x,y,z)
@@ -6682,20 +7129,29 @@ $('easy').onclick=()=>{
   if(inLesson()||ironing||won||gesture||pour||id<0)return
   stopMotion();returnJar();putDown();mouse=null
   easyMode=!easyMode
+  if(easyMode)precisionMode=speedMode=false
   if(tool==='erase')tool='tweezers'
   pop(easyMode?690:430,.065)
   update()
 }
 function choose(k){
-  if(ironing||gesture||pour||won)return
+  if(ironing||gesture||pour||won||!Object.hasOwn(toolList,k))return
+  if(k==='dispenser'&&(id>=0||!dispenserUnlocked())){
+    if(id<0)inviteToStory()
+    else if(!inLesson())studioToast('The Dispenser is a Story gift for Free play and Bead Together.')
+    return
+  }
+  if(k==='threader'&&inLesson())return
+  const readyInk=jar?.k||loadout?.k
   stopMotion()
   returnJar()
   easyMode=false
   if(tool!==k)putDown()
   tool=k
+  if(k==='dispenser'&&readyInk)dispenserInk=readyInk
   if(!inLesson())state.studioTool=k
   mouse=parkedPointer()
-  fx.play('snap',.14,{tweezers:1.52,row:.81,pen:1.18,erase:.68}[tool])
+  fx.play('snap',.14,{tweezers:1.52,row:.81,pen:1.18,erase:.68,threader:1.32,dispenser:1.06}[tool])
   update()
 }
 function load(j,variant){
@@ -6735,6 +7191,9 @@ function load(j,variant){
   else setWindow(...(session?.view||[N]))
   const draft=inLesson()?null:state.stock[projectSlot()]
   easyMode=id>=0&&!inLesson()&&!draft?.loadout&&(draft?.easy??inStory())
+  precisionMode=hasDetails(id)&&!easyMode&&draft?.pace==='precision'
+  speedMode=id>=0&&!easyMode&&draft?.pace==='speed'
+  dispenserInk=id<0&&dispenserUnlocked()&&Object.hasOwn(C,draft?.ink)?draft.ink:null
   loose=(draft?.loose||[]).map(b=>({...makeBead(b.k,b.x,b.z),rot:b.rot}))
   loadout=draft?.loadout?{...draft.loadout}:null
   if(loadout){
@@ -6742,6 +7201,8 @@ function load(j,variant){
     mouse=parkedPointer()
   }else if(draft?.tool&&Object.hasOwn(toolList,draft.tool))tool=draft.tool
   else if(tool==='erase')tool='tweezers'
+  if(tool==='dispenser'&&(id>=0||!dispenserUnlocked()))tool='tweezers'
+  fitLoad()
   settling=0
   if(loose.length)settle(.35)
   if(fromStory&&session?.jarKey&&!inLesson())takeJar(ensureJar(session.jarKey))
@@ -6836,6 +7297,7 @@ function stage(on){
 $('fuse').onclick=()=>{
   if(gesture||pour||won)return
   if(ironing)return stage(false)
+  if(repairCount){$('fix').click();return}
   if(!complete()){notice(id<0?'Place a bead before ironing.':'Finish all the colored pegs before ironing.');return}
   stage(true)
 }
@@ -6872,7 +7334,7 @@ window.addEventListener('keydown',e=>{
     const direction=e.key.slice(5).toLowerCase()
     $('pan-'+direction)?.click()
   }
-  else if(/^[1-4]$/.test(e.key))choose(Object.keys(toolList)[+e.key-1])
+  else if(/^[1-6]$/.test(e.key))choose(Object.keys(toolList)[+e.key-1])
 })
 window.addEventListener('resize',()=>{stop();layout();mouse=parkedPointer();update()})
 layout()
@@ -7312,6 +7774,10 @@ function duetGame(pieces){
     const batch=[],v=++serial
     for(const i of new Set(op.cells)){
       const k=duetInk(b,i,op.ink)
+      // A partner may have added a bead between the preview and release.
+      // Check again on the host. Keep the classic brush free to repaint.
+      if(op.tool==='threader'&&(!k||b.cells[i]))break
+      if(op.tool==='dispenser'&&b.cells[i])continue
       if(k==null||b.cells[i]===k)continue
       batch.push([i,b.cells[i],b.version[i],v])
       b.placed+=Number(!!k)-Number(!!b.cells[i])
@@ -7352,11 +7818,15 @@ function duetSeat(root,b,player,submit,announce,refresh){
   const shades=used?chartCodes.filter(k=>used.has(k)):chartCodes
   const colors=used?[...keys,...shades].filter(k=>used.has(k)).slice(0,12):[...keys]
   const button=(action,label,pic)=>`<button data-do="${action}" title="${label}" aria-label="${label}">${icon(pic)}</button>`
+  const unlocked=dispenserUnlocked()
+  const toolCard=(name,desc,locked=false)=>`<button data-tool="${name}" ${locked?'disabled':''}>
+    ${toolArt(name)}<span><b>${name==='pen'?'Brush':toolList[name].label}</b>${desc}</span></button>`
   root.className='duoSeat player'+player
   root.innerHTML=`<div class="duoHead">
     <strong>P${player+1}</strong><span>${b.title}</span><small></small>
     ${shades.length?`<button data-do="colors" aria-expanded="false" aria-haspopup="dialog" title="Choose a bead color">
       <i></i><b>Colors</b>${icon('down')}</button>`:''}
+    <button data-do="tools" aria-expanded="false" aria-haspopup="dialog"></button>
     <button data-do="brush" title="Change brush width" aria-label="Brush width, 1 bead" ${b.n<41?'hidden':''}>${icon('pen')}<b>1</b></button>
   </div>
   <div class="duoSpace"><div class="duoStage"><canvas class="duoCanvas" aria-label="Player ${player+1} · ${b.title}, ${dimensions(b.n)} pegs"></canvas>
@@ -7376,44 +7846,71 @@ function duetSeat(root,b,player,submit,announce,refresh){
     <div class="duoPaletteBar"><strong>P${player+1}</strong>${b.guide?'Pattern colors':'All colors'}
       ${button('closeColors','Close colors','close')}</div>
     <div class="duoPicker"></div>
+  </section>
+  <section class="duoTools" role="dialog" aria-label="Player ${player+1} tools" hidden>
+    <div class="duoPaletteBar"><strong>P${player+1}</strong>Choose a tool
+      ${button('closeTools','Close tools','close')}</div>
+    <div class="duoToolList">
+      ${toolCard('pen',b.n<41?'Draw freely and recolor beads.':'Draw or recolor. Tap the pen to change width.')}
+      ${toolCard('threader',b.guide?'Drag a line of up to 10 matching beads.':'Drag a row or column of up to 10 beads.')}
+      ${toolCard('dispenser',unlocked?'Glide over empty pegs.'+(b.guide?' Sparkle matches each shade.':' Protect existing beads.'):'Deliver six Story gifts on this device to unlock.',!unlocked)}
+    </div>
   </section>`
   const canvas=find('canvas'),ctx=canvas.getContext('2d'),stage=find('.duoStage')
   const get=act=>find(`[data-do="${act}"]`)
-  let ink=b.guide?'*':player?'t':'p',moving=false,radius=0
+  let ink=b.guide?'*':player?'t':'p',paint=ink,activeTool='pen',moving=false,radius=0
   let left=0,top=0,span=b.n,raf=0,drag=null,hold=false
   const contacts=new Map(),preview=new Map()
   let pinch=null,finishTimer=0,cursorTimer=0,lastDone=b.done
   const palette=find('.duoPalette'),picker=find('.duoPicker'),trigger=get('colors')
+  const tools=find('.duoTools'),toolButton=get('tools')
   let cleanupPicker=null
-  function closeColors(focus=false){
-    if(palette.hidden)return
+  function closePanel(focus=false){
+    if(tools.hidden&&palette.hidden)return
+    const opener=tools.hidden?trigger:toolButton
     cleanupPicker?.()
     cleanupPicker=null
     picker.replaceChildren()
-    palette.hidden=true
-    trigger.setAttribute('aria-expanded','false')
+    palette.hidden=tools.hidden=true
+    opener.setAttribute('aria-expanded','false')
     for(const el of root.children)el.inert=false
-    if(focus)trigger.focus({preventScroll:true})
+    if(focus)opener.focus({preventScroll:true})
   }
-  function openColors(){
-    if(!trigger||!palette.hidden||b.done)return
-    // Keep the other player's touch surface and palette fully interactive.
-    for(const el of root.children)el.inert=el!==palette
-    palette.hidden=false
-    trigger.setAttribute('aria-expanded','true')
+  function openPanel(panel,opener){
+    if(!opener||!palette.hidden||!tools.hidden||b.done)return
+    // The other player can keep drawing or open a panel of their own.
+    for(const el of root.children)el.inert=el!==panel
+    panel.hidden=false
+    opener.setAttribute('aria-expanded','true')
+    if(panel===tools){
+      find('[data-tool][aria-pressed=true]').focus({preventScroll:true})
+      return
+    }
     cleanupPicker=colorPicker(picker,{active:ink,codes:shades,onPick:k=>{
       if(!shades.includes(k))return
       select(k)
-      closeColors(true)
+      closePanel(true)
     }})
     get('closeColors').focus({preventScroll:true})
   }
-  palette.onkeydown=e=>{
-    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeColors(true)}
+  tools.onkeydown=palette.onkeydown=e=>{
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closePanel(true)}
+  }
+  function equip(name){
+    if(!['pen','threader','dispenser'].includes(name)||name==='dispenser'&&!unlocked)return
+    activeTool=name
+    for(const el of tools.querySelectorAll('[data-tool]'))el.setAttribute('aria-pressed',el.dataset.tool===name)
+    const label=name==='pen'?'Brush':toolList[name].label
+    toolButton.title='Tools · '+label
+    toolButton.setAttribute('aria-label','Player '+(player+1)+' tools, '+label)
+    toolButton.innerHTML=toolArt(name)+'<b>Tools</b>'+icon('down')
+    get('brush').hidden=b.done||b.n<41||name!=='pen'
+    select(name==='dispenser'&&b.guide?'*':paint)
   }
   function select(k){
     if(k&&k!=='-'&&k!=='*'&&!duetColors.has(k))return
     if(k)ink=k
+    if(ink!=='-')paint=ink
     moving=!k&&!moving
     if(trigger){
       const code=shades.includes(ink)?ink:''
@@ -7488,20 +7985,45 @@ function duetSeat(root,b,player,submit,announce,refresh){
     const [p,q]=contacts.values()
     return {x:(p.x+q.x)/2,y:(p.y+q.y)/2,d:Math.max(.03,Math.hypot(p.x-q.x,p.y-q.y))}
   }
+  function thread(pt){
+    if(drag.stopped||preview.size===10)return
+    const x=Math.floor(drag.start.x*span),y=Math.floor(drag.start.y*span)
+    const dx=Math.floor(pt.x*span)-x,dy=Math.floor(pt.y*span)-y
+    // Lock to the first direction. Sliding back cannot dispense twice.
+    if(!drag.dx&&!drag.dy){
+      if(Math.abs(dx)>Math.abs(dy))drag.dx=Math.sign(dx)
+      else drag.dy=Math.sign(dy)
+    }
+    const last=Math.min(9,dx*drag.dx+dy*drag.dy)
+    for(let j=preview.size;j<=last;j++){
+      const col=x+j*drag.dx,row=y+j*drag.dy
+      const i=(row+top)*b.n+left+col
+      if(col<0||row<0||col>=span||row>=span||b.cells[i]||!duetInk(b,i,drag.ink)){
+        drag.stopped=true
+        break
+      }
+      // Sparkle chooses the first shade and threads only that color.
+      if(drag.ink==='*')drag.ink=b.guide[i]
+      preview.set(i,drag.ink);fx.stroke(false)
+    }
+    redraw()
+  }
   function mark(pt){
     if(drag.pan){
       camera(span,drag.left+(drag.start.x-pt.x)*span,drag.top+(drag.start.y-pt.y)*span)
       return
     }
+    if(drag.tool==='threader')return thread(pt)
     const prev=drag.prev||pt
+    const r=activeTool==='pen'?radius:0
     const steps=Math.max(1,Math.ceil(Math.hypot(pt.x-prev.x,pt.y-prev.y)*span*2))
     for(let j=1;j<=steps;j++){
       const x=Math.floor(mix(prev.x,pt.x,j/steps)*span),y=Math.floor(mix(prev.y,pt.y,j/steps)*span)
       if(x<0||y<0||x>=span||y>=span)continue
-      for(let row=Math.max(0,y-radius);row<=Math.min(span-1,y+radius);row++){
-        for(let col=Math.max(0,x-radius);col<=Math.min(span-1,x+radius);col++){
+      for(let row=Math.max(0,y-r);row<=Math.min(span-1,y+r);row++){
+        for(let col=Math.max(0,x-r);col<=Math.min(span-1,x+r);col++){
           const i=(row+top)*b.n+left+col,k=duetInk(b,i,drag.ink)
-          if(k==null||k===b.cells[i]||preview.has(i))continue
+          if(k==null||k===b.cells[i]||preview.has(i)||drag.tool==='dispenser'&&b.cells[i])continue
           preview.set(i,k);fx.stroke(!k)
         }
       }
@@ -7515,7 +8037,7 @@ function duetSeat(root,b,player,submit,announce,refresh){
     const pt=point(e)
     contacts.set(e.pointerId,pt)
     if(contacts.size===1){
-      drag={pan:moving,ink,start:pt,left,top}
+      drag={pan:moving,ink,start:pt,left,top,dx:0,dy:0,tool:activeTool==='pen'||ink==='-'?undefined:activeTool}
       mark(pt)
     }else if(contacts.size===2){
       drag=null;preview.clear();redraw()
@@ -7538,9 +8060,15 @@ function duetSeat(root,b,player,submit,announce,refresh){
     if(!contacts.has(e.pointerId))return
     if(e.type==='pointerup'&&drag&&!drag.pan&&!b.done){
       mark(point(e))
-      const cells=[...preview.keys()]
-      for(let i=0;i<cells.length;i+=2048)submit(player,{kind:'stroke',ink:drag.ink,cells:cells.slice(i,i+2048)})
-      if(!cells.length&&b.guide&&drag.ink!=='-'&&drag.ink!=='*')announce('Try a peg of that color, or use the sparkle brush to match any color.')
+      const cells=[]
+      // A partner's stroke may have arrived while our finger was down.
+      for(const i of preview.keys()){
+        if(drag.tool==='threader'&&b.cells[i])break
+        if(drag.tool==='dispenser'&&b.cells[i])continue
+        cells.push(i)
+      }
+      for(let i=0;i<cells.length;i+=2048)submit(player,{kind:'stroke',tool:drag.tool,ink:drag.ink,cells:cells.slice(i,i+2048)})
+      if(!cells.length&&b.guide&&drag.ink!=='-'&&drag.ink!=='*')announce('Try an empty peg of that color, or tap the sparkle to match a shade.')
     }
     drag=pinch=null
     contacts.delete(e.pointerId);hold=contacts.size>0
@@ -7553,29 +8081,37 @@ function duetSeat(root,b,player,submit,announce,refresh){
     e.preventDefault()
     aim(span*(e.deltaY<0?.75:1.35),point(e))
   }
-  // On multitouch devices a second simultaneous contact may never get a
-  // compatibility click. Handle genuine releases and skip the later duplicate.
-  let recent=null
+  // Touch browsers can suppress the click after a short drag or a second
+  // simultaneous contact. Act on release, then intercept the browser's
+  // duplicate before it can hit a control in a newly opened panel.
+  let recent=0
+  root.onpointerdown=()=>{recent=0}
+  root.addEventListener('click',e=>{
+    if(e.detail&&recent&&e.timeStamp-recent<600){
+      e.preventDefault()
+      e.stopImmediatePropagation()
+    }
+  },true)
   root.onpointerup=e=>{
     const btn=e.target.closest('button')
     if(e.pointerType!=='touch'||!btn||btn.disabled)return
-    // Opening or closing a palette changes what lies under this finger.
-    // For a primary contact use its native click to avoid a second action
-    // on the newly revealed control at the same coordinates.
-    if(e.isPrimary&&(palette.contains(btn)||btn===trigger))return
     const r=btn.getBoundingClientRect()
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return
-    recent={btn,time:e.timeStamp}
+    recent=e.timeStamp
     btn.click()
   }
   root.onclick=e=>{
     const btn=e.target.closest('button')
-    if(e.detail&&recent?.btn===btn&&e.timeStamp-recent.time<600)return
-    if(!btn||contacts.size||!root.contains(btn)||picker.contains(btn))return
+    if(!btn||btn.disabled||contacts.size||!root.contains(btn)||picker.contains(btn))return
     if(btn.dataset.k)return select(btn.dataset.k)
+    if(btn.dataset.tool){
+      equip(btn.dataset.tool)
+      return closePanel(true)
+    }
     const a=btn.dataset.do
-    if(a==='colors')return openColors()
-    if(a==='closeColors')return closeColors(true)
+    if(a==='colors')return openPanel(palette,trigger)
+    if(a==='tools')return openPanel(tools,toolButton)
+    if(a==='closeColors'||a==='closeTools')return closePanel(true)
     if(a==='brush'){
       radius=(radius+1)%3
       const size=radius*2+1
@@ -7610,13 +8146,14 @@ function duetSeat(root,b,player,submit,announce,refresh){
   function updateView(available){
     find('.duoHead small').textContent=b.done?'Fused!':b.placed+' / '+b.goal
     get('undo').disabled=!available[0];get('redo').disabled=!available[1]
-    get('brush').hidden=b.done||b.n<41
+    get('brush').hidden=b.done||b.n<41||activeTool!=='pen'
+    toolButton.hidden=b.done
     if(trigger)trigger.hidden=b.done
     get('iron').classList.toggle('ready',b.placed>0&&(!b.guide||b.placed===b.goal))
     find('.duoColors').hidden=find('.duoControls').hidden=b.done
     find('.duoDone').hidden=!b.done
     if(b.done){
-      closeColors()
+      closePanel()
       badge();camera(b.n,0,0)
       preview.clear()
       if(!lastDone&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -7635,9 +8172,9 @@ function duetSeat(root,b,player,submit,announce,refresh){
     el.hidden=false
     clearTimeout(cursorTimer);cursorTimer=setTimeout(()=>el.hidden=true,1050)
   }
-  select(ink);camera(span,0,0)
+  equip('pen');camera(span,0,0)
   return {updateView,trace,dispose(){
-    closeColors()
+    closePanel()
     resize.disconnect();cancelAnimationFrame(raf);clearTimeout(finishTimer);clearTimeout(cursorTimer)
   }}
 }
@@ -7931,10 +8468,12 @@ function openTogether(invite=''){
       </div>
       <div class="duoHelpText" hidden>
         <b>${shared?'You share the same beads. Each player can zoom independently.':'Draw on your own board. Your partner works alongside you.'}</b>
-        Tap a color and draw. Use Colors on a blank board or a detailed pattern to search for a shade. The sparkle brush matches any pattern color. On large boards, tap the pen beside the counter to paint 1, 3 or 5 beads wide. Pinch or use + and − to zoom. Drag with two fingers or choose the hand to move. Iron a complete pattern or any free drawing, then collect it or download a PNG.
+        Tap a color and draw. Search Colors on blank or detailed boards. Open Tools to pick the Brush, Threader or Dispenser. Tap the pen on large boards to brush 1, 3 or 5 beads wide.
+        ${pieces.some(b=>b.guide)?'Sparkle matches each peg, or the first shade in a threaded row.':''}
+        Pinch or tap + and − to zoom. Use two fingers or the hand to move. Iron a finished pattern or any free drawing, then collect it or save a PNG.
       </div>
       <div class="duoViews"></div>
-      <small class="duoFoot">${pieces.some(b=>b.guide)?'Sparkle matches colors. ':''}Drag to bead · Pinch to zoom · Two fingers to move</small>
+      <small class="duoFoot">${pieces.some(b=>b.guide)?'Sparkle matches colors · ':''}Drag to bead · Pinch to zoom · Two fingers to move</small>
     </section>`
     $('duoHelp').onclick=()=>{
       const el=body.querySelector('.duoHelpText');el.hidden=!el.hidden
@@ -8190,7 +8729,7 @@ function talkToPerlfuse(fromMenu=false){
       [locked?how:['Find a match',()=>recommend('color'),'heart'],['Change color',colors,'undo'],startQuest,back],'cheer','favorite')
   }
   function progress(){
-    const placed=a.filter(Boolean).length
+    const placed=a.filter((k,i)=>k&&!misplaced(i)).length
     const info=ironing?'You’ve fused '+hot.size+' of '+heatGoal+' beads. The round ones still need a little heat.':
       id<0?'Your '+dimensions(N)+' board has '+placed+' bead'+(placed===1?'':'s')+'. You can iron a free design whenever you’re happy with it.':
       'You’ve placed '+placed+' of '+m.filter(Boolean).length+' beads on '+boardName+'. '+advice().text
@@ -8286,7 +8825,7 @@ function talkToPerlfuse(fromMenu=false){
   function suggest(j,kind='any'){
     if(locked)return nextStep()
     lastPattern=j
-    const [name,,size]=patterns[j],placed=state.boards[projectSlot(j)]?.filter(Boolean).length||0
+    const [name,,size]=patterns[j],placed=savedCount(j)
     const color=memory.color,count=color&&projectMap(j).filter(k=>k===color).length
     const pitch=placed?'You already placed '+placed+' beads. Want to pick it back up?':
       count?'I counted '+count+' of your favorite '+colorName(color)+' beads in it!':
@@ -8304,10 +8843,13 @@ function talkToPerlfuse(fromMenu=false){
   const toolTips=[
     [/\b(?:iron\w*|fuse|fusing|melt\w*)\b/,'Finish the pattern, then choose Iron design. Hold and sweep over the round beads until they’re square. In Free play, you decide when to iron.'],
     [/\b(?:zoom|pan|pinch|tiny pegs)\b/,'Spread two fingers or tap the magnifier to zoom in. Drag with two fingers to move around, or use the arrows beside the board size.'],
-    [/\b(?:rows?|columns?|stamp)\b/,'Pick Row placer, then tap a bead in the tray. Tap a peg to stamp up to five to the right. Drag for a longer row or a column.'],
-    [/\b(?:pen|draw|drawing)\b/,'Select Bead pen and pick up a tray color. Drag across the board to draw. I’ll skip occupied pegs and any colors that don’t match.'],
+    [/\b(?:precision|wrong|mistakes?|fix|repair)\b/,'On patterns of 29 × 29 or bigger, tap Relaxed to try Precision. You can misplace a bead. Tap the gold counter to find it, then tap the ring with empty tweezers to swap in the right shade.'],
+    [/\b(?:speed|speedrun|relaxed)\b/,'Tap Relaxed in the tool rack to change styles. Speed lets the pen and row placer skip gaps and other colors. You can change back whenever you like.'],
+    [/\b(?:threader|spindle)\b/,'Load up to ten beads from the tray. Tap for one, or pull along a row or column to slide them off one by one. Lift and start again to change direction.'],
+    [/\b(?:rows?|columns?|stamp)\b/,'Tap for up to five across, or drag a shorter row or column. In Relaxed, three green pegs before red means three green beads. The others stay loaded.'],
+    [/\b(?:pen|draw|drawing)\b/,'Use the pen for bends and short outlines. In Relaxed it holds six and stops at a different color. For longer strokes, tap Relaxed and choose Speed.'],
     [/\b(?:undo|redo|erase\w*|mistake)\b/,'Undo takes back a whole stroke. If you only want to remove a few beads, drag the eraser over them.'],
-    [/\b(?:tweezers?|place|pick up|move a bead)\b/,'Tap a loose bead with the tweezers, then tap a matching peg. You can also drag it there, or lift a placed bead and carry it back to the tray.'],
+    [/\b(?:tweezers?|place|pick up|move a bead)\b/,'Empty tweezers are handy for details. Tap a pattern peg to fetch a matching bead from the tray, tap a gold ring to fix a mix-up, or lift a bead to move it.'],
     [/\b(?:pour\w*|tray|jars?|shelf)\b/,'Pick a jar on the shelf, then tap the pink tray. You can also drag the jar there. Empty tray makes space without clearing your board.'],
     [/\b(?:size|sizes|bigger|largest|boards)\b/,'The five studio sizes range from 15 × 15 to 57 × 57. Pick a larger pattern or choose a size in Free play. Each size keeps its own free design.']
   ]
@@ -8357,6 +8899,10 @@ function talkToPerlfuse(fromMenu=false){
     }
     if(topic==='suggestion'&&matches(/^(another|next|different|one more|try again)\b/))return currentChoices[1][1]()
     if(matches(/^(no|nope|no thanks|back|other topics|more topics)$/))return topics()
+    if(matches(/\b(?:dispenser|automatic|unlock)\b/))return answer(dispenserUnlocked()?
+      'You’ve earned Pip’s Dispenser! Choose it in Free play or Bead Together, pick a color, then draw without refilling. All the beads you’ve placed stay safe.':
+      'Pip has an automatic dispenser for you. Deliver all six gifts in Story mode to use it in Free play and Bead Together. Easy mode counts, too!',
+      [locked?how:storyChoice,played,back],'spark')
     if(matches(/\b(?:story|stories|kingdom letters|letters?|gifts?|pip|festival|moon boat)\b/)){
       const i=state.story.sent
       return answer(i===gifts.length?'Pip still sleeps with the little crown on her pillow. Want to look through our letters again?':
@@ -8427,7 +8973,7 @@ function openHome(){
   const solo=inStory()&&!paused?state.id:id
   const onTable=solo===id
   const artMap=onTable?(id<0?a:m):solo<0?state.boards[solo]||blank(boardSize(solo)):projectMap(solo)
-  const saved=state.boards[projectSlot(solo)]?.filter(Boolean).length||0
+  const saved=savedCount(solo)
   const subtitle=onTable?$('name').textContent+' · '+$('count').textContent:
     (solo<0?'Free play':patterns[solo][0])+' · '+saved+' / '+(solo<0?artMap.length:patternCounts[solo])
   const sent=state.story.sent

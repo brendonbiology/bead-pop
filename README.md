@@ -22,6 +22,18 @@ Your story has its own boards and progress. Return to the menu anytime and choos
 - Tap the **music note** on the menu or story map to play *Windowsill Garden*, a quiet instrumental loop. Music starts off and remembers your choice. The speaker mutes everything, and **? → Voice** controls Perlfuse’s spoken tips.
 - There’s no timer and no score. You can undo a whole stroke, pause to chat or save some beading for another day.
 
+## Choose how you place beads
+
+On a pattern, tap the leaf in the tool rack to choose a style. Each design remembers its own setting. Story gifts start in Easy mode, where the leaf says **By hand**.
+
+- **Relaxed** starts you with a five-bead stamp and a six-bead pen. With three green pegs followed by red, a full green stamp uses three beads and keeps two. Hold to preview the count, then release. Drag for a shorter line or a column. Pull back to the start for just one bead.
+- **Speed** lets the stamp and pen load a full tray color. Drag a long line or sweep across a design. Both tools skip other colors, gaps and filled pegs.
+- **Precision** is optional on patterns of 29 × 29 and larger. A misplaced color gets a gold ring. Tap **to fix** to find one and equip empty tweezers, then tap the ring to correct it. Undo takes back the whole stroke. Only matches count toward ironing.
+
+For small details, use empty **Tweezers** to tap a pattern peg. They take a matching bead straight from the tray. You can still lift and move a bead.
+
+The **Threader** holds up to ten beads of one color. Tap to slide one off, or pull along a row or column. Lift to stop. The **Dispenser** refills automatically from your selected color and leaves placed beads alone. Deliver all six [Story gifts](https://brendonbiology.github.io/bead-pop/#story) to unlock it in Free play and Bead Together. Easy mode counts. If you already completed the story in this browser, the pen is ready.
+
 ## Trace a picture in Free play
 
 1. Pick a board size. Tap **Image** and choose a PNG, JPEG or WebP up to 32 MB. Drag your picture to position it. Adjust the size, opacity and grid, then tap **Apply**.
@@ -46,6 +58,8 @@ The full chart contains all 220 codes visible in the PixieCraft reference. Its t
 On blank boards, each player can search the full chart in **Colors**. For a large guided project, enable **Detailed colors** when you choose the pattern. Image guides are available in solo Free play.
 
 Choose **One screen** to play immediately. On a touchscreen, two people can draw at the same time. With a mouse, take turns. Tap a color and draw, or use the sparkle brush to match the pattern. On big boards, tap the little pen by the counter to switch between 1, 3 and 5 beads across. **Iron** finishes the design. Choose **Collect** or **PNG** to keep it.
+
+Open **Tools** on either player's board to choose a Brush, Threader or unlocked Dispenser. With the sparkle selected, the Threader follows the first color and the Dispenser matches each peg. On one screen, both players share the story unlock. On two devices, each player uses their own browser’s progress.
 
 ### Connecting two devices
 
@@ -82,11 +96,11 @@ Choose **Patterns** for 52 guided projects, or **Free play** to invent your own.
 ## At the craft table
 
 1. **Pour.** Pick a jar from the shelf or tap a color on the pattern card. Tap the pink tray to pour.
-2. **Place.** Pick up a bead from the tray. Use tweezers for a single peg, the row placer for straight lines, or the bead pen to draw. The eraser removes beads.
+2. **Place.** Pick up a bead from the tray. Use tweezers for a single peg, the row placer for short runs, the Threader for long lines or the pen to turn corners. The eraser removes beads.
 3. **Zoom.** On a touchscreen, spread two fingers to zoom in, drag with both to move, and pinch to zoom out. Tap the magnifier to see the whole board again. **Find pegs** jumps to a matching spot when your loaded color is out of view.
 4. **Fuse.** Choose **Iron design** and sweep until every round bead turns square. Open **Collection** to revisit your pieces and save a transparent PNG.
 
-On a keyboard, press **1–4** to switch tools, **Z** to zoom, the **arrow keys** to move around, and **Ctrl/Cmd + Z** to undo.
+On a keyboard, press **1–4** for Tweezers, Row placer, Bead pen and Eraser, **5** for Threader, **6** for Dispenser in Free play, **Z** to zoom, the **arrow keys** to move around, and **Ctrl/Cmd + Z** to undo.
 
 ## Keep your creations
 
