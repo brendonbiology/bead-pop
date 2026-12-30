@@ -1,14 +1,41 @@
 # Bead Pop! ✨
 
-**[Play Bead Pop! in your browser](https://brendonbiology.github.io/bead-pop/)** · [Pick a project](#pick-a-project) · [Learn the controls](#at-the-craft-table)
+**[Play Bead Pop!](https://brendonbiology.github.io/bead-pop/)** · [Main menu](https://brendonbiology.github.io/bead-pop/#menu) · [Bead Together](https://brendonbiology.github.io/bead-pop/#together) · [Talk to Perlfuse](https://brendonbiology.github.io/bead-pop/#perlfuse)
 
 Pour a jar of beads into the pink tray and listen to them rattle. Build a tiny penguin, a wizard cat or a dragon with a golden crown. When you’re happy with your design, sweep the iron over it and watch the beads melt into pixel art.
+
+[![Bead Pop! main menu with Princess Perlfuse](./menu.jpg)](https://brendonbiology.github.io/bead-pop/#menu)
+
+## Bead Together
+
+[Open Bead Together](https://brendonbiology.github.io/bead-pop/#together) or tap the **Bead Pop!** logo in the upper left.
+
+- **Side by side** gives each player their own board. Pick any of the 52 patterns or start with blank boards.
+- **Mega mural** gives you two views of the same 101 × 101 board. Build **Starlight Palace** with 7,435 beads or start a mural from scratch. Each player can zoom and undo independently.
+
+Choose **One screen** to play immediately. On a touchscreen, two people can draw at the same time. With a mouse, take turns. Tap a color and draw, or use the sparkle brush to match the pattern. On big boards, tap the little pen by the counter to switch between 1, 3 and 5 beads across. **Iron** finishes the design. Choose **Collect** or **PNG** to keep it.
+
+### Connecting two devices
+
+1. The host picks a project, chooses **Two devices**, and selects **Create invitation**. Send the link privately to one friend.
+2. The friend opens the link or pastes it into **Join with an invitation**. Choose **Create reply** and send the reply code back.
+3. The host pastes that code and chooses **Connect**. Keep both tabs open. The host’s browser saves the shared draft. To reconnect, pick the same project and exchange fresh codes.
+
+Local mode works on the same Wi-Fi without a server. For different networks, both players can opt into internet mode, which uses Google STUN to establish a direct WebRTC connection. Codes can contain network addresses. Share only with someone you trust. Some networks block direct connections, and there’s no relay. One-screen play also works offline.
+
+## Meet Perlfuse
+
+[Visit Perlfuse Beads](https://brendonbiology.github.io/bead-pop/#perlfuse) or tap her portrait in the studio. Ask for help, tell her a favorite color, or follow the **Lantern Parade** story. Fuse her chosen pattern to earn a tiny charm that she wears in your next chat.
+
+Her replies come from an offline script. The game remembers your color and quest in this browser. Typed messages and nicknames stay in the current conversation.
+
+## Solo studio
 
 [![A 57×57 Jade Drake taking shape in the 3D studio, with colorful jars, a bead tray and Perlfuse’s tips](./studio.jpg)](https://brendonbiology.github.io/bead-pop/)
 
 ## Pick a project
 
-New to fuse beads? Tap **Perlfuse Beads** and choose **Start tutorial**. The princess of the Pegboard Kingdom will walk you through a tiny heart in just 11 beads.
+New to fuse beads? Tap **?** and choose **Start tutorial**. The princess of the Pegboard Kingdom will walk you through a tiny heart in just 11 beads.
 
 Choose **Patterns** for 52 guided projects, or **Free play** to invent your own. Each board size keeps a separate freehand design.
 
