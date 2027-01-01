@@ -1372,7 +1372,25 @@ dialog:has(#colorsDialog){width:min(640px,95vw);padding:clamp(12px,2.5vw,22px);o
 .storySalute{margin-top:.5em}
 #storyLetter p{font-size:clamp(16px,1.5vw,20px);line-height:1.52;color:#674650;margin:0;letter-spacing:-.005em;font-weight:700}
 .storySalute+p{margin-top:-.31em!important}
-.storyFoot{align-self:stretch;margin-top:.48em;text-align:center;display:grid;gap:10px}
+#storyPractice{
+  display:flex;align-items:center;width:100%;padding:11px 14px 11px 10px;gap:11px;
+  background:#e5f8f3;color:#315354;text-align:left;border-radius:17px;
+  box-shadow:inset 0 0 0 1.5px #96d8c9,0 2px 0 #9acbb750;
+  font-size:clamp(13px,1.16vw,15px);line-height:1.34;font-weight:725
+}
+#storyPractice:hover{background:#d6f5ec}
+#storyPractice .letterTool{
+  display:grid;place-items:center;flex:none;width:3.5em;aspect-ratio:1;
+  border-radius:50%;background:#fffdf5;box-shadow:0 2px 3px #37806e29
+}
+.letterTool svg{width:89%;height:auto;filter:drop-shadow(0 2px 1px #67465033)}
+#storyPractice[data-kind=easy] .letterTool svg{width:68%;fill:#ffe075;stroke:#a35431;stroke-width:1.7}
+.letterAdvice{flex:1}
+.practiceHead{display:flex;align-items:center;justify-content:space-between;gap:.5em;margin-bottom:.23em;font:600 1.11em/1.2 Fredoka;color:#186455}
+.practiceHead span{display:flex;align-items:center;font-size:.88em;color:#8d2c57}
+.practiceHead svg{width:1.1em;height:1.1em;stroke-width:3}
+#storyPractice b{font-weight:950}
+.storyFoot{align-self:stretch;text-align:center;display:grid;gap:10px}
 .storyFoot small{font-size:clamp(12px,1.08vw,14px);color:#7d525b;font-weight:800}
 #storyScene .primary{border-radius:1em;font:600 clamp(18px,1.7vw,22px) Fredoka;gap:.5em;margin:0;width:100%;padding:.72em;background:linear-gradient(#ff8bae,#fb699b);box-shadow:0 .18em #c04873,0 .3em .6em #88264826;border:2px solid #fff6ee;color:#50132f}
 #storyScene .primary:hover{filter:brightness(1.06)}
@@ -1380,15 +1398,26 @@ dialog:has(#colorsDialog){width:min(640px,95vw);padding:clamp(12px,2.5vw,22px);o
 .letterLinks{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
 #storyScene .subStory{color:#933856;background:transparent;border-radius:12px;box-shadow:none;font-size:14px;padding:.4em;align-self:center}
 #storyScene .subStory:hover{background:#ffeaeb}
-.storyPortrait{width:22%;align-self:center}
+.storySeal{display:flex;align-items:center;justify-content:center;gap:14px}
+.storySeal .letterKicker{margin-bottom:.38em}
+.storyPortrait{width:clamp(46px,6vw,76px);flex:none}
 .storyPortrait .performer{width:100%;border-radius:50%;overflow:hidden;background:#a6ebe2;box-shadow:0 0 0 3px white,0 2px 8px #72324242}
 .storyPortrait img{width:100%}
-#storyLetter:has(.storyPortrait){text-align:center;align-items:center;gap:12px}
+#storyLetter:has(.storyPortrait){text-align:center;align-items:center;gap:clamp(6px,1.3svh,12px)}
 #storyLetter:has(.storyPortrait) p{font-size:clamp(15px,1.3vw,17px)}
+#storyLetter #tryDispenser{justify-content:center;gap:.22em;text-align:center;padding:.71em}
+#storyLetter #tryDispenser svg{width:1.18em;height:1.18em;stroke-width:2.6;filter:none}
 #easy svg{fill:#ffe075;stroke:#a35431;stroke-width:1.7}
 #artControls #easy.active{box-shadow:inset 0 0 0 1.5px #3db39d,0 .15em .18em #743a1c33;background:#d1fbef;color:#215c54}
 body:not(.narrow) #artControls button{padding-inline:.63em}
 body:not(.narrow) #artControls:not([hidden])+#trayInfo{gap:.63em}
+@media(min-width:781px) and (min-height:571px) and (max-height:870px){
+  #storyScene{padding-block:13px 20px}
+  #storyScene .storyTop{margin-bottom:17px}
+  #storyLetter{padding:22px min(2.45vw,36px);gap:13px}
+  #storyLetter p{font-size:clamp(16px,1.45vw,18px);line-height:1.42}
+  .storyGift canvas{max-width:92px}
+}
 @media(max-width:780px) and (orientation:portrait),(max-width:560px){
   #storyScene{padding:14px 3vw 22px}
   #storyScene .storyTop{margin:0 0 12px;gap:6px}
@@ -1407,11 +1436,22 @@ body:not(.narrow) #artControls:not([hidden])+#trayInfo{gap:.63em}
   .storyGift canvas{width:clamp(58px,8svh,84px);border-radius:10px}
   .storyGift strong{margin-top:.3em}
   #storyLetter p{font-size:clamp(14px,3.8vw,17px);line-height:1.38}
+  #storyPractice{gap:8px;line-height:1.28;padding:9px 11px 9px 8px}
+  #storyPractice .letterTool{width:3em}
   .storySalute{font-size:17px;margin-top:4px}
   .storyFoot{gap:6px;margin-top:.1em}
   #storyScene .primary{padding:.55em}
   #storyLetter h3{font-size:24px}
-  .storyPortrait{width:56px}
+  .storyPortrait{width:50px}
+  #storyLetter:has(.storyPortrait){gap:8px}
+  #storyLetter:has(.storyPortrait) p{font-size:15px;line-height:1.32}
+  #storyScene:has(.storySeal) #storyMap{width:min(100%,36svh)}
+}
+@media(max-height:740px),(max-width:350px){
+  #storyPractice{padding:7px 9px 7px 6px;gap:7px;font-size:12.5px;line-height:1.23;border-radius:13px}
+  #storyPractice .letterTool{width:2.8em}
+  .practiceHead{margin-bottom:.13em}
+  #storyLetter #tryDispenser{padding:.62em;font-size:12.5px}
 }
 @media(max-height:570px) and (orientation:landscape) and (min-width:561px){
   #storyScene{padding:9px 2vw 17px}
@@ -1452,7 +1492,14 @@ body:not(.narrow) #artControls:not([hidden])+#trayInfo{gap:.63em}
   .storyPortrait{display:none}
   .letterLinks{margin:0}
 }
-@media(max-height:355px) and (orientation:landscape){
+@media(max-height:635px) and (orientation:portrait){
+  .kingdomPage{flex-direction:row;align-items:center}
+  #storyTrail{flex-direction:column;max-width:6em;gap:8px}
+  #storyTrail span{display:grid;grid-template-columns:repeat(3,1fr)}
+  #storyLetter{gap:6px;padding:9px 13px}
+  #storyLetter p{font-size:13.5px}
+}
+@media(max-height:375px) and (orientation:landscape){
   #storyScene{padding:6px 2vw 10px}
   #storyScene .storyTop{margin-bottom:5px}
   .storyTop h2{font-size:20px}
@@ -1516,6 +1563,160 @@ body:not(.narrow,.learning) #rack button{font-size:.78em;line-height:1.18;paddin
   #paceDialog>button{padding-block:.55em;margin-bottom:7px}
   #paceDialog small{margin-top:9px}
 }
+/* Practice is a temporary worktable with one technique in focus. */
+#dialogue #practiceBook,#morePractice{
+  width:100%;border-radius:15px;background:#dff7ee;color:#22524a;padding:10px 13px;
+  justify-content:flex-start;gap:10px;text-align:left;font-size:13px;line-height:1.22;
+  margin-top:13px;box-shadow:inset 0 0 0 1.5px #98d8c5,0 2px #8ccabb
+}
+#dialogue #practiceBook:hover,#morePractice:hover{background:#c7f4e6}
+#practiceBook b{display:block;font-size:16px;margin-bottom:2px}
+#practiceBook svg:first-child{width:24px;height:24px;stroke:#248470}
+#practiceBook svg:last-child{margin-left:auto;width:18px}
+#morePractice{justify-content:center;font-size:15px}
+#practicePath{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#practicePath polyline:first-child{stroke:#ffffffd9;stroke-width:6}
+#practicePath polyline:nth-child(2){stroke:#b52361;stroke-width:3;stroke-dasharray:3 8;animation:practicePull 1s linear infinite}
+#practicePath circle{fill:#fff5d4;stroke:#be2868;stroke-width:3}
+@keyframes practicePull{to{stroke-dashoffset:-22}}
+@media(prefers-reduced-motion:reduce){#practicePath polyline:nth-child(2){animation:none}}
+#practiceReset,#practiceNote,#practiceCaption{display:none}
+.practicing #actions #practiceReset{display:flex;width:auto;padding-inline:.86em;gap:.4em}
+.practicing #needs,.practicing #pan,.practicing #boardView:before,.practicing #size,.practicing #zoom,.practicing #window,.practicing #clear,.practicing #edit:before,.practicing #empty{display:none!important}
+.practicing #edit button{width:3em}
+.practicing #pattern #practiceNote{display:block;background:#fff0e0;border-radius:1em;font-size:.97em;color:#754055;line-height:1.25;padding:.6em}
+.practicing #rack{display:flex;gap:.45em}
+.practicing #rack button{min-width:0;flex:1}
+.practicing #rack button svg{height:3.65em}
+.practicing #kit:not(:has(#rack button:not([hidden]))) #rack{display:none}
+.practicing #kit:not(:has(#rack button:not([hidden]))) #practiceCaption{display:block}
+.practicing #kit #practiceCaption{font-size:.96em;line-height:1.35;color:#734654;padding:.3em .1em}
+.practicing #fuse:disabled{opacity:.85;box-shadow:0 .14em #c7a38a;background:#f5e7db;color:#926d5e}
+.practicing #browse{cursor:default;background:transparent}
+.narrow.practicing #pattern{grid-template-columns:4.6em minmax(0,1fr) auto}
+.narrow.practicing #pattern #practiceNote{grid-area:3/2/4/4;background:none;font-size:.94em;padding:0}
+.narrow.practicing #browse{width:min(92cqw,100cqh);height:min(92cqw,100cqh)}
+.narrow.practicing #sample .arrow{display:none}
+.narrow.practicing #rack button{font-size:.92em;gap:.25em}
+.narrow.practicing #rack button svg{height:2.92em}
+.narrow.practicing #rack button[aria-pressed=true]:after{right:.25em;top:.1em}
+.narrow.practicing #kit #practiceCaption{position:absolute;bottom:1.6%;left:2%;width:71%;height:7.5%;background:#fff9ee;box-shadow:0 .2em #d8a478;border-radius:1.2em;padding:1.14em .4em;text-align:center}
+.narrow.practicing #hint:has(#fix:not([hidden])) #speaker{display:none}
+.practicing #cue{z-index:2}
+.practicing #cue[data-control]:after{display:none}
+.practicing #cue[data-control]:before{inset:-.19em;animation:none}
+#practiceWin{display:flex;flex-direction:column;align-items:center}
+#practiceWin h2{font:600 30px Fredoka;color:#702f51;margin:5px 0}
+.practiceStar{display:flex;align-items:center;gap:7px;text-transform:uppercase;font-size:12px;letter-spacing:.1em;color:#127561;font-weight:950}
+.practiceStar svg{width:19px;height:19px;fill:#ffe179;stroke:#ae6238;stroke-width:1.7}
+.practicePortrait{width:min(116px,22svh);margin:17px auto 8px;background:linear-gradient(135deg,#adede4,#8fcfea);border-radius:50%;border:4px solid white;box-shadow:0 0 0 2px #ffd89c,0 3px 8px #6e401f30;overflow:hidden}
+.practicePortrait img{display:block;width:100%;height:auto}
+#practiceWin p{font-size:16px;margin:6px auto 19px;line-height:1.47}
+#practiceReturn{width:100%;gap:10px}
+#practiceAgain{color:#973957;background:transparent;box-shadow:none;margin:12px 0 -6px;font-size:14px}
+#practiceAgain:hover{background:#ffe2eb}
+@media(max-height:620px){
+  #dialogue #practiceBook{padding:7px 12px;font-size:12px}
+  #practiceBook b{font-size:14px}
+  #practiceWin p{font-size:14px}
+}
+#modal:has(#practiceShelf){
+  width:min(748px,95vw);padding:0;border:3px solid #fffdf9;isolation:isolate;scrollbar-width:thin;scroll-padding-top:70px;
+  background:#fff9f0;box-shadow:0 5px #e2a98a,0 10px #d57786,0 20px 65px #51254959
+}
+#practiceShelf{--gutter:21px;padding:0 var(--gutter) var(--gutter);text-align:left}
+#practiceShelf .bookTop{
+  display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;
+  z-index:1;background:#fff9f0;padding:15px 0 11px
+}
+.bookTop h2{font:600 30px/1.08 Fredoka;letter-spacing:-.02em;margin:0;outline:none}
+#practiceShelf .bookTop button{padding:0;width:38px;height:38px;background:#fff;border-radius:50%;margin:0}
+#practiceShelf .bookTop button:hover,#bookStory:hover{background:#ffe2eb}
+.bookWelcome{
+  display:flex;align-items:center;gap:12px;isolation:isolate;padding:5px 14px 5px 7px;
+  border-radius:18px;background:linear-gradient(115deg,#abe9f6,#fdf4d3 54%,#ffe1e1);
+  font:760 15px/1.25 Nunito;color:#64404a
+}
+.bookWelcome .performer{width:82px;margin:-8px 0 -5px;align-self:flex-end}
+.bookWelcome img{margin:0;width:100%;height:100%;filter:drop-shadow(0 -2px white)}
+.bookWelcome b{display:block;color:#9e2954;font:600 19px Fredoka;margin-bottom:2px}
+.bookPages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;position:relative}
+.bookPages:before{
+  content:"";position:absolute;inset:0 auto 0 50%;width:1px;
+  background:linear-gradient(#f3d9c400,#deb7a2,#f3d9c400)
+}
+.bookPages section{display:grid;grid-template-rows:auto repeat(4,1fr);gap:9px}
+.bookPages h3{margin:14px 3px 0;color:#943e5c;font:600 21px/1.2 Fredoka}
+#practiceShelf [data-practice]{
+  display:flex;gap:11px;position:relative;justify-content:flex-start;text-align:left;padding:9px 12px;
+  border-radius:16px;box-shadow:inset 0 0 0 1px #b86d6d29,0 2px #efdacf;
+  background:#fffefd;font:720 14px/1.21 Nunito;color:#684750;text-wrap:pretty;--tint:#ffe4ee
+}
+#practiceShelf [data-practice]:enabled:hover{
+  background:#fff2f6;box-shadow:inset 0 0 0 2px #ffafc4,0 2px #e8b7c2
+}
+#practiceShelf [data-practice] strong{display:block;font:600 18px/1.16 Fredoka;color:#502f43;margin-bottom:3px}
+#practiceShelf .lessonArt{width:60px;height:54px;border-radius:18px;background:var(--tint);display:grid;place-items:center;flex:none}
+.lessonArt svg{height:100%;width:90%;filter:drop-shadow(0 2px 1px #8a4e4936)}
+#practiceShelf [data-practice=row],#practiceShelf [data-practice=threader]{--tint:#d5f7e9;--load:#41c990}
+#practiceShelf [data-practice=speed],#practiceShelf [data-practice=easy]{--tint:#ffefc4}
+#practiceShelf [data-practice=pen]{--load:#66d8d7;--tint:#daf2fe}
+#practiceShelf [data-practice=precision],#practiceShelf [data-practice=erase]{--tint:#ede5ff}
+[data-practice=easy] .lessonArt svg{width:69%;fill:#ffdc60;stroke:#aa5937;stroke-width:1.6}
+.lessonCheck{
+  position:absolute;right:7px;top:6px;display:grid;place-items:center;width:20px;height:20px;
+  border-radius:50%;background:#b5f1d8;color:#155d4a
+}
+.lessonCheck svg{width:74%;height:74%;stroke-width:3}
+.bookReward{display:flex;gap:6px;align-items:center;margin-top:15px;border-radius:18px;background:#deeffc;box-shadow:inset 0 0 0 1.5px #b9dced}
+#practiceShelf [data-practice=dispenser]{flex:1;background:transparent;--tint:transparent;box-shadow:none;color:#2e536c;opacity:1}
+#practiceShelf [data-practice=dispenser] strong{color:#264b69}
+#practiceShelf [data-practice=dispenser]:disabled .lessonArt{filter:saturate(.6);position:relative}
+#practiceShelf [data-practice=dispenser]:disabled .lessonArt:before{
+  content:"";position:absolute;bottom:7px;right:3px;width:6px;height:7px;border-radius:5px;border:2px solid #294d71;z-index:1
+}
+#practiceShelf [data-practice=dispenser]:disabled .lessonArt:after{
+  content:"";position:absolute;bottom:2px;right:1px;width:14px;height:10px;border-radius:3px;z-index:1;
+  background:radial-gradient(circle at center,#fff8dc 15%,#294d71 21%)
+}
+#bookStory{background:#fff;color:#86405b;border-radius:2em;padding:.66em 1em;gap:.5em;margin-right:14px}
+#bookStory svg{width:1.2em;height:1.2em}
+@media(max-width:660px){
+  #practiceShelf{--gutter:13px}
+  #practiceShelf .bookTop{padding:8px 0}
+  .bookTop h2{font-size:24px}
+  .bookWelcome{font-size:13px;gap:8px;padding:7px}
+  .bookWelcome b{font-size:16px}
+  .bookWelcome .performer{width:62px;margin:-5px 0 -7px}
+  .bookPages{grid-template-columns:1fr;gap:0}
+  .bookPages:before{content:none}
+  .bookPages section{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(2,1fr);gap:8px}
+  .bookPages h3{grid-column:1/-1;font-size:18px;margin:12px 2px 0}
+  #practiceShelf [data-practice]{gap:6px;font-size:12.5px;padding:8px}
+  #practiceShelf [data-practice] strong{font-size:16px}
+  #practiceShelf .lessonArt{width:41px;height:41px;border-radius:13px}
+  .lessonCheck{top:-4px;right:-3px;width:17px;height:17px;box-shadow:0 0 0 2px #fff9f0}
+  #bookStory{margin-right:9px;font-size:13px;padding:9px;gap:3px}
+  #bookStory svg:first-child{display:none}
+  .bookReward{gap:0;margin-top:12px}
+}
+@media(max-width:450px){
+  #practiceShelf .bookPages [data-practice]{display:block;font-size:12px;line-height:1.17}
+  #practiceShelf .bookPages [data-practice] strong{font-size:15px;margin:0 0 6px;line-height:32px}
+  #practiceShelf .bookPages .lessonArt{float:left;width:34px;height:32px;margin-right:5px;border-radius:10px}
+  #bookStory{font-size:12px;white-space:nowrap}
+}
+@media(max-width:359px){
+  #practiceShelf{--gutter:9px}
+  .bookTop h2{font-size:22px}
+  #practiceShelf .bookPages [data-practice] strong{font-size:14px;line-height:28px}
+  #practiceShelf .bookPages .lessonArt{width:28px;height:28px;margin-right:4px}
+  #practiceShelf .bookPages [data-practice]{padding:7px}
+  #practiceShelf [data-practice=dispenser]{font-size:12px;padding-left:4px}
+  #practiceShelf [data-practice=dispenser] .lessonArt{width:31px}
+  #bookStory{padding:8px;margin-right:6px}
+  #bookStory svg{display:none}
+}
 </style>
 </head>
 <body>
@@ -1530,6 +1731,7 @@ body:not(.narrow,.learning) #rack button{font-size:.78em;line-height:1.18;paddin
 </header>
 <main id="room">
 <canvas id="table" aria-label="Beading worktable with a shelf of bead jars, pink sorting tray and pegboard"></canvas>
+<svg id="practicePath" aria-hidden="true" hidden><polyline/><polyline/><circle r="5"/></svg>
 <div id="cue" aria-hidden="true" hidden></div>
 <div id="jarTags" aria-hidden="true" hidden></div>
 <div id="studioToast" role="status" hidden></div>
@@ -1561,7 +1763,7 @@ body:not(.narrow,.learning) #rack button{font-size:.78em;line-height:1.18;paddin
 <button id="pan-down" title="Move down" aria-label="Move down"><s data-i="down"></s></button>
 <button id="pan-right" title="Move right" aria-label="Move right"><s data-i="right"></s></button>
 </div>
-<div id="boardView"><button id="size" aria-haspopup="dialog"></button><button id="zoom"></button></div>
+<div id="boardView"><button id="practiceReset" aria-label="Reset practice"><s data-i="redo"></s>Reset</button><button id="size" aria-haspopup="dialog"></button><button id="zoom"></button></div>
 <div id="edit">
 <button id="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><s data-i="undo"></s></button>
 <button id="redo" aria-label="Redo" title="Redo (Ctrl+Y)"><s data-i="redo"></s></button>
@@ -1574,9 +1776,9 @@ body:not(.narrow,.learning) #rack button{font-size:.78em;line-height:1.18;paddin
 <span id="number"></span><h2 id="name"></h2>
 <div id="sample"><button class="arrow" id="prev" aria-label="Previous pattern"><s data-i="left"></s></button><button id="browse"><canvas id="mini"></canvas><span id="window"></span></button><button class="arrow" id="next" aria-label="Next pattern"><s data-i="right"></s></button></div>
 <div id="numbers"><span id="progress"></span><span id="count"></span></div>
-<div id="bar"><div id="fill"></div></div><div id="needs"></div>
+<div id="bar"><div id="fill"></div></div><div id="needs"></div><div id="practiceNote"></div>
 </div>
-<section id="kit" class="paper"><strong>Tools</strong><div id="rack"></div></section>
+<section id="kit" class="paper"><strong>Tools</strong><div id="rack"></div><span id="practiceCaption"></span></section>
 <button id="fuse"><s data-i="iron"></s>Iron design</button>
 </aside>
 </div>
@@ -4395,6 +4597,10 @@ function view(item,win=false,graduated=false){
   // Keep the onscreen preview small. Only allocate the full 14 MP canvas
   // when a player actually saves a large design.
   thumb($('finished'),item.a,true,n>57?n*8:n>29?n*12:n*66)
+  if(graduated){
+    modal.insertAdjacentHTML('beforeend','<button id="morePractice">'+icon('book')+'Try another tool'+icon('right')+'</button>')
+    $('morePractice').onclick=openPracticeBook
+  }
   if(win&&!matchMedia('(prefers-reduced-motion: reduce)').matches)celebrate()
   $('png').onclick=()=>{
     if(n>57)return duoPNG({title:item.name,n,cells:item.a})
@@ -4492,7 +4698,7 @@ function updateLocator(){
   $('pan-down').disabled=row0+span===N
 }
 function moveWindow(width,x,z){
-  if(gesture||pour||won||ironing)return
+  if(gesture||pour||won||ironing||practiceDrill)return
   const left=clamp(Math.round(x),0,N-width),top=clamp(Math.round(z),0,N-width)
   if(width===span&&left===col0&&top===row0)return
   stopMotion()
@@ -4798,7 +5004,7 @@ const perlfuseActor=(()=>{
   state.voice??=true
   let host,raf=0,timer=0,pending=0,follow=0,voice=null,expression=null
   let nextBlink=performance.now()+1800,boardId,previousCount=0,previousCue='',lastSpoken=-Infinity
-  let previousHeat=0
+  let previousHeat=0,previousPracticeLine=''
   const reminders=new Map()
   function wrap(img,full=false){
     const el=document.createElement('span'),canvas=document.createElement('canvas')
@@ -4814,7 +5020,7 @@ const perlfuseActor=(()=>{
     if(!modal.open)return document.body.classList.contains('minimal')?null:hud
     const royal=$('royalView')
     if(royal&&!royal.hidden)return royal.querySelector('.performer')
-    return modal.querySelector('#portraitArt .performer,#cheer .performer,#chatScene .performer,#homeScene .performer,#storyLetter .performer')
+    return modal.querySelector('#portraitArt .performer,#cheer .performer,#chatScene .performer,#homeScene .performer,#storyLetter .performer,#practiceShelf .performer,#practiceWin .performer')
   }
   function schedule(){
     if(!raf)raf=requestAnimationFrame(t=>{raf=0;frame(t)})
@@ -4917,6 +5123,13 @@ const perlfuseActor=(()=>{
     const target=tip.target
     if(won||pour)return ''
     if(ironing)return hot.size>=.76*heatGoal?'close':'sweep'
+    if(practiceDrill){
+      if(target?.jar)return 'pink'
+      if(target?.bead)return 'pick'
+      if(target?.button==='undo')return 'undo'
+      if(target?.peg!=null&&tool==='pen')return 'draw'
+      return ''
+    }
     if(target?.tray)return 'pour'
     if(target?.jar)return inLesson()?'pink':'jar'
     if(target?.bead)return 'pick'
@@ -4932,7 +5145,9 @@ const perlfuseActor=(()=>{
     const added=!switched&&total>previousCount
     // Wait for a pause before nudging the player about the last few beads.
     // A continuous sweep should go straight to the celebration.
-    const changed=switched||previousCue!==key||(key==='close'&&hot.size!==previousHeat)
+    const practiceLine=practiceDrill?tip.text:''
+    const changed=switched||previousCue!==key||practiceLine!==previousPracticeLine||(key==='close'&&hot.size!==previousHeat)
+    previousPracticeLine=practiceLine
     previousHeat=ironing?hot.size:0
     if(switched){quiet();reminders.clear();expression=null;frame(now)}
     boardId=id;previousCount=total;previousCue=key
@@ -4951,7 +5166,7 @@ const perlfuseActor=(()=>{
     }
     if(!changed&&!explicit)return
     clearTimeout(pending)
-    if(!key){if(pour)react('spark',900);return}
+    if(!key){if(pour)react('spark',900);else if(practiceDrill&&!gesture)talk(1100);return}
     if(explicit){say(key);return}
     if(switched&&!inLesson()){schedule();return}
     if(!switched&&key==='ready'&&id>=0)react('wink',1150)
@@ -5000,7 +5215,8 @@ const perlfuseActor=(()=>{
 // Perlfuse uses the real shelf, tray, tools and ironing board. A practice run
 // never changes the player's board, history, current selection or save slot.
 let lessonReturn=null
-function startLesson(){
+function startLesson(){enterLesson(null)}
+function enterLesson(drill){
   if(gesture||pour||won||ironing||inLesson())return
   modal.close()
   lessonReturn={
@@ -5008,14 +5224,15 @@ function startLesson(){
     // Keep the actual tray objects, including the current tool load.
     loose,loadout,settling
   }
+  practiceDrill=drill
   load(lessonId)
   pop(740)
 }
 function leaveLesson(){
   if(!inLesson()||gesture||pour||won)return
   if(ironing)stage(false)
-  const back=lessonReturn
-  lessonReturn=null
+  const back=lessonReturn,drill=practiceDrill
+  practiceDrill=lessonReturn=null
   load(back.id)
   tool=back.tool
   loose=back.loose
@@ -5028,11 +5245,16 @@ function leaveLesson(){
   if(back.jar)takeJar(ensureJar(back.jar))
   mouse=parkedPointer()
   update()
+  if(drill){
+    if(drill.letter==null)openPracticeBook()
+    else openStory(drill.letter.index,drill.letter.original)
+  }
 }
 
 // A single recommendation drives both the speech bubble and the optional
 // highlight. Recompute from the board so Undo, changed tools and zoom work.
 function advice(placed,left){
+  if(practiceDrill)return practiceAdvice()
   const lesson=inLesson()
   const n=ironing?heatGoal:placed??a.filter((k,i)=>k&&!misplaced(i)).length
   // Loading another bead is still part of placing the rest of the heart.
@@ -5160,7 +5382,7 @@ function updateGuide(placed,left){
   if(label.textContent!==text)label.textContent=text
   $('leaveLesson').hidden=!lesson
   $('lessonLabel').hidden=!lesson
-  if(lesson)$('lessonLabel').textContent='Step '+currentTip.step+' / 5'
+  if(lesson)$('lessonLabel').textContent=practiceDrill?'Practice':'Step '+currentTip.step+' / 5'
   const swatch=currentTip.target?.jar
   $('step').classList.toggle('swatch',!!swatch&&id>=0)
   if(swatch)$('step').style.setProperty('--color',C[swatch])
@@ -5176,6 +5398,7 @@ function message(text,bad=false){
 function positionCue(){
   const cue=$('cue'),target=currentTip?.target
   cue.hidden=!(inLesson()||pointing)||!target||!!pour||won
+  showPracticePath(cue.hidden?null:target?.path)
   if(cue.hidden)return
   let pos,diameter
   if(target.jar){
@@ -5250,7 +5473,7 @@ function showMentor(){
   wake()
   const practice=inLesson(),canStart=!practice&&!ironing
   const step=advice()
-  const welcome=practice?'You’re making a tiny heart. I’ll mark the next spot for you.':
+  const welcome=practiceDrill?'Let’s practice '+practiceDrill.title+' together. You can reset this sample or exit at any time.':practice?'You’re making a tiny heart. I’ll mark the next spot for you.':
     ironing?'One last step! Let’s turn those loose beads into a keepsake.':
     'See the heart on my crown? Let’s make one for you! I’ll show you how to pour, place and fuse 11 pink beads.'
   const label=canStart?(state.learned?'Replay tutorial':'Start tutorial'):'Keep going'
@@ -5262,7 +5485,7 @@ function showMentor(){
     'Load up to ten of a tray color. Slide along a row or column, one peg at a time.',
     'Deliver all six Story gifts. In Free play and Bead Together, choose a color and draw without refilling.'
   ]
-  const list=Object.keys(toolList).slice(0,practice?4:6).map((k,i)=>'<div>'+toolArt(k)+'<span><b>'+(i+1)+'. '+toolList[k].label+'</b> '+how[i]+'</span></div>').join('')
+  const list=Object.keys(toolList).slice(0,practice&&!practiceDrill?4:6).map((k,i)=>'<div>'+toolArt(k)+'<span><b>'+(i+1)+'. '+toolList[k].label+'</b> '+how[i]+'</span></div>').join('')
   show(`<div id="guideDialog">
     <div id="character">
       <button id="portraitArt" title="See full character" aria-label="See full character" aria-controls="royalView">${icon('expand')}</button>
@@ -5275,6 +5498,7 @@ function showMentor(){
       <div id="lessonIntro">
         <p>${welcome}</p>
         <button id="startLesson" class="primary">${icon('heart')}${label}${icon('right')}</button>
+        ${canStart?'<button id="practiceBook">'+icon('book')+'<span><b>Practice book</b>Try a tool or placement mode</span>'+icon('right')+'</button>':''}
         <div id="nowTip">
           <strong>${icon('spark')} My tip</strong>
           <p>${step.detail}</p>
@@ -5309,6 +5533,7 @@ function showMentor(){
   $('portraitArt').onclick=showPrincess
   $('backToGuide').onclick=backToGuide
   if(canStart){
+    $('practiceBook').onclick=openPracticeBook
     thumb($('tryPortrait').querySelector('canvas'),projectMap(portraitId),true,174)
     $('tryPortrait').onclick=()=>{modal.close();load(portraitId);pop()}
   }
@@ -5991,6 +6216,28 @@ const letters=[
     reply:'I held the lantern up high. Our boat made it all the way to the bend! My sister has a surprise for you. Come sit with us on the dock.'
   }
 ]
+// Each letter offers just one optional lesson. Keep the invitation on replies
+// as well, so players can try a technique after making a gift in Easy mode.
+const letterTips=[
+  ['easy','y','Drag across the daisy in <b>Easy mode</b>. I’ll switch colors for you.'],
+  ['tweezers','r','Tap each berry peg with empty <b>Tweezers</b>. I’ll fetch a red bead from your tray.'],
+  ['row','g','In <b>Relaxed</b>, the <b>Row placer</b> stops at mint after three green beads on the lily pad.'],
+  ['pen','y','Load six yellow beads in the <b>Bead pen</b>. Turn a corner to light the lantern!'],
+  ['speed','y','In <b>Speed</b>, sweep your pen across Pip’s crown. It skips gaps and other colors.'],
+  ['threader','r','Slide the <b>Threader</b> along the boat’s bottom row. All nine red beads fit!'],
+  ['dispenser','p','Pick a jar and draw with your <b>Dispenser</b>. It refills itself and skips full pegs.']
+]
+function letterPractice(i){
+  const [kind,color,hint]=letterTips[i]
+  const art=kind==='easy'?icon('spark'):kind==='speed'?paceIcon('speed'):toolArt(kind)
+  return `<button id="storyPractice" data-kind="${kind}" style="--load:${C[color]}">
+    <span class="letterTool">${art}</span>
+    <span class="letterAdvice">
+      <span class="practiceHead">Perlfuse’s tip <span>${state.practiced?.[kind]?'Replay':'Practice'} ${icon('right')}</span></span>
+      ${hint}
+    </span>
+  </button>`
+}
 const landImage='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNTkwIj4KPHRpdGxlPlN1bnNldCBpbiB0aGUgUGVnYm9hcmQgS2luZ2RvbTwvdGl0bGU+CjxkZXNjPkEgcGF0aCB3aW5kcyBmcm9tIGEgbWVhZG93IHRvIGEgc3RyYXdiZXJyeSBiYWtlcnksIGEgcG9uZCB3aXRoIGZsb3dlcnMsIGEgbGlnaHRob3VzZSwgdGhlIHBhbGFjZSBhbmQgYSBsaXR0bGUgc2FpbGJvYXQgYXQgdGhlIGRvY2suPC9kZXNjPgo8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IiM4Y2Q2ZWUiLz48c3RvcCBvZmZzZXQ9Ii40NyIgc3RvcC1jb2xvcj0iI2ZmY2NjNSIvPjxzdG9wIG9mZnNldD0iLjgyIiBzdG9wLWNvbG9yPSIjZmZlMmE4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmN2M4Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjliNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmViYWMiIHN0b3Atb3BhY2l0eT0iLjY1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZlNWE1IiBzdG9wLW9wYWNpdHk9IjAiLz4KICA8L3JhZGlhbEdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0iaGlsbHMiIHgyPSIwIiB5Mj0iMSI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjODZkNmJmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzVlYmJhIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdyYXNzIiB4Mj0iLjI4IiB5Mj0iMSI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZWZmNTlkIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiNiOGU3OGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZWQzOWIiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0ic2xvcGUiIHgyPSIwIiB5Mj0iMSI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjN2JjY2EyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTdiNTk0Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InNlYSIgeDI9IjAiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IiM2YmQ4ZWIiLz48c3RvcCBvZmZzZXQ9Ii4zOSIgc3RvcC1jb2xvcj0iIzQ2YzllNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQyODlkNiIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJyaXZlciIgeDI9Ii4zIiB5Mj0iMSI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjYzVlZWU0Ii8+PHN0b3Agb2Zmc2V0PSIuMjciIHN0b3AtY29sb3I9IiM2YmQ0ZTIiLz48c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iIzU1Y2JlMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ4OWZkZCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJsaWxpZXMiIHgyPSIuMiIgeTI9IjEiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjlmYiIvPjxzdG9wIG9mZnNldD0iLjQ3IiBzdG9wLWNvbG9yPSIjZmZhNWNlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjM2Y2EzIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImNvbmUiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmOGRiOSIvPjxzdG9wIG9mZnNldD0iLjI3IiBzdG9wLWNvbG9yPSIjZmZiNmM1Ii8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNmZjYyOGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkNzQ0NzkiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0ic3VnYXIiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZTRjYiIvPjxzdG9wIG9mZnNldD0iLjI4IiBzdG9wLWNvbG9yPSIjZmZmZGVlIi8+PHN0b3Agb2Zmc2V0PSIuNjQiIHN0b3AtY29sb3I9IiNmZmYwZGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmMyYzMiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0id29vZCI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjYjY2NzU2Ii8+PHN0b3Agb2Zmc2V0PSIuMyIgc3RvcC1jb2xvcj0iI2VjOWI2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E3NTc0OSIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHBhdGggaWQ9InN0YXIiIGQ9Ik0wLTExQzEtMyAyLTIgOSAwUTEgMSAwIDExUS0xIDEtOSAwUS0xLTEgMC0xMVoiLz4KICA8ZyBpZD0iY2xvdWQiIGZpbGw9IiNmZmZjZGYiPgogICAgPHBhdGggZD0iTTAgMHExLTYgMTgtN3EwLTE1IDE3LTEyYTIzIDIzIDAgMCAxIDQ0IDFxMjAtNSAyMyAxMHEyMS0xIDI0IDh6Ii8+CiAgICA8cmVjdCB4PSIxNiIgeT0iNSIgd2lkdGg9IjU3IiBoZWlnaHQ9IjIuOCIgcng9IjEuNCIvPgogIDwvZz4KICA8cGF0aCBpZD0iYmlyZCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODE2OTg2IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNLTEwLTVRLTQtNiAwIDJRMy01IDExLTUiLz4KICA8ZyBpZD0id2F2ZSIgc3Ryb2tlPSIjZWZmZmY2IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPHBhdGggZD0iTTAgMHE3IDQgMTQgMHE3IDQgMTQgMCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExIDZoNSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIuNjUiLz4KICA8L2c+CiAgPGcgaWQ9InBpbmUiPgogICAgPGVsbGlwc2Ugcng9IjI0IiByeT0iNyIgZmlsbD0iIzM5OGU5MiIgb3BhY2l0eT0iLjMyIiBjeD0iNSIvPgogICAgPHBhdGggZD0iTS00IDF2LTI2aDhWMXEtNCAzLTggMCIgZmlsbD0iIzlkNTQ0YyIvPgogICAgPHBhdGggZmlsbD0iIzI0ODk3ZiIgZD0iTTAtNjJDLTktNjAtMjQtMjItMjEtMTVxMiA3IDIyIDd0MjAtOEMyMS0yOSA4LTYyIDAtNjIiLz4KICAgIDxwYXRoIGZpbGw9IiMzN2I3OTYiIGQ9Ik0wLTYyQy05LTYwLTI0LTIyLTIxLTE1cTYgNCAxOCAycTE1LTQgMTMtMjlRNS02MiAwLTYyIi8+CiAgICA8cGF0aCBmaWxsPSIjNzhkZWEzIiBkPSJNMC02MkMtNS02Mi0xNy0zOS0xOS0zMHExMiAzIDE4LTVxNi05IDQtMjVaIi8+CiAgICA8cGF0aCBzdHJva2U9IiNjY2YzYjQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNLTEwLTQwbDUtMTEiLz4KICA8L2c+CiAgPGcgaWQ9Im9hayI+CiAgICA8ZWxsaXBzZSByeD0iMzMiIHJ5PSI5IiBjeD0iNyIgZmlsbD0iIzM5OGU5MiIgb3BhY2l0eT0iLjMyIi8+CiAgICA8cGF0aCBkPSJNLTUgMGwxLTE5LTktNyAyLTQgOSA1aDVsMTEtOCAyIDQtMTEgMTBMNiAwUTAgNC01IDAiIGZpbGw9IiNhNDYxNDgiLz4KICAgIDxwYXRoIGQ9Ik0tMjgtMzZBMjcgMjcgMCAwIDEtMjAtNTVBMjMgMjMgMCAwIDEgMjItNTJBMjUgMjUgMCAwIDEgMzEtMzRDMzMtOC0zMC04LTI4LTM2IiBmaWxsPSIjMjQ4ZDg5Ii8+CiAgICA8cGF0aCBkPSJNLTI4LTM2QTI3IDI3IDAgMCAxLTIwLTU1QTIzIDIzIDAgMCAxIDIyLTUyQzMwLTI1LTI0LTEyLTI4LTM2IiBmaWxsPSIjNDVjOGEwIi8+CiAgICA8cGF0aCBkPSJNLTI2LTQ0TC0yMC01NVEtMTItNzUgOC02NUMyMy01NC0xMC0zMi0yNi00NCIgZmlsbD0iIzg3ZGY5YSIvPgogICAgPHBhdGggZD0iTS0xNi01NGw2LTZtNSAxNCAzLTMiIHN0cm9rZT0iI2Q2ZjdhYyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+CiAgPGcgaWQ9ImJ1c2giPgogICAgPGVsbGlwc2Ugcng9IjI0IiByeT0iNyIgY3k9Ii0xIiBmaWxsPSIjMzk4ZTkyIiBvcGFjaXR5PSIuMjciLz4KICAgIDxwYXRoIGZpbGw9IiMyYmEzODQiIGQ9Ik0tMjEtNVEtMjMtMTctMTItMTZRLTExLTMwIDQtMjZRMTUtMjUgMTMtMTRRMjctMTcgMjQtM1ExMCA0LTIxLTUiLz4KICAgIDxwYXRoIGZpbGw9IiM4Y2RlODMiIGQ9Ik0tMjEtNVEtMjMtMTctMTItMTZRLTExLTMwIDQtMjZRMTAtMjQgMTEtMjBRMTAtMTMtMi0xNFEtNC02LTIxLTUiLz4KICAgIDxjaXJjbGUgY3g9Ii02IiBjeT0iLTIwIiByPSIyLjgiIGZpbGw9IiNmZmY1OTciLz4KICAgIDxjaXJjbGUgY3g9IjkiIGN5PSItMTAiIHI9IjIuOCIgZmlsbD0iI2ZmZjU5NyIvPgogIDwvZz4KICA8ZyBpZD0iZmxvY2siPgogICAgPHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI1IDIpIHNjYWxlKC44MykiLz4KICAgIDx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwIC00KSBzY2FsZSgxLjIyKSIvPgogICAgPHVzZSBocmVmPSIjb2FrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMiAxMikgc2NhbGUoLjgzKSIvPgogICAgPHVzZSBocmVmPSIjYnVzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTcgMTEpIi8+CiAgPC9nPgogIDxnIGlkPSJibGFkZXMiIGZpbGw9IiM1NmJkODMiPgogICAgPHBhdGggZD0iTS0xMy05US00LTEwIDAgMFEtNiAyLTEzLTlNMS0xUTAtMTIgOC0xNFE5LTYgMS0xTTYgMVE5LTYgMTYtNVExMyAxIDYgMSIvPgogIDwvZz4KICA8ZyBpZD0ic3ByaW5rbGUiPgogICAgPGNpcmNsZSBmaWxsPSIjZmZmOWRmIiByPSI0LjUiLz4KICAgIDxjaXJjbGUgZmlsbD0iI2ZmZDQ0YiIgY3g9IjgiIGN5PSI0IiByPSIzLjciLz4KICAgIDxjaXJjbGUgZmlsbD0iI2ZmYTJhZSIgY3g9IjExIiBjeT0iLTUiIHI9IjQiLz4KICA8L2c+CiAgPGcgaWQ9ImRhaXN5Ij4KICAgIDxnIGZpbGw9IiNmZmZlZjMiIHN0cm9rZT0iI2Y0YWVhNyIgc3Ryb2tlLXdpZHRoPSIxLjEiPgogICAgICA8ZWxsaXBzZSBjeT0iLTEyIiByeT0iMTEiIHJ4PSI2LjgiLz4KICAgICAgPGVsbGlwc2UgY3k9Ii0xMiIgcnk9IjExIiByeD0iNi44IiB0cmFuc2Zvcm09InJvdGF0ZSg0NSkiLz4KICAgICAgPGVsbGlwc2UgY3k9Ii0xMiIgcnk9IjExIiByeD0iNi44IiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiLz4KICAgICAgPGVsbGlwc2UgY3k9Ii0xMiIgcnk9IjExIiByeD0iNi44IiB0cmFuc2Zvcm09InJvdGF0ZSgxMzUpIi8+CiAgICAgIDxlbGxpcHNlIGN5PSItMTIiIHJ5PSIxMSIgcng9IjYuOCIgdHJhbnNmb3JtPSJyb3RhdGUoMTgwKSIvPgogICAgICA8ZWxsaXBzZSBjeT0iLTEyIiByeT0iMTEiIHJ4PSI2LjgiIHRyYW5zZm9ybT0icm90YXRlKDIyNSkiLz4KICAgICAgPGVsbGlwc2UgY3k9Ii0xMiIgcnk9IjExIiByeD0iNi44IiB0cmFuc2Zvcm09InJvdGF0ZSgyNzApIi8+CiAgICAgIDxlbGxpcHNlIGN5PSItMTIiIHJ5PSIxMSIgcng9IjYuOCIgdHJhbnNmb3JtPSJyb3RhdGUoMzE1KSIvPgogICAgPC9nPgogICAgPGNpcmNsZSByPSIxMCIgZmlsbD0iI2ZmYmYzNyIgc3Ryb2tlPSIjZGY4NDU2IiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgPGNpcmNsZSByPSIzLjQiIGN4PSItMyIgY3k9Ii0zIiBmaWxsPSIjZmZmOWFmIi8+CiAgPC9nPgogIDxnIGlkPSJzcHJpZyI+CiAgICA8cGF0aCBkPSJNMSAzN1E3IDIxIDAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ5NjdhIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgIDxwYXRoIGQ9Ik0yIDM0US0xNiAyMS0yMiAyOVEtMTUgNDAgMiAzNE00IDI4UTE1IDMwIDIzIDE3UTkgMTIgNCAyOCIgZmlsbD0iIzI0OTY3YSIvPgogICAgPHVzZSBocmVmPSIjZGFpc3kiLz4KICA8L2c+CiAgPGcgaWQ9InBhZCI+CiAgICA8ZWxsaXBzZSBjeT0iNSIgcng9IjI5IiByeT0iMTAiIGZpbGw9IiMyNDhhYWQiLz4KICAgIDxwYXRoIGQ9Ik0wIDBsMjctM0EyOSAxMSAwIDEgMCAyOCAyWiIgZmlsbD0iIzc4ZDY4MSIgc3Ryb2tlPSIjMjc4YzgyIiBzdHJva2Utd2lkdGg9IjIuNCIvPgogICAgPHBhdGggZD0iTS0yMSAxUS0yMS03LTUtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzdmNjhiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICA8ZyBpZD0ibGlseSI+CiAgICA8dXNlIGhyZWY9IiNwYWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMSkgc2NhbGUoMS4xOCkiLz4KICAgIDxnIGZpbGw9InVybCgjbGlsaWVzKSIgc3Ryb2tlPSIjY2U1Njg2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICAgIDxwYXRoIGQ9Ik0wIDFxLTE1LTEzIDAtMzVRMTUtMTIgMCAxIi8+CiAgICAgIDxwYXRoIGQ9Ik0wIDFRLTE5IDAtMjAtMjRRMC0xOSAwIDFNMCAxUTE5IDAgMjAtMjRRMC0xOSAwIDEiLz4KICAgICAgPHBhdGggZD0iTTAgM1EtMTkgOC0yOC05US0zLTEyIDAgM00wIDNRMTkgOCAyOC05UTMtMTIgMCAzIi8+CiAgICAgIDxwYXRoIGQ9Ik0wIDVRLTExIDAgMC0xNlExMSAwIDAgNSIvPgogICAgPC9nPgogIDwvZz4KICA8cGF0aCBpZD0iaGVhcnQiIGQ9Ik0wIDEwQy0yNC02LTgtMTYgMC03QzgtMTYgMjQtNiAwIDEwIi8+CiAgPGcgaWQ9ImZsYWciPgogICAgPHBhdGggc3Ryb2tlPSIjYmY3NzVmIiBzdHJva2Utd2lkdGg9IjMuNSIgZD0iTTAgN3YtMzEiLz4KICAgIDxwYXRoIGQ9Ik0xLTI1cTEwIDQgMjQgMGwtNiA3IDUgNnEtOCA0LTIzIDBaIiBmaWxsPSIjZmM2Njg5IiBzdHJva2U9IiNhNDQzNmQiIHN0cm9rZS13aWR0aD0iMS45Ii8+CiAgICA8Y2lyY2xlIGN5PSItMjYiIHI9IjMuOSIgZmlsbD0iI2ZmZTQ3NyIgc3Ryb2tlPSIjY2Q3MDViIiBzdHJva2Utd2lkdGg9IjEuNyIvPgogIDwvZz4KICA8ZyBpZD0id2luZG93IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTS01IDBWLTExQTUgNSAwIDAgMSA1LTExVjBaIiBmaWxsPSIjYWY2NDkxIiBzdHJva2U9IiNhYzU3NzciLz4KICAgIDxwYXRoIGQ9Ik0tMi00di02YTIuMyAyLjMgMCAwIDEgNC42IDB2NiIgZmlsbD0iI2ZmZjhiMSIvPgogICAgPHBhdGggZD0iTS02IDBINiIgc3Ryb2tlPSIjZmZiYjgzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICA8ZyBpZD0idHVycmV0IiBzdHJva2U9IiNhZjU4NzQiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0tMTctNzlIMTdWLTVRMCAxLTE3LTVaIiBmaWxsPSJ1cmwoI3N1Z2FyKSIvPgogICAgPHBhdGggZD0iTS0yMC04MGg0MHY5UTAtNjMtMjAtNzF6IiBmaWxsPSIjZmZjYjczIi8+CiAgICA8cGF0aCBkPSJNLTIyLTgycTE5LTMyIDIyLTQ2UTUtMTA2IDIyLTgyUTAtNzQtMjItODJaIiBmaWxsPSJ1cmwoI2NvbmUpIi8+CiAgICA8cGF0aCBkPSJNLTExLTkyUS02LTk5LTQtMTA2IiBzdHJva2U9IiNmZmViZGMiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNLTE3LTMxUTAtMjUgMTctMzF2NlEwLTE5LTE3LTI1WiIgZmlsbD0iI2ZmYTdiMiIgc3Ryb2tlLXdpZHRoPSIxLjkiLz4KICAgIDxjaXJjbGUgcj0iNSIgY3k9Ii0xMjYiIGZpbGw9IiNmZmUyNmIiIHN0cm9rZT0iI2I4NWE2MCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dXNlIGhyZWY9IiN3aW5kb3ciIHk9Ii00MyIvPgogIDwvZz4KICA8ZyBpZD0icG9zdCIgc3Ryb2tlPSIjOTA1NDUzIiBzdHJva2Utd2lkdGg9IjIuNCI+CiAgICA8cGF0aCBkPSJNLTYtMjBINlYwcS02IDMtMTIgMHoiIGZpbGw9InVybCgjd29vZCkiLz4KICAgIDxlbGxpcHNlIGN5PSItMjAiIHJ4PSI2LjQiIHJ5PSIzLjgiIGZpbGw9IiNmZmU3YWMiLz4KICA8L2c+CiAgPGcgaWQ9InN0cmF3YmVycnkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiI+CiAgICA8cGF0aCBkPSJNMCAxN0MtNiAxNi0yNS01LTktMTFRMC0xNCA5LTExQzI1LTUgNiAxNiAwIDE3IiBmaWxsPSIjZmY1MDcxIiBzdHJva2U9IiNhMzQ3NTkiLz4KICAgIDxwYXRoIGQ9Ik0wLThRLTYtNS0xMi0xMEwtNS0xNFEtOC0xOC0zLTE5TDItMTRRNy0xOSAxMS0xNUw5LTEyTDE0LTExUTgtNiAwLTgiIGZpbGw9IiM3Y2Q1ODEiIHN0cm9rZT0iIzQyODc1ZCIvPgogICAgPHBhdGggZD0iTS03LTR2Mk0xLTJ2Mk0tMyA0djJNOC00djIiIHN0cm9rZT0iI2ZmZjU5NyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICA8cGF0aCBpZD0idHJhaWwiIGQ9Ik0zMiA1MDFDMTUxIDQzNC00NiAzNjIgMTE2IDMzMEMyMDQgMzE3IDIyOSAyNTYgMTE0IDIzMk0xODUgMjc3UTIwNSAyODUgMjQ1IDI3MkMzMjggMjQ2IDQxMiAyNzYgNDkyIDI1N1E1MzcgMjQ1IDU3MiAyNzBNMzc4IDI2NkM0NDUgMjIzIDMxOSAyMTUgMzY0IDE4Mk0xMjEgMzI5UTE5NyAzMzQgMTkyIDQwNEMxODUgNDgyIDI4MCA0NTAgMzIwIDQ3MVEzNjUgNDk3IDM5OCA0NzQiLz4KICA8bGluZWFyR3JhZGllbnQgaWQ9Im1vdXRoIiB4MT0iNDEzIiB4Mj0iNDY3IiB5MT0iMCIgeTI9IjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IndoaXRlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJibGFjayIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPG1hc2sgaWQ9InRpZGUiPgogICAgPHJlY3Qgd2lkdGg9IjcyMCIgaGVpZ2h0PSI1OTAiIGZpbGw9InVybCgjbW91dGgpIi8+CiAgPC9tYXNrPgo8L2RlZnM+Cgo8IS0tIFN1bnNldCwgc29mdCBoaWxscyBhbmQgYSBiaXJkIGluIGZsaWdodCAtLT4KPHBhdGggZD0iTTAgMEg3MjBWMjAwSDBaIiBmaWxsPSJ1cmwoI3NreSkiLz4KPGNpcmNsZSBjeD0iMjE3IiBjeT0iOTUiIHI9IjE1MCIgZmlsbD0idXJsKCNnbG93KSIvPgo8Y2lyY2xlIGN4PSIyMTciIGN5PSI5NSIgcj0iNTAiIGZpbGw9IiNmZmZkY2QiIHN0cm9rZT0iI2ZmZmJkZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxjaXJjbGUgY3g9IjIxNyIgY3k9Ijk1IiByPSI1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmYmUyIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii43NyIvPgo8dXNlIGhyZWY9IiNjbG91ZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQxIDU4KSBzY2FsZSgxLjIpIi8+Cjx1c2UgaHJlZj0iI2Nsb3VkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTggMTA0KSBzY2FsZSguNzYpIi8+Cjx1c2UgaHJlZj0iI2Nsb3VkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTggODYpIHNjYWxlKC41NCkiLz4KPHVzZSBocmVmPSIjY2xvdWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2NyAxMDApIHNjYWxlKC43MikiLz4KPHVzZSBocmVmPSIjY2xvdWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ5MiA2Nikgc2NhbGUoMS4xMikiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDU2IDU3KSBzY2FsZSguODQpIHJvdGF0ZSgtMTIpIi8+Cjx1c2UgaHJlZj0iI2JpcmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3NyA3NSkgc2NhbGUoLjYzKSByb3RhdGUoMTEpIi8+Cjx1c2UgaHJlZj0iI2JpcmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MCA1NSkgc2NhbGUoLjcpIHJvdGF0ZSgtMTIpIi8+CjxwYXRoIGQ9Ik0tMTAgMTEyUTU3IDg2IDExMyAxMTJUMjQ2IDEyNVEzMTggOTIgMzkwIDExOFE0MjkgOTcgNDc5IDExNFQ1NzEgMTAwVDcyNCAxMTJWMjAwSC0xMFoiIGZpbGw9IiNkNWEyYzEiLz4KPHBhdGggZD0iTS0xMCAxMzZRMTMgOTYgNjYgOTJRMTA2IDg4IDEzMCAxMjRRMTYxIDEwMSAyMDMgMTIyTDI0MyAxMzlMMzYwIDE3MEwzNzcgMTUwUTUwMyAxMTggNTI5IDEzNlE1OTcgMTEwIDYyNSAxMjRRNjkzIDY5IDcyOCAxMDdWMjAwSC0xMFoiIGZpbGw9IiNiOGI0ZDUiLz4KPHBhdGggZD0iTS0xMCAxNDVRNTMgMTI2IDk4IDEzN1ExNTEgMTE2IDIyOCAxNDhUMzk2IDE0MlE0NDAgMTE2IDQ5OCAxMzZRNTUxIDEwOCA1NzcgMTI5UTY1OCAxNTAgNzI1IDExMlYyMDlILTEwWiIgZmlsbD0idXJsKCNoaWxscykiLz4KPGcgZmlsbD0iI2ZmZmJlMSI+CiAgPHVzZSBocmVmPSIjc3RhciIgeD0iMTAxIiB5PSIzNSIvPgogIDx1c2UgaHJlZj0iI3N0YXIiIHg9IjI3OSIgeT0iMzYiLz4KICA8dXNlIGhyZWY9IiNzdGFyIiB4PSI2MjgiIHk9Ijc0Ii8+CiAgPHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjY0IDM5KSBzY2FsZSgxLjMpIi8+CiAgPGNpcmNsZSByPSIzIiBjeD0iMTEwIiBjeT0iMjAiLz48Y2lyY2xlIHI9IjMiIGN4PSIyNjciIGN5PSIyMiIvPjxjaXJjbGUgcj0iMyIgY3g9IjUwMSIgY3k9IjI5Ii8+CiAgPGNpcmNsZSByPSIzIiBjeD0iNDYwIiBjeT0iMjgiLz48Y2lyY2xlIHI9IjMuNSIgY3g9IjY0NCIgY3k9IjQ3Ii8+CjwvZz4KCjwhLS0gQSBjcmVzY2VudCBvZiBjb2FzdCB3aXRoIHRoZSBwb25kIGZlZCBieSBhIG5hcnJvdyByaXZlciAtLT4KPHBhdGggZD0iTTAgMTYwSDcyMFY1OTBIMFoiIGZpbGw9InVybCgjc2VhKSIvPgo8cGF0aCBkPSJNMCAxNTdROTQgMTE5IDE3NCAxNTJRMjA5IDE2NCAyNDcgMTUxUTMwMiAxMzIgMzQyIDE0OFE0MzUgMTI3IDQ5OSAxNTlRNTQ0IDE4OCA1OTUgMTc3VDcyOCAxNTJWMjU5UTY0MSAyNDMgNjc2IDI3MFE3MjQgMzIzIDU2NSAzMjFRNDg5IDMxOSA0NTMgMzYxTDM4NSAzODJMMjY1IDQxM1EzMDIgNDQ1IDM3MyA0MzVRNDE5IDQzNiA0MjUgNDczUTQzMSA1MTEgMzkyIDUzMlEzNDQgNTY0IDM5NiA2MDBILTRaIiBmaWxsPSIjNjVlM2RiIi8+CjxwYXRoIGQ9Ik0wIDE1N1E5NCAxMTkgMTc0IDE1MlEyMDkgMTY0IDI0NyAxNTFRMzAyIDEzMiAzNDIgMTQ4UTQzNSAxMjcgNDk5IDE1OVE1NDQgMTg4IDU5NSAxNzdUNzI4IDE1MlYyNTBRNjQ4IDIzMSA2NzAgMjcwUTcxMCAzMTMgNTY1IDMxMlE0NzcgMzE2IDQ0NCAzNTZMMzg1IDM3NEwyNjUgNDEzUTMwMiA0NDMgMzc0IDQzMFE0MDEgNDMwIDQxNiA0NjZRNDMwIDQ5OCAzODIgNTI4UTMzMiA1NjEgMzgyIDYwMEgtNFoiIGZpbGw9IiNmOWNjOGMiIHN0cm9rZT0iI2ZmZmFkMyIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0wIDE1N1E5NCAxMTkgMTc0IDE1MlEyMDkgMTY0IDI0NyAxNTFRMzAyIDEzMiAzNDIgMTQ4UTQzNSAxMjcgNDk5IDE1OVE1NDQgMTg4IDU5NSAxNzdUNzI4IDE1MlYyMjdRNjI0IDIxNiA2NTIgMjcxUTY3NSAzMDAgNTYzIDI5NVE0NzcgMzAwIDQzMyAzNDVMMzgwIDM3MEwyNzEgNDAxUTI4NiA0NDYgMzcxIDQ1NFE0MjggNDY3IDM2NiA1MTJRMzEwIDU1OSAzNTQgNjAwSC00WiIgZmlsbD0idXJsKCNncmFzcykiLz4KPHBhdGggZD0iTTI1OCAxNDZDMzIxIDE2NCAxNzcgMTg1IDI2MCAyMTJTMzc0IDIxOSAzNTQgMjcxUTM0MCAzMDYgMzg1IDMxOEM0NDIgMzMxIDQyNCAzOTEgNDk0IDM2M0w0OTIgNDIwUTQ1NSAzOTcgMzg1IDQxNkMzNDEgNDU0IDIwNCA0MjggMjA2IDM3NlEyMDUgMzMyIDI2NCAzMThRMjk4IDMxMSAzMDEgMjY3QzMwNyAyMzcgMjI0IDI0NyAyMTcgMjA3UTIxMiAxODcgMjQ3IDE3MlEyODUgMTU0IDI0MyAxNTEiIHN0cm9rZT0iI2FkZjVlYiIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJ1cmwoI3JpdmVyKSIgbWFzaz0idXJsKCN0aWRlKSIvPgo8cGF0aCBkPSJNMjI4IDM3N1EyMTggMzUyIDI4MCAzMjhNMjk1IDQzM1EyNTggNDMwIDI0MCA0MTNNMzg2IDMzOFE0MTIgMzQ1IDQxNCAzNTVNMjM1IDE5OVEyNTMgMTgyIDI2NCAxODIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NhZmFmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTAgMTYxUTExOCAxMzMgMjAxIDE4MVExMTcgMTY4IDg3IDIwN1E0OCAyMjUgMCAyMTRNMjgyIDE3M1EzOTUgMTA4IDUwNSAxNzZRNDA0IDE0OSAzNzYgMTg5Wk00MjUgMjQ1UTU0MCAxODAgNTYwIDIxOFE0NzUgMjA0IDQyNSAyNDUiIGZpbGw9IiNmYWYyOTciLz4KPHBhdGggZD0iTTAgMjI1cTMwIDE0IDc5IDBxLTI5IDM1LTc5IDIxTTEyOSAzMTFRMTg5IDI2NCAyNDUgMjg2UTE3MiAyNzkgMTI5IDMxMU0wIDQ3OFE4OCA1MjggMTgyIDQ1MFEyODYgNDE2IDM0NCA0ODdRMjI1IDQ0NiAxOTcgNTMwUTE0OCA1OTkgMCA1NThaIiBmaWxsPSIjYTRlMTdmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHVzZSBocmVmPSIjdHJhaWwiIHN0cm9rZT0iI2U0YWQ3MiIgc3Ryb2tlLXdpZHRoPSIyOSIvPgogIDx1c2UgaHJlZj0iI3RyYWlsIiBzdHJva2U9IiNmZmRmOWUiIHN0cm9rZS13aWR0aD0iMjMiLz4KICA8dXNlIGhyZWY9IiN0cmFpbCIgc3Ryb2tlPSIjZmZmNmJhIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQgMTMiLz4KPC9nPgoKPCEtLSBQaW5lIGdyb3ZlcyBvbiB0aGUgaGlsbHNpZGUgLS0+Cjx1c2UgaHJlZj0iI2Zsb2NrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNSAxNTkpIHNjYWxlKC44MSkiLz4KPHVzZSBocmVmPSIjZmxvY2siIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4NSAxNzApIHNjYWxlKC41MikiLz4KPHVzZSBocmVmPSIjYnVzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUwIDE3Nikgc2NhbGUoLjUyKSIvPgo8dXNlIGhyZWY9IiNmbG9jayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzA1IDE3OSkgc2NhbGUoLjYpIi8+Cjx1c2UgaHJlZj0iI2Zsb2NrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OTQgMTgxKSBzY2FsZSguNzYpIi8+Cjx1c2UgaHJlZj0iI2Zsb2NrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NjYgMTY2KSBzY2FsZSguNjQpIi8+Cjx1c2UgaHJlZj0iI2Zsb2NrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MTIgMTg0KSBzY2FsZSguOSkiLz4KPHVzZSBocmVmPSIjb2FrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOCAyMDQpIi8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggMjM5KSIvPgo8dXNlIGhyZWY9IiNidXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNiAyNTkpIHNjYWxlKDEuMykiLz4KPHVzZSBocmVmPSIjZmxvY2siIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2NyAyMzApIHNjYWxlKC43OCkiLz4KPHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjc2IDIxOCkiLz4KPHVzZSBocmVmPSIjb2FrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MTAgMjMwKSIvPgo8dXNlIGhyZWY9IiNidXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MjAgMjQ2KSBzY2FsZSgxLjQpIi8+Cjx1c2UgaHJlZj0iI2J1c2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzOSAyMzApIHNjYWxlKDEuMykiLz4KPHVzZSBocmVmPSIjYnVzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI3IDIwNSkgc2NhbGUoLjk0KSIvPgo8dXNlIGhyZWY9IiNzcHJpbmtsZSIgeD0iNDA2IiB5PSIyMzQiLz4KPHVzZSBocmVmPSIjc3ByaW5rbGUiIHg9IjUyNiIgeT0iMTk4Ii8+Cjx1c2UgaHJlZj0iI3Nwcmlua2xlIiB4PSIzMDkiIHk9IjIxNiIvPgo8dXNlIGhyZWY9IiNzcHJpbmtsZSIgeD0iMjQxIiB5PSIyNTMiLz4KPHVzZSBocmVmPSIjYmxhZGVzIiB4PSIzNDQiIHk9IjIzMiIvPgo8dXNlIGhyZWY9IiNibGFkZXMiIHg9IjI2NyIgeT0iMzE0Ii8+Cjx1c2UgaHJlZj0iI3Nwcmlua2xlIiB4PSIyMTQiIHk9IjMwNiIvPgo8dXNlIGhyZWY9IiNzcHJpbmtsZSIgeD0iNzIiIHk9IjI5OSIvPgo8dXNlIGhyZWY9IiNvYWsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5IDMxNCkgc2NhbGUoLjkpIi8+Cjx1c2UgaHJlZj0iI2J1c2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQyIDMzNSkiLz4KPHVzZSBocmVmPSIjYnVzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM3IDI4Nykgc2NhbGUoLjkpIi8+Cjx1c2UgaHJlZj0iI2Zsb2NrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTggMzg0KSBzY2FsZSguNjkpIi8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExIDM4NSkgc2NhbGUoLjk0KSIvPgo8dXNlIGhyZWY9IiNidXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNSA0MDQpIi8+Cjx1c2UgaHJlZj0iI2J1c2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1OSAzMDYpIHNjYWxlKDEuMikiLz4KPHVzZSBocmVmPSIjYnVzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAyIDI5MykiLz4KPHVzZSBocmVmPSIjYnVzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzk0IDMxNikgc2NhbGUoLjgpIi8+Cgo8IS0tIFRoZSBwYWxhY2Ugb2YgUGVybGZ1c2UgLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2MiAxOTEpIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogIDxlbGxpcHNlIGN5PSIxIiByeD0iNjQiIHJ5PSIxMyIgZmlsbD0iIzVkYTg5NiIgb3BhY2l0eT0iLjQiLz4KICA8dXNlIGhyZWY9IiN0dXJyZXQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yOSAtMjQpIHNjYWxlKC43NCkiLz4KICA8dXNlIGhyZWY9IiN0dXJyZXQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5IC0yNCkgc2NhbGUoLjc0KSIvPgogIDx1c2UgaHJlZj0iI2ZsYWciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTEzOSkgc2NhbGUoLjkyKSIvPgogIDx1c2UgaHJlZj0iI3R1cnJldCIgdHJhbnNmb3JtPSJzY2FsZSgxLjE0KSIvPgogIDxwYXRoIGQ9Ik0tNDUtMTNWLTU2TC0yNi02NUwwLTg1TDI0LTY1TDQ1LTU2Vi0xM1oiIGZpbGw9IiNmZmYzZDciIHN0cm9rZT0iI2JlNjE3OCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTS00My01NUwtMzYtNzJMLTEtOThMMzctNzNMNDMtNTVMMC04M1oiIGZpbGw9InVybCgjY29uZSkiIHN0cm9rZT0iI2FmNDk3OCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeT0iLTY0IiByPSIxMSIgZmlsbD0iI2ZmZGM1YiIgc3Ryb2tlPSIjYzc2MzU5IiBzdHJva2Utd2lkdGg9IjIuMyIvPgogIDx1c2UgaHJlZj0iI2hlYXJ0IiBmaWxsPSIjZWM1MjdlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC02NCkgc2NhbGUoLjU1KSIvPgogIDxwYXRoIGZpbGw9IiNmZmQxYzciIHN0cm9rZT0iI2JjNTc3NCIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNLTU4IDB2LTQ4aDExdjhoMTR2LThoMTF2OEgtN3YtOEg3djhoMTV2LThoMTF2OGgxNHYtOGgxMVYwWiIvPgogIDxwYXRoIGZpbGw9IiNmZmY5ZGMiIGQ9Ik0tNDgtMzRINDhWLTRILTQ4WiIvPgogIDxwYXRoIGQ9Ik0tMTQgMVYtMTVDLTE0LTM4IDE0LTM4IDE0LTE1VjFaIiBmaWxsPSIjOGI1MjcyIiBzdHJva2U9IiNmYjk4NmYiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGQ9Ik0tOCAxVi0xM1EwLTIyIDgtMTNWMSIgZmlsbD0iIzcwNDk2OSIvPgogIDx1c2UgaHJlZj0iI3R1cnJldCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQ3IDcpIHNjYWxlKC43NykiLz4KICA8dXNlIGhyZWY9IiN0dXJyZXQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3IDcpIHNjYWxlKC43NykiLz4KICA8cGF0aCBkPSJNLTE0IDFIMTRMMjEgOUgtMjFaIiBmaWxsPSIjZmZlNGI5IiBzdHJva2U9IiNkODkxNzUiIHN0cm9rZS13aWR0aD0iMS45Ii8+CjwvZz4KPHVzZSBocmVmPSIjYnVzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAzIDIwMCkgc2NhbGUoLjcpIi8+Cjx1c2UgaHJlZj0iI2J1c2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxOCAyMDUpIHNjYWxlKC43KSIvPgo8dXNlIGhyZWY9IiNzcHJpbmtsZSIgeD0iMzMzIiB5PSIxOTkiLz4KPHVzZSBocmVmPSIjc3ByaW5rbGUiIHg9IjM5NCIgeT0iMTk5Ii8+Cgo8IS0tIFN0cmF3YmVycnktdG9wcGVkIHBhdGlzc2VyaWUgLS0+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMSAyNDEpIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlPSIjYWE1MjYzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8ZWxsaXBzZSBjeT0iMiIgcng9IjY0IiByeT0iMTQiIGZpbGw9IiM0OTllODgiIHN0cm9rZT0ibm9uZSIgb3BhY2l0eT0iLjUiLz4KICA8cGF0aCBkPSJNMjQtNjJWLTk5SDQwVi01NCIgZmlsbD0iI2RjODI2OCIvPgogIDxwYXRoIGQ9Ik0yMS0xMDBINDNWLTk0SDIxWiIgZmlsbD0iI2ZmZGRhYiIvPgogIDxwYXRoIGQ9Ik0zMS0xMTBxLTUtOSAzLTEzdDMtMTQiIHN0cm9rZT0iI2ZmZmJkZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNLTUyLTVWLTYwSDUyVi01UTAgNS01Mi01WiIgZmlsbD0iI2ZmZTZiNiIvPgogIDxwYXRoIGQ9Ik0tNTYtNTlDLTQ4LTEwOCA0Ni0xMDkgNTYtNTlaIiBmaWxsPSIjZjA5NDYzIi8+CiAgPHBhdGggZD0iTS01MS03MlEtMTctMTIwIDM0LTg4QzQ1LTgxIDQ0LTcwIDMzLTcyUTI3LTc0IDIxLTY5UTEyLTYwIDUtNzBRMi03NS0xMy03MFEtMjMtNjYtMzAtNzRRLTM3LTcyLTUxLTcyIiBmaWxsPSIjZmZmOWRjIiBzdHJva2Utd2lkdGg9IjIuNCIvPgogIDx1c2UgaHJlZj0iI3N0cmF3YmVycnkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC04IC05OSkgc2NhbGUoMS4yNSkgcm90YXRlKC0xNSkiLz4KICA8cGF0aCBkPSJNLTEzLTFWLTI1QTEzIDEzIDAgMCAxIDEzLTI1Vi0xWiIgZmlsbD0iIzRiOTY5YSIvPgogIDxwYXRoIGQ9Ik0tOC0xOXYtNmE4IDggMCAwIDEgMTYgMHY2eiIgZmlsbD0iI2ZmZjdiZSIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTS00My0zNGgyMHYyM2gtMjB6bTY2IDBoMjB2MjNIMjN6IiBmaWxsPSIjZmZlNjczIiBzdHJva2Utd2lkdGg9IjIuOCIvPgogIDxwYXRoIGQ9Ik0tMzQtMzR2MjNtNjUtMjN2MjNtLTczLTEyaDE5bTQ2IDBoMjAiIHN0cm9rZS13aWR0aD0iMi40Ii8+CiAgPGNpcmNsZSByPSIyLjkiIGN4PSI2IiBjeT0iLTEwIiBmaWxsPSIjZmZkYTZlIiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJNLTU1LTY2SDU1TDYxLTQ3UTYwLTM4IDUxLTM4UTQ0LTM4IDQyLTQ1UTMxLTMxIDIxLTQ1UTEyLTMwIDAtNDRRLTEwLTMwLTIxLTQ1US0zMi0zMS00Mi00NVEtNTctMzAtNjItNDdaIiBmaWxsPSIjZmY3MTkxIi8+CiAgPHBhdGggZD0iTS00Ny02NGgxMmwtNCAxOXEtOSA5LTEzIDB6TS0xNy02NEgtNFYtNDRxLTcgNy0xNSAwek0xNS02NEgyN0wyOS00NXEtNiA3LTEyIDF6TTQ0LTY0SDUzbDUgMTdxLTMgOC0xMSAzeiIgZmlsbD0iI2ZmZmFmMSIgc3Ryb2tlPSJub25lIi8+CjwvZz4KPHVzZSBocmVmPSIjYnVzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQgMjQ1KSBzY2FsZSguNjQpIi8+Cjx1c2UgaHJlZj0iI2J1c2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MyAyNTApIHNjYWxlKC41NCkiLz4KCjwhLS0gV29vZGVuIGFyY2ggYnJpZGdlIG92ZXIgdGhlIHN0cmVhbSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzI0IDI2MikiIHN0cm9rZT0iI2EyNWE0ZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogIDxwYXRoIGQ9Ik0tNDItNVEwLTI1IDQyLTVWMjVRMCAxMC00MiAyNVoiIGZpbGw9IiNiMjZjNTQiLz4KICA8cGF0aCBkPSJNLTQyLThRMC0yOSA0Mi04VjE2UTAtNS00MiAxNloiIGZpbGw9IiNmZmJlNzYiLz4KICA8cGF0aCBkPSJNLTI4LTEyVjltMTQtMjRWNU0wLTE2VjRNMTQtMTZWNU0yOC0xM1Y5IiBzdHJva2Utd2lkdGg9IjIuMyIvPgogIDx1c2UgaHJlZj0iI3Bvc3QiIHg9Ii00MCIgeT0iMSIvPgogIDx1c2UgaHJlZj0iI3Bvc3QiIHg9IjQwIiB5PSIxIi8+CiAgPHVzZSBocmVmPSIjcG9zdCIgeD0iLTQwIiB5PSIyNyIvPgogIDx1c2UgaHJlZj0iI3Bvc3QiIHg9IjQwIiB5PSIyNyIvPgogIDxwYXRoIGQ9Ik0tMzkgN1EwLTEwIDM5IDciIHN0cm9rZS13aWR0aD0iOCIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0tMzkgNlEwLTExIDM5IDYiIHN0cm9rZT0iI2ZmYzU3OSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+CjwvZz4KCjwhLS0gVGhlIGxhbnRlcm4ga2VlcGVy4oCZcyBsaWdodGhvdXNlIC0tPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NzIgMjcwKSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2U9IiNhMTUxNmEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgPGVsbGlwc2UgY3g9Ii0xIiBjeT0iMiIgcng9IjQzIiByeT0iMTEiIGZpbGw9IiM0NDk0ODQiIG9wYWNpdHk9Ii40MiIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTS0yNCAwTC0xNS05MkgxNUwyNCAwUTEgMTAtMjQgMFoiIGZpbGw9InVybCgjc3VnYXIpIi8+CiAgPHBhdGggZD0iTS0xOS02MUwxNS04NEwxOC02NUwtMjEtNDBaIE0tMjItMTlMMjAtNDZMMjItMjZMLTEwIDRMLTI0IDBaIiBmaWxsPSIjZmY2NjY5IiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJNLTE4LTg1Vi0xMTVIMThWLTg1IiBmaWxsPSIjZmVkNzZkIi8+CiAgPHBhdGggZD0iTS05LTExNXYyM20xOC0yM3YyMyIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3k9Ii0xMDMiIHI9IjM3IiBmaWxsPSJ1cmwoI2dsb3cpIiBzdHJva2U9Im5vbmUiLz4KICA8dXNlIGhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0xMDMpIHNjYWxlKDEuMikiIGZpbGw9IiNmZmZkZTciIHN0cm9rZT0ibm9uZSIvPgogIDxwYXRoIGZpbGw9IiNmZjY0ODQiIGQ9Ik0tMjMtMTE1cTQtMTIgMjMtMTdxMTggNSAyMyAxN3oiLz4KICA8Y2lyY2xlIHI9IjQuMyIgY3k9Ii0xMzMiIGZpbGw9IiNmZmNmNWUiLz4KICA8cGF0aCBkPSJNLTIzLTkySDIzVi04M0gtMjNaIiBmaWxsPSIjZmZiMzcwIi8+CiAgPHBhdGggZD0iTS03IDN2LTEzYTcgNyAwIDAgMSAxNCAwVjNaIiBmaWxsPSIjNmQ0Yjc2Ii8+CiAgPHVzZSBocmVmPSIjd2luZG93IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC00MSkgc2NhbGUoLjg4KSIvPgogIDxnIHN0cm9rZT0iI2ZmZjY5ZCIgc3Ryb2tlLXdpZHRoPSI1Ij4KICAgIDxwYXRoIGQ9Ik0tMzAtMTA1bC0xMy00bTE1LTUtNi03bTQgMjQtMTIgNE0zMC0xMDVsMTMtNG0tMTUtNSA2LTdtLTQgMjQgMTIgNCIvPgogIDwvZz4KPC9nPgo8dXNlIGhyZWY9IiNzcHJpbmtsZSIgeD0iNTQ0IiB5PSIyNzMiLz4KPHVzZSBocmVmPSIjc3ByaW5rbGUiIHg9IjQwMCIgeT0iMjg4Ii8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyNiAyODgpIHNjYWxlKC43NCkiLz4KPHVzZSBocmVmPSIjYnVzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTM1IDI5Mikgc2NhbGUoLjgpIi8+Cjx1c2UgaHJlZj0iI2JsYWRlcyIgeD0iNDI2IiB5PSIzMDUiLz4KCjwhLS0gUGluayB3YXRlciBsaWxpZXMgZmxvYXQgZG93bnN0cmVhbSAtLT4KPGc+CiAgPHVzZSBocmVmPSIjcGFkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDIgMzg5KSBzY2FsZSguNjUpIHJvdGF0ZSgtMTQpIi8+CiAgPHVzZSBocmVmPSIjcGFkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDAgMzI0KSBzY2FsZSguNTgpIHJvdGF0ZSgxNykiLz4KICA8dXNlIGhyZWY9IiNwYWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5NSAzOTIpIHNjYWxlKC0uODUgLjgpIi8+CiAgPHVzZSBocmVmPSIjbGlseSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU4IDM1Mykgc2NhbGUoLjk0KSIvPgogIDx1c2UgaHJlZj0iI2xpbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2MyAzNTgpIHNjYWxlKC43KSIvPgogIDx1c2UgaHJlZj0iI2xpbHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM3MyAzOTkpIHNjYWxlKDEuMDQpIi8+CiAgPHVzZSBocmVmPSIjd2F2ZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjk0IDMwOCkgc2NhbGUoLjgpIi8+CiAgPHVzZSBocmVmPSIjd2F2ZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzgzIDM2Nykgc2NhbGUoLjYpIi8+CiAgPHVzZSBocmVmPSIjd2F2ZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjY3IDQxMCkgc2NhbGUoLjQ4KSIvPgo8L2c+CjxnIGZpbGw9IiNmZmZkZWMiPgogIDx1c2UgaHJlZj0iI3N0YXIiIHg9IjMyNSIgeT0iMzI1Ii8+CiAgPHVzZSBocmVmPSIjc3RhciIgeD0iMjQ5IiB5PSIzNzUiLz4KICA8dXNlIGhyZWY9IiNzdGFyIiB4PSI0MDQiIHk9IjQwMyIvPgogIDx1c2UgaHJlZj0iI3N0YXIiIHg9IjI3NyIgeT0iMjEwIi8+CiAgPHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDU1IDM5MSkgc2NhbGUoLjgpIi8+CjwvZz4KCjwhLS0gQSBnYXJkZW4gb2Ygd2lsZCBkYWlzaWVzIC0tPgo8dXNlIGhyZWY9IiNmbG9jayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0NjcpIHNjYWxlKDEuMTYpIi8+Cjx1c2UgaHJlZj0iI2JsYWRlcyIgeD0iMTEyIiB5PSI1MDUiLz4KPHVzZSBocmVmPSIjYmxhZGVzIiB4PSIxMjkiIHk9IjM1OSIvPgo8dXNlIGhyZWY9IiNzcHJpbmtsZSIgeD0iNDAiIHk9IjM4OSIvPgo8dXNlIGhyZWY9IiNzcHJpbmtsZSIgeD0iMTM1IiB5PSI0NjkiLz4KPHVzZSBocmVmPSIjc3ByaW5rbGUiIHg9IjIyMSIgeT0iNDM0Ii8+Cjx1c2UgaHJlZj0iI3Nwcmlua2xlIiB4PSI4MyIgeT0iNTExIi8+Cjx1c2UgaHJlZj0iI3NwcmlnIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDAgNDA1KSByb3RhdGUoLTIyKSBzY2FsZSguNzcpIi8+Cjx1c2UgaHJlZj0iI3NwcmlnIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTMgNDUwKSByb3RhdGUoMTgpIHNjYWxlKC44MykiLz4KPHVzZSBocmVmPSIjc3ByaWciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NSA0MDMpIHJvdGF0ZSgxMikgc2NhbGUoMS4xOCkiLz4KPHVzZSBocmVmPSIjc3ByaWciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQyIDUyMikgcm90YXRlKC0xOCkgc2NhbGUoLjY3KSIvPgo8dXNlIGhyZWY9IiNzcHJpZyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTk1IDQ3NSkgcm90YXRlKDE4KSBzY2FsZSguNjUpIi8+Cjx1c2UgaHJlZj0iI3NwcmlnIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MyA1MzcpIHJvdGF0ZSgxOSkgc2NhbGUoLjcyKSIvPgo8dXNlIGhyZWY9IiNzcHJpZyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQyIDQ5NSkgcm90YXRlKC02KSBzY2FsZSguNDQpIi8+Cjx1c2UgaHJlZj0iI3NwcmlnIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDMgMjY4KSByb3RhdGUoLTgpIHNjYWxlKC40NSkiLz4KPHVzZSBocmVmPSIjc3ByaW5rbGUiIHg9IjMwNiIgeT0iNDk1Ii8+Cjx1c2UgaHJlZj0iI3Nwcmlua2xlIiB4PSI5NyIgeT0iMzgwIi8+Cjx1c2UgaHJlZj0iI29hayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU5IDU1OSkgc2NhbGUoLjk3KSIvPgo8dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODkgNTcxKSBzY2FsZSgxLjE0KSIvPgo8dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTEgNTg1KSBzY2FsZSguOTcpIi8+Cjx1c2UgaHJlZj0iI2J1c2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyMiA1NjUpIHNjYWxlKC44NCkiLz4KPHVzZSBocmVmPSIjZmxvY2siIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMyA2MDEpIHNjYWxlKDEuMTkpIi8+Cjx1c2UgaHJlZj0iI2Zsb2NrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTcgNjA1KSBzY2FsZSgxLjA0KSIvPgo8dXNlIGhyZWY9IiNidXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzMgNjA1KSBzY2FsZSgxLjQ5KSIvPgo8dXNlIGhyZWY9IiNidXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NyA1ODUpIHNjYWxlKDEuMikiLz4KPHVzZSBocmVmPSIjYnVzaCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzA5IDU5NSkgc2NhbGUoMS4xKSIvPgo8dXNlIGhyZWY9IiNkYWlzeSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjYgNTczKSBzY2FsZSguNjUpIi8+Cjx1c2UgaHJlZj0iI2RhaXN5IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDIgNTQ5KSBzY2FsZSguNDgpIi8+Cjx1c2UgaHJlZj0iI3Nwcmlua2xlIiB4PSIxMzAiIHk9IjU3MSIvPgo8dXNlIGhyZWY9IiNzcHJpbmtsZSIgeD0iMjM2IiB5PSI1NzMiLz4KCjwhLS0gSGFyYm9yIGFuZCB0aGUgTW9vbiBCb2F0IC0tPgo8ZyBvcGFjaXR5PSIuNjkiPgogIDx1c2UgaHJlZj0iI3dhdmUiIHg9IjU0OCIgeT0iMzI5Ii8+CiAgPHVzZSBocmVmPSIjd2F2ZSIgeD0iNjU3IiB5PSIzNDkiLz4KICA8dXNlIGhyZWY9IiN3YXZlIiB4PSI0ODMiIHk9IjM2OSIvPgogIDx1c2UgaHJlZj0iI3dhdmUiIHg9IjQyNCIgeT0iNDI1Ii8+CiAgPHVzZSBocmVmPSIjd2F2ZSIgeD0iNjk5IiB5PSI0MjAiLz4KICA8dXNlIGhyZWY9IiN3YXZlIiB4PSI0ODciIHk9IjU1MCIvPgogIDx1c2UgaHJlZj0iI3dhdmUiIHg9IjYyMSIgeT0iNTMyIi8+CiAgPHVzZSBocmVmPSIjd2F2ZSIgeD0iNTczIiB5PSI1NjUiLz4KICA8dXNlIGhyZWY9IiN3YXZlIiB4PSI2OTMiIHk9IjQ3NyIvPgogIDx1c2UgaHJlZj0iI3dhdmUiIHg9IjM3MCIgeT0iNTUyIi8+CjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2U9IiNjOWZmZmYiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iLjQ3Ij4KICA8cGF0aCBkPSJNNTk5IDMzOGgyM20tNzYgMzFoMTFtLTM3LTloMjBtLTk2IDUxaDMxbTIwMi0yMGgxNG0tMjg3IDE3OWgxMm0tNDUgMTFoMzdtMTEyLTE1M2gyMG0xMTEgNzloMjhtLTE0NSAxM2gxOG0xNTEtNmg5bTUwIDI1aC0yNG0tODIgMjhoLTMxbS0xMzQtMTloN200LTIxaDM1Ii8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAxIDQ3MikiIHN0cm9rZT0iIzk3NTM1NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cGF0aCBkPSJNLTE0LTEwSDExM1YyOUgtMTRaIiBmaWxsPSIjYzQ2YjRkIi8+CiAgPHBhdGggZD0iTS0xOS0xNUgxMTNWMTlILTE5WiIgZmlsbD0iI2ZmYzg3ZCIvPgogIDxwYXRoIGQ9Ik0tMTAtMTJIMTA4TS0xMCA4SDEwOCIgc3Ryb2tlPSIjZmZlMzk4Ii8+CiAgPHBhdGggZD0iTS0yLTE1VjE5TTE3LTE1VjE5TTM2LTE1VjE5TTU1LTE1VjE5TTc0LTE1VjE5TTkzLTE1VjE5IiBzdHJva2U9IiNjNTc3NWEiLz4KICA8dXNlIGhyZWY9IiNwb3N0IiB4PSIxOCIgeT0iLTQiLz4KICA8dXNlIGhyZWY9IiNwb3N0IiB4PSI5NiIgeT0iLTQiLz4KICA8dXNlIGhyZWY9IiNwb3N0IiB4PSIxOCIgeT0iMzMiLz4KICA8dXNlIGhyZWY9IiNwb3N0IiB4PSI5NiIgeT0iMzMiLz4KPC9nPgo8dXNlIGhyZWY9IiNidXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTQgNTA3KSBzY2FsZSguODgpIi8+Cjx1c2UgaHJlZj0iI3Nwcmlua2xlIiB4PSIzNjQiIHk9IjQ0MyIvPgo8cGF0aCBkPSJNNTAwIDQ1MlE1MzEgNDgxIDU2MyA0NjEiIHN0cm9rZT0iIzllNWY2MSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5NyA0NjgpIiBzdHJva2U9IiM4NjQ4NjciIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogIDxlbGxpcHNlIHJ4PSI3MCIgcnk9IjEzIiBjeT0iMTIiIG9wYWNpdHk9Ii41IiBmaWxsPSIjMjk3NGI4IiBzdHJva2U9Im5vbmUiLz4KICA8cGF0aCBkPSJNMCAwVi0xMDAiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIvPgogIDx1c2UgaHJlZj0iI2ZsYWciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTEwMikgc2NhbGUoLjk1KSIvPgogIDxwYXRoIGQ9Ik0tNjAtMjNMLTctOThWLTIzWiIgZmlsbD0iI2ZmZjdiYiIvPgogIDxwYXRoIGQ9Ik02LTIzVi0xMDBRNTYtNjIgNTEtMjNaIiBmaWxsPSIjZmZmY2U0Ii8+CiAgPHBhdGggZD0iTTYtMjNINTFRNTItNDcgNDEtNjBRMjEtNDkgNi01MVoiIGZpbGw9IiNmZjkxYTkiIHN0cm9rZT0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0tMTctNTdBMTIgMTIgMCAxIDAtMTYtMzZBMTMgMTMgMCAwIDEtMTctNTdaIiBmaWxsPSIjZjhhZTM0IiBzdHJva2U9IiNjZTg0NWIiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Ik0tNjUtMTVINjJRNDkgNCAzMiA4SC0zOFEtNTQgMy02NS0xNVoiIGZpbGw9IiNlZjgwNjkiLz4KICA8cGF0aCBkPSJNLTYxLTlINTYiIHN0cm9rZT0iI2ZmZGM4NCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPGcgZmlsbD0iI2ZmZWFhMCIgc3Ryb2tlLXdpZHRoPSIyLjMiPgogICAgPGNpcmNsZSByPSI0IiBjeD0iLTI4IiBjeT0iMCIvPgogICAgPGNpcmNsZSByPSI0IiBjeD0iLTExIiBjeT0iMCIvPgogICAgPGNpcmNsZSByPSI0IiBjeD0iNiIgY3k9IjAiLz4KICAgIDxjaXJjbGUgcj0iNCIgY3g9IjIzIiBjeT0iMCIvPgogIDwvZz4KICA8cGF0aCBkPSJNLTY2IDEwaDI5bTQ5IDRoMzdtNi00aDdtLTkyIDBoNSIgc3Ryb2tlPSIjZGNmZmZmIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiLz4KPC9nPgo8ZyBmaWxsPSIjZmZmYmM4Ij4KICA8dXNlIGhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NTggMzM2KSBzY2FsZSguODcpIi8+CiAgPHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTA5IDM5Mykgc2NhbGUoMS4wNCkiLz4KICA8dXNlIGhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NjcgMzg2KSBzY2FsZSguNzEpIi8+CiAgPHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjYwIDM5MSkgc2NhbGUoLjg4KSIvPgogIDx1c2UgaHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY3NyA1MDIpIHNjYWxlKDEuNSkiLz4KICA8dXNlIGhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NzQgNTMxKSBzY2FsZSguODIpIi8+CiAgPHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIyIDUyMSkgc2NhbGUoLjgpIi8+CiAgPHVzZSBocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTM3IDQzOCkgc2NhbGUoLjYpIi8+CjwvZz4KPC9zdmc+Cg=='
 function deliverGift(i){
   if(i===state.story.sent){
@@ -5998,7 +6245,7 @@ function deliverGift(i){
     state.story.unread=i
   }
 }
-function openStory(start){
+function openStory(start,restoreOriginal=false){
   if(gesture||ironing||pour||won||inLesson())return
   mouse=parkedPointer();wake()
   const {sent,unread}=state.story
@@ -6047,16 +6294,19 @@ function openStory(start){
     $('storyTrail').querySelector('span').append(dot)
     return b
   })
-  function read(i,focus=false){
+  function read(i,focus=false,original=false){
     i=Math.max(0,Math.min(i,sent))
     for(const [index,b] of pins.entries())b.setAttribute('aria-current',index===i)
     if(i===total){
-      paper.innerHTML=`<div class="letterKicker">${icon('crown')} A letter for you</div>
-        <div class="storyPortrait"></div><h3>A seat on the dock</h3>
+      paper.innerHTML=`<div class="storySeal">
+          <div class="storyPortrait"></div>
+          <div><div class="letterKicker">${icon('crown')} A letter for you</div><h3>A seat on the dock</h3></div>
+        </div>
         <p>Pip fell asleep with her crown tipped over one eye. As the boats turned the bend, every window in the kingdom lit up, one by one.</p>
         <p>“They’re saying thank you,” I told her. “All the way home.”</p>
         <div class="signed">With love, Perlfuse</div>
-        <button id="tryDispenser">${toolArt('dispenser')}<span><strong>Dispenser unlocked!</strong>Try it in Free play ${icon('right')}</span></button>
+        ${letterPractice(i)}
+        <button id="tryDispenser">Dispenser unlocked! Try it in Free play ${icon('right')}</button>
         <button id="storyPostcard" class="primary">${icon('download')}Save festival postcard</button>
         <button id="storyAgain" class="subStory">${icon('letter')}Revisit the letters</button>`
       paper.querySelector('.storyPortrait').append(perlfuseActor.wrap(portrait()))
@@ -6079,11 +6329,12 @@ function openStory(start){
       const easy=state.stock[projectSlot(storyId(i))]?.easy??true
       paper.innerHTML=`<div class="letterKicker">${icon(done?'check':'letter')} Letter ${i+1} of ${total} · ${place}</div>
         <div class="storyGift"><canvas aria-hidden="true"></canvas><div><h3>${name}</h3>
-        <strong>${caption}</strong></div></div>
-        <div class="storySalute">${done?'A reply from ':'From '}${from}</div>
-        <p>${done?reply:request}</p>
+        <strong>${caption}${!done&&easy?' · Easy mode':''}</strong></div></div>
+        <div class="storySalute">${done&&!original?'A reply from ':'From '}${from}</div>
+        <p>${done&&!original?reply:request}</p>
+        ${letterPractice(i)}
         <div class="storyFoot">
-          ${!done?`<small>${easy?'Easy mode · Tap or drag to match colors.':'Choose a jar to pour, or turn on Easy mode.'}</small>`:''}
+          ${!done&&!easy?'<small>You can switch back to Easy mode anytime.</small>':''}
           <button class="primary" id="storyPrimary">${primary}${icon(done?'right':'spark')}</button>
           ${done?'<div class="letterLinks"><button class="subStory" id="reread">Original letter</button><button class="subStory" id="storyVisit">Visit board</button></div>':''}
         </div>`
@@ -6099,7 +6350,7 @@ function openStory(start){
       }:visit
       if(done){
         $('storyVisit').onclick=visit
-        let original=false
+        if(original)$('reread').textContent='Read reply'
         $('reread').onclick=()=>{
           original=!original
           paper.querySelector('.storySalute').textContent=(original?'From ':'A reply from ')+from
@@ -6108,13 +6359,14 @@ function openStory(start){
         }
       }
     }
+    $('storyPractice').onclick=()=>practiceFromStory(i,original)
     if(focus){
       const el=paper.querySelector('.primary')
       el.focus({preventScroll:true})
       if(el.getBoundingClientRect().bottom>innerHeight)el.scrollIntoView({block:'nearest'})
     }
   }
-  read(current)
+  read(current,false,restoreOriginal)
 }
 async function savePostcard(){
   const land=$('storyMap')?.querySelector('img')
@@ -6157,7 +6409,7 @@ async function savePostcard(){
 // Placement rules are saved with each pattern variant. A mode switch never
 // changes a finished peg. Even after switching modes, repairs remain available.
 let precisionMode=false,speedMode=false,dispenserInk=null,repairCount=0
-function misplaced(i){return !!(m[i]&&a[i]&&m[i]!==a[i])}
+function misplaced(i){return practiceDrill?.key!=='dispenser'&&!!(m[i]&&a[i]&&m[i]!==a[i])}
 function savedCount(j){
   const board=state.boards[projectSlot(j)]
   if(!board)return 0
@@ -6198,7 +6450,8 @@ function paceIcon(key){
 }
 const placementMode=()=>precisionMode?'precision':speedMode?'speed':'relaxed'
 paceButton.onclick=()=>{
-  if(gesture||ironing||pour||won||id<0||inLesson())return
+  if(gesture||ironing||pour||won||id<0||inLesson()&&!practiceDrill?.tools.includes('pace'))return
+  const canPracticePrecision=hasDetails(id)||practiceDrill?.key==='precision'
   const options={
     relaxed:'Stamp up to 5 in a row. Your pen holds 6. Both stop at a new color or a gap.',
     speed:'Load a tray color in one go. Rows can stretch across the board. The pen and stamp skip gaps and other colors.',
@@ -6206,15 +6459,15 @@ paceButton.onclick=()=>{
   }
   show(`<section id="paceDialog">
     <div class="libraryHead"><h2>How do you bead?</h2>${closeButton}</div>
-    <p>Choose a style for this design. Change it any time.</p>
-    ${Object.keys(options).map(key=>`<button id="${key}" aria-pressed="${!easyMode&&key===placementMode()}" ${key==='precision'&&!hasDetails(id)?'disabled':''}>
-      ${paceIcon(key)}<span><strong>${paceNames[key]}</strong>${key==='precision'&&!hasDetails(id)?'Try placing and fixing stray colors on a 29 × 29 or larger pattern.':options[key]}</span>${icon('check')}</button>`).join('')}
+    <p>${practiceDrill?'Choose '+paceNames[practiceDrill.key]+' for this practice board.':'Choose a style for this design. Change it any time.'}</p>
+    ${Object.keys(options).map(key=>`<button id="${key}" aria-pressed="${!easyMode&&key===placementMode()}" ${key==='precision'&&!canPracticePrecision?'disabled':''}>
+      ${paceIcon(key)}<span><strong>${paceNames[key]}</strong>${key==='precision'&&!canPracticePrecision?'Try placing and fixing stray colors on a 29 × 29 or larger pattern.':options[key]}</span>${icon('check')}</button>`).join('')}
     <small>No timers. No lost progress. Undo works in every style.</small>
   </section>`)
   for(const key in options)$(key).onclick=()=>{
     modal.close()
     easyMode=false
-    precisionMode=key==='precision'&&hasDetails(id)
+    precisionMode=key==='precision'&&canPracticePrecision
     speedMode=key==='speed'
     fitLoad()
     update()
@@ -6223,6 +6476,7 @@ paceButton.onclick=()=>{
 }
 function updatePlacement(){
   const free=id<0,lesson=inLesson(),locked=!dispenserUnlocked()
+  for(const k of ['tweezers','pen','row','erase'])$(k).hidden=false
   $('threader').hidden=lesson
   $('dispenser').hidden=!free
   $('dispenser').classList.toggle('locked',locked)
@@ -6296,6 +6550,290 @@ function feedThreader(h){
   g.changed=strokeDirty=true
   fx.stroke(false)
   wake()
+}
+// Each exercise works on a fresh copy. Offsets refer to the artwork in gifts,
+// so the lesson can zoom in while preserving normal hit testing and undo.
+let practiceDrill=null
+const practicePlans={
+  easy:{
+    title:'Easy mode',gift:0,tools:[],tray:'',line:[0,2,7],
+    tip:'I’ll pick the right color at each peg.',
+    thanks:'The petals and the yellow center look lovely! Easy mode can match every color on a pattern. Pick a tool or a jar to switch back to placing by hand.'
+  },
+  tweezers:{
+    title:'Tweezers',gift:1,tools:['tweezers'],tray:'rr',points:[[3,1],[5,1]],
+    tip:'One tap for a tiny detail.',
+    thanks:'Two berries, just where we wanted them! With empty tweezers, tap a pattern peg to take its color from the tray. You can also lift a bead and move it.'
+  },
+  row:{
+    title:'Row placer',gift:2,tools:['row'],tray:'gggggll',line:[0,6,7],
+    tip:'Relaxed stops at the next color.',
+    thanks:'See how the green beads stopped at mint? In Relaxed, your stamp holds five. Tap for a row, or drag to shorten it or turn it into a column.'
+  },
+  pen:{
+    title:'Bead pen',gift:3,tools:['pen'],tray:'yyyyyy',
+    points:[[4,3],[3,3],[2,3],[2,4],[2,5],[2,6]],
+    tip:'Six beads can turn a corner.',
+    thanks:'The lantern is glowing! Your pen follows bends. In Relaxed it holds six beads and stops at a gap, a filled peg or another color.'
+  },
+  speed:{
+    title:'Speed',gift:4,tools:['pen','pace'],tray:'yyyyyyyyy',line:[0,2,11],
+    tip:'Draw past gaps with a full pen.',
+    thanks:'Nine beads in one load! In Speed, the pen and Row placer skip gaps, filled pegs and other colors. Tap Speed to switch back to Relaxed whenever you like.'
+  },
+  threader:{
+    title:'Threader',gift:5,tools:['threader'],tray:'rrrrrrrrr',line:[2,11,9],
+    tip:'Up to ten beads in a straight line.',
+    thanks:'A smooth little hull for Pip! Load up to ten of one shade, then drag along a row or column. Lift to stop or turn. A tap slides off just one.'
+  },
+  precision:{
+    title:'Precision',tools:['row','tweezers','pace'],tray:'gggggrr',
+    art:['Berry pin','..g../gggrr/.rwr./.rrr./..r..',29],line:[0,1,5],
+    tip:'Try a mix-up, then fix it.',
+    thanks:'A perfect little pin! On patterns of 29 × 29 and up, pick Precision to let stray colors land. Tap the gold counter to find them, then fix each ring with empty tweezers before ironing.'
+  },
+  erase:{
+    title:'Eraser',tools:['erase'],tray:'',art:['Ribbon','p...p/ppppp/p...p',15],line:[1,1,3],
+    tip:'Lift a few beads and undo it.',
+    thanks:'The ribbon is back! A single Undo restores a whole stroke. You can use it with every tool, even after a long sweep.'
+  },
+  dispenser:{
+    title:'Dispenser',tools:['dispenser'],tray:'',
+    art:['Pip’s heart','.pp.pp./ppppppp/pppyppp/.ppppp./..ppp../...p...',15],line:[0,2,7],
+    tip:'Draw around a golden bead.',
+    thanks:'You kept the gold bead safe! Pick a jar or a shade in Colors and draw without refills. You can use Pip’s gift in Free play and in the Tools menu in Bead Together.'
+  }
+}
+function practiceFromStory(i,original){
+  if(i<=state.story.sent&&letterTips[i])startPractice(letterTips[i][0],{index:i,original})
+}
+function startPractice(key,letter=null){
+  if(!Object.hasOwn(practicePlans,key)||key==='dispenser'&&!dispenserUnlocked())return
+  enterLesson({key,letter,...practicePlans[key]})
+}
+function preparePractice(){
+  const d=practiceDrill
+  stopMotion()
+  returnJar()
+  loose=[];mouse=loadout=dispenserInk=null
+  easyMode=speedMode=precisionMode=false
+  settling=0
+  tool='tweezers'
+  historyList=[];redoList=[]
+  const art=d.art||gifts[d.gift],rows=art[1].split('/')
+  N=art[2]
+  m=patternMap(art)
+  const at=(x,y)=>(y+Math.floor((N-rows.length)/2))*N+x+Math.floor((N-rows[y].length)/2)
+  // Extend the pad by one green bead and the lantern by one light so a
+  // single load shows the exact capacity of both tools.
+  if(d.key==='row')m[at(6,6)]='g'
+  if(d.key==='pen')m[at(2,6)]='y'
+  const points=d.points||Array.from({length:d.line[2]},(_,i)=>[d.line[0]+i,d.line[1]])
+  d.cells=points.map(([x,y])=>at(x,y)).filter(i=>m[i]&&!(d.key==='dispenser'&&m[i]==='y'))
+  a=m.slice()
+  if(d.key!=='erase')for(const i of d.cells)a[i]=''
+  for(const [j,k] of [...d.tray].entries()){
+    const x=j%5-(Math.min(5,d.tray.length)-1)/2
+    loose.push(makeBead(k,x*1.52,d.tray.length>5?(j<5?-1:1):0))
+  }
+  needsBoard=null
+  refreshShelf()
+  const extent=Math.max(rows.length,...rows.map(row=>row.length))
+  const width=Math.min(N,Math.max(9,(extent|1)+(extent>9?2:0)))
+  setWindow(width,(N-width)/2,(N-width)/2)
+  update()
+}
+function restartPractice(){
+  if(!practiceDrill||gesture||pour)return
+  modal.close()
+  preparePractice()
+  pop(580,.08)
+}
+$('practiceReset').onclick=restartPractice
+function practiceMatches(i){
+  return practiceDrill.key==='dispenser'?!!a[i]:a[i]===m[i]
+}
+function practiceScore(){
+  const {key,cells}=practiceDrill
+  if(key==='erase')return [!cells.every(practiceMatches)?1:redoList.length?2:0,2]
+  return [cells.filter(practiceMatches).length,cells.length]
+}
+function practiceComplete(){
+  const [matched,total]=practiceScore()
+  return matched===total
+}
+function finishPractice(){
+  if(!practiceComplete())return
+  const {key,title,letter,thanks}=practiceDrill
+  state.practiced??={}
+  state.practiced[key]=true
+  save()
+  show(`<section id="practiceWin">
+    <div class="practiceStar">${icon('spark')} Practice complete</div>
+    <div class="practicePortrait"></div>
+    <h2>${title}</h2><p>${thanks}</p>
+    <button class="primary" id="practiceReturn">${icon(letter==null?'book':'letter')}${letter==null?'Practice book':letter.index===gifts.length?'Back to the festival':'Back to the letter'}${icon('right')}</button>
+    <button id="practiceAgain">${icon('redo')}Try again</button>
+  </section>`)
+  $('practiceWin').querySelector('.practicePortrait').append(perlfuseActor.wrap(portrait()))
+  $('practiceAgain').onclick=restartPractice
+  $('practiceReturn').onclick=leaveLesson
+  perlfuseActor.react('cheer',1450)
+  perlfuseActor.say('perfect')
+  pop(860,.1)
+}
+// Leave the player's studio controls intact, while offering just the tool
+// in this chapter. On a sample, pre-placed scenery can't be picked up.
+function setPracticeUI(){
+  const d=practiceDrill
+  document.body.classList.toggle('practicing',!!d)
+  setLabel($('kit').querySelector('strong'),d?.key==='easy'?'Easy mode':'Tools')
+  if(!d)return
+  for(const b of $('rack').children)b.hidden=!d.tools.includes(b.id)
+  $('artControls').hidden=$('easy').hidden=d.key!=='easy'
+  $('practiceReset').disabled=!!gesture
+  $('browse').disabled=$('zoom').disabled=true
+  $('fuse').disabled=!practiceComplete()
+  setLabel($('practiceNote'),d.tip)
+  if(d.key==='easy')setLabel($('practiceCaption'),easyMode?'No need to load a tool.':'Turn on Easy mode to start.')
+}
+function practiceAllows(h){
+  const {key,tools,cells}=practiceDrill
+  if(h.match)return key==='dispenser'&&tool==='dispenser'
+  if(h.bin)return tools.includes(tool)&&tool!=='erase'&&(h.nearest>=0||!!loadout)
+  if(!h.inside)return true
+  if(key==='easy')return easyMode
+  if((tool==='dispenser'&&!dispenserInk)||(!loadout&&tool!=='dispenser'&&tool!=='erase'&&tool!=='tweezers'))return false
+  if(!tools.includes(tool)||key==='speed'&&!speedMode||key==='precision'&&!precisionMode)return false
+  if(key==='dispenser')return true
+  if(!cells.includes(h.i))return false
+  if(tool==='tweezers'&&a[h.i]&&!misplaced(h.i))return false
+  return true
+}
+function practiceAdvice(){
+  const d=practiceDrill,k=d.key
+  const remaining=d.cells.filter(i=>!practiceMatches(i))
+  const point=(text,target,detail=d.tip)=>({text,detail,target,step:1})
+  const button=(text,key,detail)=>point(text,{button:key},detail)
+  const draw=(text,path=remaining,detail)=>point(text,{peg:path[0],path},detail)
+  if(practiceComplete())return button('Lovely! Tap Finish when you’re ready.','fuse',d.thanks)
+  if(k==='easy'){
+    if(!easyMode)return button('Tap Easy mode. I’ll match the colors.','easy','Story gifts start in Easy mode. Try turning it on here. You can always tap a tool to go back to placing by hand.')
+    return draw('Glide across the white and yellow pegs.')
+  }
+  if(k==='erase'){
+    if(tool!=='erase')return button('Pick the Eraser for our ribbon.','erase')
+    if(remaining.length)return button('Tap Undo to bring the beads back.','undo')
+    return draw('Swipe across the middle three beads.',d.cells)
+  }
+  if(k==='dispenser'){
+    if(tool!=='dispenser')return button('Pick Pip’s new Dispenser.','dispenser')
+    if(!dispenserInk)return point('Tap the Pink jar. No pouring needed.',{jar:'p'},'The Dispenser loads directly from a jar. Try pink, or choose a favorite shade.')
+    return draw('Drag across the gold bead. It stays safe.')
+  }
+  const mode=paceNames[placementMode()]
+  if(k==='speed'&&!speedMode)return button('Tap '+mode+', then choose Speed.','pace','Speed skips gaps and other shades. Try it on the gold band of the crown.')
+  if(k==='precision'&&!precisionMode)return button('Tap '+mode+', then choose Precision.','pace','Here’s a safe 29 × 29 practice board. We’ll place a wrong color together and fix it.')
+  if(repairCount){
+    if(tool!=='tweezers'||loadout)return button('Tap “'+repairCount+' to fix” for empty tweezers.','fix')
+    const i=remaining.find(misplaced)
+    return point('Tap the gold ring to swap the color.',{peg:i},'The ring marks a stray color. One tap with empty tweezers replaces it. Undo also works.')
+  }
+  if(k==='tweezers'){
+    return draw(loadout?'Tap a berry peg.':'Tap a berry. I’ll grab red from the tray.',remaining.slice(0,1),'With empty tweezers, tap a pattern peg to take its matching shade from the tray and place it in one move.')
+  }
+  const required=k==='speed'?'pen':k==='precision'?'row':k
+  if(tool!==required)return button('Pick the '+toolList[required].label+'.',required)
+  const color=loadout?.k||m[remaining[0]]
+  if(!loadout){
+    const bead=loose.find(b=>b.k===color)
+    if(!bead)return button('Let’s reset this sample and try again.','practiceReset')
+    return point('Tap a '+spokenColor(color)+' bead in the tray.',{bead},'I put the beads you need in the tray. Tap one bead to load its shade.')
+  }
+  const matches=remaining.filter(i=>m[i]===color)
+  if(!matches.length)return button('Tap Put back to change colors.','cancel')
+  if(k==='row'||k==='precision'){
+    const count=loadout.n
+    return draw(k==='precision'&&count===5&&color==='g'?'Stamp five greens. Let’s try a mix-up.':
+      k==='row'&&count===5?'Stamp here. Watch where green stops.':
+      k==='row'&&count===2&&color==='g'?'Two stayed loaded! Tap the next green.':
+      'Tap the matching peg to stamp.',matches.slice(0,1),
+      k==='row'?'In Relaxed, the stamp stops at the first different color. You keep the unused beads.':'The last two pegs need red. Stamp five green beads to see how to fix them.')
+  }
+  if(k==='speed')return draw('Drag across the gaps in the gold band.',matches)
+  if(k==='threader')return draw('Slide along the red row. Lift to stop.',matches,'The Threader holds up to ten. Pull along a row or column. It keeps going straight until you lift or reach a different color.')
+  return draw('Follow the bend to light the lantern.',matches,'The pen carries six beads in Relaxed. Hold and turn the corner without lifting, or tap one at a time.')
+}
+// Use the same projection as the tool tip, including around corners. The
+// path is decorative. The canvas underneath receives every touch sample.
+function showPracticePath(path){
+  const el=$('practicePath')
+  const show=path?.length>1&&!gesture
+  if(!show){if(!el.hasAttribute('hidden'))el.setAttribute('hidden','');return}
+  const points=path.map(i=>project(boardLoc(gx(i),.68,gz(i))))
+  const [x,y]=points.at(-1)
+  const coords=points.map(([u,v])=>u.toFixed(2)+','+v.toFixed(2)).join(' ')
+  if(el.firstElementChild.getAttribute('points')!==coords){
+    for(const line of el.querySelectorAll('polyline'))line.setAttribute('points',coords)
+    el.lastElementChild.setAttribute('cx',x)
+    el.lastElementChild.setAttribute('cy',y)
+  }
+  el.removeAttribute('hidden')
+}
+// A replayable index. Story letters point to these same practice boards.
+function openPracticeBook(){
+  if(gesture||pour||ironing||won||inLesson())return
+  const unlocked=dispenserUnlocked()
+  const modes=[
+    ['easy','Tap or drag. I’ll match the colors.',icon('spark')],
+    ['row','The Row placer stops at a new color.',paceIcon('relaxed')],
+    ['speed','Draw past gaps and other colors.',paceIcon('speed')],
+    ['precision','Place and fix stray colors on a 29 × 29 board.',paceIcon('precision')]
+  ]
+  const tools=[
+    ['tweezers','Tap a peg for one matching bead.'],
+    ['pen','Draw around corners with six beads.'],
+    ['threader','Slide up to ten beads along a straight line.'],
+    ['erase','Erase a few beads and try Undo.']
+  ]
+  function lesson([key,copy,art]){
+    const name=key==='easy'?'Easy mode':key==='row'?paceNames.relaxed:paceNames[key]||toolList[key].label
+    const locked=key==='dispenser'&&!unlocked
+    const done=!locked&&state.practiced?.[key]
+    return `<button data-practice="${key}" ${locked?'disabled':''}>
+      <span class="lessonArt">${art||toolArt(key)}</span>
+      <span><strong>${name}</strong>${copy}</span>
+      ${done?`<i class="lessonCheck" role="img" aria-label="Completed">${icon('check')}</i>`:''}
+    </button>`
+  }
+  const reward=unlocked?'Draw without refills in Free play and Bead Together.':
+    `Unlock in Story mode · ${state.story.sent} of ${gifts.length} gifts sent`
+  show(`<section id="practiceShelf" aria-labelledby="practiceHeading">
+    <div class="bookTop">
+      <button id="bookBack" aria-label="Back to Perlfuse’s guide">${icon('left')}</button>
+      <h2 id="practiceHeading" tabindex="-1">Practice book</h2>
+      ${closeButton}
+    </div>
+    <div class="bookWelcome"><span><b>Perlfuse Beads</b>Pick one thing to try with me! Your own board stays safe.</span></div>
+    <div class="bookPages">
+      <section><h3>Placement modes</h3>${modes.map(lesson).join('')}</section>
+      <section><h3>Hand tools</h3>${tools.map(lesson).join('')}</section>
+    </div>
+    <div class="bookReward">
+      ${lesson(['dispenser',reward])}
+      ${unlocked?'':`<button id="bookStory">${icon('letter')}Story mode${icon('right')}</button>`}
+    </div>
+  </section>`)
+  const image=portrait()
+  image.alt=''
+  $('practiceShelf').querySelector('.bookWelcome').prepend(perlfuseActor.wrap(image))
+  $('bookBack').onclick=showMentor
+  if(!unlocked)$('bookStory').onclick=()=>openStory()
+  for(const b of $('practiceShelf').querySelectorAll('[data-practice]:enabled')){
+    b.onclick=()=>startPractice(b.dataset.practice)
+  }
+  $('practiceHeading').focus({preventScroll:true})
+  perlfuseActor.react('spark',940)
 }
 let jar=null,pour=null,loose=[],loadout=null,gesture=null,mouse=null,settling=0
 let lift=null,landing=null,easyMode=false
@@ -6637,10 +7175,10 @@ function update(redraw=true){
       left[m[i]]=(left[m[i]]||0)+(a[i]===m[i]?0:1)
     }
   }
-  const done=ironing?hot.size:n,goal=ironing?heatGoal:limit
+  const [done,goal]=practiceDrill?practiceScore():ironing?[hot.size,heatGoal]:[n,limit]
   setLabel($('number'),inLesson()?'Practice board':ironing?'Ironing board':id<0?'Your design':inStory()?'Letter '+(storyIndex()+1)+' of '+gifts.length:'Pattern '+(id+1)+' of '+patterns.length)
-  setLabel($('name'),inLesson()?lessonPattern[0]:id<0?'Free play':inStory()?gifts[storyIndex()][0]:patterns[id][0])
-  setLabel($('progress'),ironing?'Fused':repairCount?'Matched':'Beads placed')
+  setLabel($('name'),inLesson()?practiceDrill?.title||lessonPattern[0]:id<0?'Free play':inStory()?gifts[storyIndex()][0]:patterns[id][0])
+  setLabel($('progress'),practiceDrill?'Practice':ironing?'Fused':repairCount?'Matched':'Beads placed')
   setLabel($('count'),done+' / '+goal)
   $('fill').style.width=(100*done/goal)+'%'
   const controls=updatePaletteUI()
@@ -6651,12 +7189,12 @@ function update(redraw=true){
   $('undo').disabled=!historyList.length||!!pour
   $('redo').disabled=!redoList.length||!!pour
   $('clear').disabled=!(n+repairCount)||!!pour
-  const action=ironing?'← Back to beading':resumablePass()?'Resume ironing':'Iron design'
+  const action=practiceDrill?'Finish':ironing?'← Back to beading':resumablePass()?'Resume ironing':'Iron design'
   if($('fuse').dataset.action!==action){
     $('fuse').dataset.action=action
-    $('fuse').innerHTML=(ironing?'':icon('iron'))+action
+    $('fuse').innerHTML=(ironing?'':icon(practiceDrill?'check':'iron'))+action
   }
-  $('fuse').classList.toggle('ready',!ironing&&complete())
+  $('fuse').classList.toggle('ready',practiceDrill?practiceComplete():!ironing&&complete())
   $('prev').disabled=$('next').disabled=id<0||inStory()||!!pour
   for(const b of ['free','match','book','angle','help','fuse','size','zoom','home','friends'])$(b).disabled=!!pour||won
   if(ironing)for(const key of ['match','free','prev','next','zoom'])$(key).disabled=true
@@ -6685,6 +7223,7 @@ function update(redraw=true){
   sync(cartridge)
   updateNeeds(left)
   updateLocator()
+  setPracticeUI()
   if(inLesson()){
     for(const k of ['prev','next','size','match','free'])$(k).disabled=true
   }
@@ -6719,7 +7258,7 @@ function hitAt(pt){
   }
   return {...boardHit(pt),tx,tz,bin,nearest,match}
 }
-function canPlace(i,k){return i>=0&&!a[i]&&(id<0||m[i]===k||precisionMode&&!!m[i])}
+function canPlace(i,k){return i>=0&&!a[i]&&(id<0||practiceDrill?.key==='dispenser'||m[i]===k||precisionMode&&!!m[i])}
 function line(hit,start){
   if(start<0)return []
   const dx=clamp(Math.round(hit.bx),-half,half)-gx(start),dz=clamp(Math.round(hit.bz),-half,half)-gz(start)
@@ -6805,7 +7344,7 @@ function paint(h){
       if(i===-1)continue
       if(g.mode==='easy'&&m[i]&&m[i]!==a[i]){a[i]=m[i];changed=true}
       else if(g.mode==='dispenser'&&dispenserInk&&!a[i]){a[i]=dispenserInk;changed=true}
-      else if(g.mode==='erase'&&a[i]){
+      else if(g.mode==='erase'&&a[i]&&(!practiceDrill||practiceDrill.cells.includes(i))){
         addLoose(a[i]);a[i]='';changed=true
       }else if(g.mode==='pen'&&loadout&&!g.blocked&&i!==g.lastPeg){
         g.lastPeg=i
@@ -6834,6 +7373,11 @@ function down(e){
   if(!loadout)stopMotion()
   mouse=getPt(e)
   const h=hitAt(mouse)
+  if(practiceDrill&&!practiceAllows(h)){
+    updateGuide()
+    wake()
+    return
+  }
   table.setPointerCapture(e.pointerId)
   const begin=(mode,old=snapshot())=>{gesture={mode,start:h.i,startPt:mouse,pid:e.pointerId,old,moved:false}}
   if(ironing){
@@ -6868,7 +7412,7 @@ function down(e){
       }
     }else if(tool==='tweezers'&&misplaced(h.i)){
       begin('repair')
-    }else if(tool==='tweezers'&&!inLesson()&&m[h.i]&&!a[h.i]&&loose.some(b=>b.k===m[h.i])){
+    }else if(tool==='tweezers'&&(!inLesson()||practiceDrill)&&m[h.i]&&!a[h.i]&&loose.some(b=>b.k===m[h.i])){
       begin('detail')
     }else if(h.i>=0&&a[h.i]&&tool==='tweezers'){
       begin('pickup')
@@ -7126,7 +7670,7 @@ function tick(time){
   if(!frame)lastTime=0
 }
 $('easy').onclick=()=>{
-  if(inLesson()||ironing||won||gesture||pour||id<0)return
+  if(inLesson()&&practiceDrill?.key!=='easy'||ironing||won||gesture||pour||id<0)return
   stopMotion();returnJar();putDown();mouse=null
   easyMode=!easyMode
   if(easyMode)precisionMode=speedMode=false
@@ -7136,12 +7680,13 @@ $('easy').onclick=()=>{
 }
 function choose(k){
   if(ironing||gesture||pour||won||!Object.hasOwn(toolList,k))return
-  if(k==='dispenser'&&(id>=0||!dispenserUnlocked())){
+  if(practiceDrill&&!practiceDrill.tools.includes(k))return
+  if(k==='dispenser'&&((id>=0&&practiceDrill?.key!=='dispenser')||!dispenserUnlocked())){
     if(id<0)inviteToStory()
     else if(!inLesson())studioToast('The Dispenser is a Story gift for Free play and Bead Together.')
     return
   }
-  if(k==='threader'&&inLesson())return
+  if(k==='threader'&&inLesson()&&!practiceDrill)return
   const readyInk=jar?.k||loadout?.k
   stopMotion()
   returnJar()
@@ -7166,6 +7711,7 @@ function load(j,variant){
   const fromStory=inStory()
   id=j
   if(inLesson()){
+    if(practiceDrill)return preparePractice()
     N=lessonPattern[2]
     m=lessonMap
     a=blank()
@@ -7296,6 +7842,7 @@ function stage(on){
 }
 $('fuse').onclick=()=>{
   if(gesture||pour||won)return
+  if(practiceDrill)return finishPractice()
   if(ironing)return stage(false)
   if(repairCount){$('fix').click();return}
   if(!complete()){notice(id<0?'Place a bead before ironing.':'Finish all the colored pegs before ironing.');return}
@@ -8574,7 +9121,7 @@ function talkToPerlfuse(fromMenu=false){
   const transcript=[]
   const findPattern=name=>patterns.findIndex(p=>p[0]===name)
   const earned=()=>memory.parade&&findPattern(memory.parade)>=0&&state.album.some(item=>item.name===memory.parade)
-  const boardName=inLesson()?lessonPattern[0]:id<0?'Free play':inStory()?gifts[storyIndex()][0]:patterns[id][0]
+  const boardName=inLesson()?practiceDrill?.title||lessonPattern[0]:id<0?'Free play':inStory()?gifts[storyIndex()][0]:patterns[id][0]
   const colorName=k=>({b:'Sky blue',r:'Cherry red',y:'Lemon yellow',g:'Leaf green',u:'Grape purple',k:'Midnight black',l:'Mint green'})[k]||nameOf(k)
   let previous='',pickIndex=0,storyPath='',lastPattern=-1,topic='',lastQuestion='',nickname='',currentChoices=[]
   show(`<section id="chatScene" aria-label="Talk with Perlfuse Beads">
@@ -9040,6 +9587,7 @@ $('friends').onclick=()=>openTogether()
 if(location.hash==='#perlfuse')talkToPerlfuse(true)
 else if(location.hash==='#together')openTogether()
 else if(location.hash==='#story')openStory()
+else if(location.hash==='#practice')openPracticeBook()
 else if(location.hash.startsWith('#join=')){
   const code=location.hash.slice(6,18006)
   try{history.replaceState(null,'',location.pathname+location.search+'#together')}catch{}

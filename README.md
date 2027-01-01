@@ -16,6 +16,23 @@ Read a letter, make the gift, then iron it to send it on its way. Each delivery 
 
 Your story has its own boards and progress. Return to the menu anytime and choose **Single player** to pick up your previous studio project. Select **Story mode** to continue the journey.
 
+## Practice with Perlfuse
+
+Tap **Practice** in a story letter to try one technique on a separate board. Follow the glowing ring and drag along the dotted line. You can reset, leave whenever you like or skip straight to the gift. Your own beads, loaded tool and Undo history stay where you left them.
+
+| Letter | What Perlfuse shows you |
+| --- | --- |
+| Daisy Pin | Drag over white petals and a yellow center in **Easy mode**. |
+| Berry Tart | Tap a berry with empty **Tweezers** to grab its color from the tray. |
+| Pond Lily | Stamp three greens with the **Row placer** in **Relaxed**. Two stay loaded when you reach mint. |
+| Pocket Lantern | Turn a corner with six yellow beads in the **Bead pen**. |
+| Little Crown | Switch to **Speed** to sweep across gaps in the gold band. |
+| Moon Boat | Slide nine red beads along the hull with the **Threader**. |
+
+Send all six gifts and Pip will give you a **Dispenser**. Try it at the festival, then use it in Free play and Bead Together.
+
+[Open the Practice book](https://brendonbiology.github.io/bead-pop/#practice) or choose **How to play → Practice book**. Replay lessons in any order, try the **Eraser** and **Undo**, or learn **Precision** by fixing a mix-up on a sample pin. Tap **Finish** to check off a lesson in this browser. The **Tiny Heart** tutorial still covers pouring, placing and ironing.
+
 ## Take your time
 
 - **Easy mode** matches the colors for you. Tap or drag over the pattern and iron it when you’re ready. Story gifts start with Easy mode on. Select any jar or tool to switch back to hand placement. You can also turn Easy mode on for any of the 52 studio patterns.
